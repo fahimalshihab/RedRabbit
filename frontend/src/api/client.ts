@@ -1,3 +1,4 @@
+import { DemoRequestError, demoRequest, isDemoMode } from "../demo/demoClient";
 import { logConsole } from "../lib/console";
 import type { TokenResponse, User } from "./types";
 
@@ -76,6 +77,18 @@ function extractDetail(payload: unknown): string {
 
 async function rawRequest<T>(path: string, options: RequestOptions = {}): Promise<T> {
   const { method = "GET", body, auth = true, signal } = options;
+  if (isDemoMode) {
+    try {
+      const payload = await demoRequest(path, method, body);
+      if (method !== "GET") logConsole(`[demo] ${method} ${path}`, "ok");
+      return payload as T;
+    } catch (error) {
+      if (error instanceof DemoRequestError) {
+        throw new ApiError(error.status, error.message, error.detail);
+      }
+      throw new ApiError(500, error instanceof Error ? error.message : "Demo request failed");
+    }
+  }
   const headers: Record<string, string> = { Accept: "application/json" };
   if (body !== undefined) headers["Content-Type"] = "application/json";
   if (auth) {

@@ -37,3 +37,6 @@ frontend/coverage/
 
 # TypeScript build info
 *.tsbuildinfo
+
+# Demo build runtime copy
+/frontend/public/demo-data.json

@@ -433,36 +433,41 @@ make sync-assets
 
 See `CONTRIBUTING.md` for development setup, checks, and content guidelines, and `CODE_OF_CONDUCT.md` for community expectations. CI runs backend pytest plus frontend typecheck/tests/build on pushes and pull requests.
 
-## Optional: Deploy the UI on Vercel
+## Optional: Deploy the UI preview on Vercel
 
-Vercel can host the static React UI only; it cannot host the FastAPI backend, SQLite state, or
-KVM/Docker target environments. To publish the UI on Vercel:
+Vercel can host a **static UI preview** only; it cannot host the FastAPI backend, SQLite state, or
+KVM/Docker target environments. The repository includes a no-backend demo build for this purpose:
 
-1. Create a Vercel project from this repository with **Root Directory** set to `frontend`.
-   `frontend/vercel.json` configures `npm ci --include=dev`, `npm run build`, `dist` output, and
-   SPA rewrites for client-side routes.
-2. Set `VITE_API_BASE_URL` in the Vercel project (e.g. `https://redrabbit-api.example.com/api/v1`)
-   pointing to a RedRabbit backend reachable over HTTPS.
-3. On the backend host, allow the Vercel origin and disable loopback-only local auth for public use:
-
-   ```bash
-   REDRABBIT_ALLOW_LOCAL_AUTH=false
-   REDRABBIT_CORS_ORIGINS=https://<your-project>.vercel.app
-   ```
-
-   Put the backend behind a TLS reverse proxy; do not expose the raw uvicorn port to the internet.
-4. Generated CTF assets (`frontend/public/ctf/`, `frontend/public/writeups/`) are gitignored, so a
-   plain Vercel Git build will not contain them. Run `make sync-assets` before building, or deploy
-   from a CI/local build that includes the synced `frontend/public/` assets (the core app still runs
-   without them; CTF catalog pages show a load error until assets exist).
-
-To deploy from the CLI (requires a Vercel account/token):
+- `frontend/vercel.json` sets `installCommand: npm ci --include=dev` and
+  `buildCommand: npm run build:demo`, with SPA rewrites for client-side routes.
+- `npm run build:demo` copies the committed demo snapshot (`frontend/demo-assets/`: CTF catalog JSON,
+  category artwork, core web lessons, and a sanitized `demo-data.json`) and builds with
+  `VITE_DEMO_MODE=1`. The UI then runs against an in-browser mock API, shows a **UI demo preview**
+  banner, and keeps labs/VM actions/validation disabled or sample-only.
+- No environment variables are needed on Vercel. Import the repository and set **Root Directory**
+  to `frontend`.
 
 ```bash
+# Local demo preview (no backend needed)
 cd frontend
+npm run dev:demo          # or: npm run build:demo && npx vite preview
+
+# Deploy from CLI (requires a Vercel account)
 npx vercel login
 npx vercel --prod
 ```
+
+Refresh the committed demo snapshot after changing manifests or CTF content:
+
+```bash
+make sync-assets
+make demo-assets          # rebuilds frontend/demo-assets (catches up catalogs + demo-data.json)
+```
+
+Full functionality (real target VMs, validation, progress, tutor, image management) requires the
+local installation described above. A Vercel UI can alternatively be pointed at a self-hosted
+backend via `VITE_API_BASE_URL` if you build without demo mode and enable `REDRABBIT_CORS_ORIGINS`
+on the backend, but the demo build is the recommended public preview.
 
 ## License
 

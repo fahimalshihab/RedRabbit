@@ -6,7 +6,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5174",
+    "dev:demo": "node scripts/prepare-demo.mjs && vite --mode demo --host 127.0.0.1 --port 5174",
     "build": "tsc -b && vite build",
+    "build:demo": "node scripts/prepare-demo.mjs && tsc -b && vite build --mode demo",
     "preview": "vite preview --host 127.0.0.1 --port 5174",
     "test": "NODE_ENV=test vitest run",
     "typecheck": "tsc -b --pretty false"

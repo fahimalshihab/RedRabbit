@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
+import { isDemoMode } from "../demo/demoClient";
 import { useQuery } from "@tanstack/react-query";
 import type { LucideIcon } from "lucide-react";
 import {
@@ -740,6 +741,13 @@ export default function Layout() {
         </header>
 
         <main className="min-w-0 flex-1 px-4 pb-8 pt-6 sm:px-6 lg:px-8">
+          {isDemoMode ? (
+            <div className="mb-4 rounded-lg border border-amber/30 bg-amberdim/25 px-4 py-2.5 text-[11.5px] leading-relaxed text-muted">
+              <span className="font-semibold text-amber">UI demo preview:</span> this hosted build
+              uses sample data and a mock backend. Download and install RedRabbit locally for target
+              VMs, labs, trusted validation, and progress tracking.
+            </div>
+          ) : null}
           <Outlet />
         </main>
 

@@ -1,0 +1,127 @@
+<div class="article-content"><div>
+<p>
+        MCP server vulnerabilities are flaws in Model Context Protocol (MCP) servers that websites expose so that AI assistants and agents can use their functionality. An MCP server is a web API. It accepts requests from any client that can send them, not only from AI assistants, and it is subject to the same vulnerabilities as any other API.
+    </p><p>
+        Some MCP server vulnerabilities are specific to a protocol. For example, a server might hide a tool from some users without stopping them from calling it, or trust a session ID as proof of who the user is.
+    </p><p>
+        In this topic, you'll learn how to interact with MCP servers directly using Burp Suite, and how to find and exploit common MCP server vulnerabilities.
+    </p><h2>What is MCP?</h2><p>
+        The Model Context Protocol (MCP) is an open protocol that lets AI applications connect to external tools and data. Applications can expose functionality to AI assistants through an MCP server. The MCP client in the assistant connects to the server and discovers what it can do.
+    </p><p>
+        An MCP server can offer several kinds of capability:
+    </p><ul>
+<li>Tools - Named functions that the client can call with arguments, such as <code>list_products</code> or <code>update_email</code>. When a tool runs, it typically queries a database or performs an action on behalf of the user.</li>
+<li>Resources - Data that the client can read by URI, such as files, database records, or documents.</li>
+<li>Prompts - Reusable prompt templates that the client can fill in with arguments.</li>
+</ul><p>
+        From a security perspective, each of these is equivalent to an API endpoint. The AI assistant decides when to use them, but nothing stops an attacker from sending the same requests directly, with arguments of their own choosing.
+    </p><h2>How MCP servers work</h2><p>
+        Remote MCP servers send JSON-RPC 2.0 messages over HTTP, usually to a single endpoint such as <code>/mcp</code>. The client sends each message in the body of a <code>POST</code> request, and the server responds with JSON or with a stream of server-sent events. For example, the following request calls a tool named <code>get_product</code>:
+    </p><code class="code-scrollable">POST /mcp HTTP/1.1
+Host: vulnerable-website.com
+Content-Type: application/json
+Accept: application/json, text/event-stream
+
+{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get_product","arguments":{"productId":"1"}}}</code><p>
+        Several versions of the protocol are in use, and they differ in how a client starts talking to a server. For the details of each version, see the <a href="https://modelcontextprotocol.io/specification/latest">MCP specification</a>. The main differences that affect testing are:
+    </p><ul>
+<li>In older versions, the client starts with an <code>initialize</code> request. The server can respond with <code>instructions</code> for the AI assistant, and with an <code>Mcp-Session-Id</code> header that the client sends in every later request. Many servers still use this flow, including the servers in our labs.</li>
+<li>The latest version enforces statelessness. The client can call <code>server/discover</code> to learn about the server.</li>
+</ul><h3>MCP authorization</h3><p>
+        MCP servers that need to know who the user is typically expect a bearer token in the <code>Authorization</code> header. Some servers accept a static API key. Others act as an OAuth 2.1 resource server.
+    </p><p>
+        When an OAuth-protected server receives a request without a valid token, it responds with <code>401 Unauthorized</code> and a <code>WWW-Authenticate</code> header. This header points to the server's protected resource metadata, which in turn names the authorization server. MCP clients often register themselves with the authorization server automatically, using OAuth dynamic client registration.
+    </p><h2>Testing MCP servers</h2><p>
+        To test an MCP server, you first need to find it. Look for:
+    </p><ul>
+<li>Documentation or settings pages that explain how to connect an AI assistant to the website.</li>
+<li>Common endpoint paths, such as <code>/mcp</code> or <code>/sse</code>.</li>
+<li>Metadata files such as <code>/.well-known/oauth-protected-resource</code>.</li>
+</ul><p>
+        Once you've found the endpoint, you can send requests directly to it using Burp Repeater. You don't need an AI assistant for this. On a server that uses the <code>initialize</code> flow, send an <code>initialize</code> request first:
+    </p><code class="code-scrollable">{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"repeater","version":"1.0"}}}</code><p>
+        To list what the server offers, use <code>tools/list</code>, <code>resources/list</code>, <code>resources/templates/list</code>, and <code>prompts/list</code>. You can then call tools, read resources, and retrieve prompts using arguments that you control.
+    </p><p>
+        When you map an MCP server's attack surface, pay attention to:
+    </p><ul>
+<li>The server's name, version, and <code>instructions</code>. These sometimes describe tools or behavior that the lists don't reveal.</li>
+<li>Each tool's input schema, including optional arguments that a normal client wouldn't send.</li>
+<li>Which requests need a token, and how the server responds to a missing, invalid, or expired token.</li>
+<li>Whether the server issues an <code>Mcp-Session-Id</code>, and whether its value follows a recognizable pattern.</li>
+</ul><div>
+<h4>Tip</h4>
+<p>
+            Use the <a href="https://portswigger.net/bappstore/331a84edb4134705ad2ef25b90f626f2">MCP Server Scanner</a> extension in Burp Suite Community or Professional to discover tools, resources, resource templates, and prompts on the servers in these labs and send requests to Repeater. It supports several MCP protocol versions and authentication methods. In Professional, you can also scan for vulnerabilities.
+        </p>
+</div><h2>Vulnerabilities in MCP tools</h2><p>
+        MCP tools usually call the same backend code as the website itself. If that code is vulnerable, the tool may be too. Developers sometimes assume that tool arguments are safe because an AI assistant generates them. In fact, an attacker can send any value they like.
+    </p><p>
+        Test every tool argument for the same classic vulnerabilities that you would look for in any other API, such as SQL injection, path traversal, and server-side request forgery (SSRF). A tool may even expose a vulnerable query that the website's own pages never reach.
+    </p><p>
+        Tools that act on a user's account are also prone to access control vulnerabilities. A common mistake is to let a tool take the target user as an argument, and then trust that argument instead of the authenticated identity.
+    </p><h2>Hidden tools are not restricted tools</h2><p>
+        Many MCP servers let administrators limit which tools a user or client can use. A common flaw is to apply this limit only when the server answers <code>tools/list</code>. The server leaves the tool out of the list, but still runs it if a client calls it by name.
+    </p><p>
+        This is the MCP equivalent of hiding an admin link in the user interface while leaving the admin page itself unprotected. If you learn the name of a hidden tool, from the server's instructions, its documentation, or by guessing, try to call it directly.
+    </p><h2>Beyond tools: resources, prompts, and server information</h2><p>
+        Tools are the most obvious attack surface, but they aren't the only one. Resources, prompts, and the information a server reveals about itself can also lead to vulnerabilities. Look out for the following issues.
+    </p><h3>Resources</h3><p>
+        A client reads a resource by sending its URI in a <code>resources/read</code> request. Servers often build resource URIs from templates, such as <code>file:///app/docs/{name}</code>, which the client fills in. The server then turns the URI into a file path, a database query, or an outbound request. This makes resources prone to the same input handling flaws as tool arguments.
+    </p><p>
+        For example, a server that serves documentation files from a template like the one above may be vulnerable to <a href="/challenges/categories/web/learn/path-traversal">path traversal</a>:
+    </p><code class="code-scrollable">{"jsonrpc":"2.0","id":5,"method":"resources/read","params":{"uri":"file:///app/docs/../../../etc/passwd"}}</code><p>
+        When you test resources, try:
+    </p><ul>
+<li>Path traversal sequences in any part of the URI that maps to a file path, including URL-encoded variants.</li>
+<li>URIs that the server didn't list. Servers often read any URI that matches a template, or any URI at all.</li>
+<li>Different URI schemes. For example, if the server lists <code>file://</code> resources, try an <code>http://</code> URI. If the server fetches the URI, this may lead to SSRF or let you read local files.</li>
+<li>URIs that identify another user's data, such as a resource that includes a username or record ID. These may reveal access control vulnerabilities.</li>
+</ul><h3>Prompts</h3><p>
+        A client gets a prompt by sending its name and arguments in a <code>prompts/get</code> request. The server inserts the arguments into a template and returns the result, which the AI assistant then acts on. Look out for:
+    </p><ul>
+<li>Prompts that reveal sensitive information, such as internal instructions, tool names, or credentials.</li>
+<li>Arguments that the server uses in other ways, such as to look up data. These may be vulnerable to injection.</li>
+<li>Arguments that the server inserts into the prompt without restriction. An attacker who controls them may be able to inject instructions for the AI assistant. For more information, see <a href="/challenges/categories/web/learn/web-llm-attacks">Web LLM attacks</a>.</li>
+</ul><h3>Server information</h3><p>
+        The server's name, version, capabilities, and instructions can tell you what software it runs and what it can do. Check the version against known vulnerabilities in the MCP framework or SDK. Read the instructions for references to tools, resources, or behavior that the lists don't show.
+    </p><h2>Authentication vulnerabilities in MCP servers</h2><p>
+        An MCP server needs to know which user each request comes from, so that it can decide which tools that user may call. If the server identifies the user incorrectly, an attacker may be able to call tools as a more privileged user.
+    </p><h3>Authentication that fails open</h3><p>
+        Some MCP servers accept more than one kind of credential. For example, a server might accept its own API keys and also OAuth tokens issued for another service. If the server can't validate a token and falls back to a default identity instead of rejecting the request, it fails open.
+    </p><p>
+        To test for this, send three requests: one with no token, one with a valid token, and one with a token that is well-formed but invalid. Compare the responses. A server that rejects a missing token but accepts an invalid one is a strong sign of this flaw.
+    </p><h3>Session IDs used for authentication</h3><p>
+        Versions of the specification that use <code>Mcp-Session-Id</code> state that servers must not use sessions for authentication. Despite this, some servers check the user's token only during <code>initialize</code>, and then trust the <code>Mcp-Session-Id</code> header alone for every later request.
+    </p><p>
+        If the server generates session IDs that are predictable, such as sequential numbers, you may be able to guess another user's session ID. You can then act as that user without knowing their token.
+    </p><h2>OAuth vulnerabilities in MCP servers</h2><p>
+        Dynamic client registration lets anyone register a new OAuth client with the authorization server. This is convenient for MCP clients, but it means that the authorization server can't trust anything a client says about itself, including its name and its redirect URIs.
+    </p><p>
+        Look out for:
+    </p><ul>
+<li>Registration that accepts any redirect URI. Desktop MCP clients usually only need loopback redirect URIs, such as <code>http://127.0.0.1</code>. If the server accepts a redirect URI on a domain you control, it may send authorization codes to you.</li>
+<li>Consent that the server remembers by client name or another attacker-controlled property. If a user has already approved a trusted client, a malicious client with the same name may skip the consent screen. This is a form of the "confused deputy" problem.</li>
+<li>Redirect URIs that the server doesn't check exactly at the authorization endpoint.</li>
+</ul><p>
+        You can combine these weaknesses to steal a victim's authorization code. For example, you could register a client with a trusted client's name and a redirect URI that you control. If the server remembers consent by client name, it may treat your client as one the victim has already approved. When the victim visits your authorization link, the server skips consent and sends the code to your redirect URI.
+    </p><p>
+        Proof Key for Code Exchange (PKCE) helps protect authorization codes from interception. The client creates a secret value called a code verifier and sends a corresponding code challenge with its authorization request. When exchanging the authorization code for a token, the client supplies the verifier. The authorization server checks that it matches the challenge.
+    </p><p>
+        PKCE doesn't prevent this attack because you start the flow and choose the code verifier yourself. Once you receive the victim's authorization code, you can supply the verifier to exchange it for an access token.
+    </p><div>
+<h4>Read more</h4>
+<p><a href="/challenges/categories/web/learn/oauth-authentication">OAuth 2.0 authentication vulnerabilities</a>.</p>
+</div><h2>Preventing MCP server vulnerabilities</h2><p>
+        You can prevent most MCP server vulnerabilities with the following measures:
+    </p><ul>
+<li>Treat every MCP tool, resource, and prompt as a public API endpoint. Validate and parameterize its arguments in the same way as any other user input.</li>
+<li>Derive the user from the authenticated token, never from a tool argument or resource URI.</li>
+<li>Enforce authorization when a tool is called or a resource is read, not only when they are listed.</li>
+<li>Map resource URIs to an allowlist of files or records. Don't pass them directly to the file system or to an HTTP client.</li>
+<li>Reject any request whose token you can't validate. Never fall back to a default or service identity.</li>
+<li>Authenticate every request. If you use session IDs, treat them only as session identifiers, generate them with a secure random generator, and bind them to the user who created them.</li>
+<li>Restrict the redirect URIs that dynamically registered clients can use, and match them exactly at the authorization endpoint.</li>
+<li>Record and check consent against the client ID, not against a name or other value that the client chooses.</li>
+</ul>
+
+</div></div>

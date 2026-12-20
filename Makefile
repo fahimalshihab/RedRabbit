@@ -2,7 +2,7 @@ SHELL := /bin/bash
 ROOT := $(CURDIR)
 PYTHONPATH_BACKEND := PYTHONPATH=$(ROOT)/backend
 
-.PHONY: help install preflight migrate backend frontend build test test-backend test-frontend typecheck sync-assets fetch-image import-image firewall-install firewall-remove
+.PHONY: help install preflight migrate backend frontend build test test-backend test-frontend typecheck sync-assets demo-assets fetch-image import-image firewall-install firewall-remove
 
 help:
 	@echo "RedRabbit targets:"
@@ -17,6 +17,7 @@ help:
 	@echo "  make test-frontend    Run Vitest"
 	@echo "  make typecheck        TypeScript typecheck"
 	@echo "  make sync-assets      Sync generated CTF catalogs/write-ups (MODULES='cryptohack forensics ...')"
+	@echo "  make demo-assets      Rebuild committed demo snapshot for the Vercel UI preview"
 	@echo "  make fetch-image      Download target image archive with checksum check (URL from image manifest)"
 	@echo "  make import-image     Import Metasploitable2 archive (SOURCE=..., IMAGE_ID=...)"
 	@echo "  make firewall-install Install privileged nftables rules (requires sudo)"
@@ -53,6 +54,9 @@ test: test-backend test-frontend
 
 sync-assets:
 	bash scripts/sync_ctf_assets.sh $(MODULES)
+
+demo-assets:
+	bash scripts/build_demo_assets.sh
 
 fetch-image:
 	bash scripts/fetch_image.sh "$(SOURCE_URL)" "$(IMAGE_ID)"

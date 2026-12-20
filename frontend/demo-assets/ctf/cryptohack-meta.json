@@ -1,0 +1,11 @@
+{
+ "source": "CryptoHack",
+ "sourceUrl": "https://cryptohack.org/challenges/",
+ "scrapedAt": "2026-12-19T18:44:38+00:00",
+ "categories": 14,
+ "stages": 66,
+ "challenges": 322,
+ "localFiles": 346,
+ "logo": "/ctf/cryptohack/cryptohack-logo.png",
+ "banner": "/ctf/cryptohack/cryptohack-banner.png"
+}

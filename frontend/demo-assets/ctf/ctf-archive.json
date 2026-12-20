@@ -1,0 +1,2104 @@
+{
+ "source": {
+  "name": "CryptoHack CTF Archive",
+  "url": "https://github.com/cryptohack/ctf_archive",
+  "repoUrl": "https://github.com/cryptohack/ctf_archive.git",
+  "scrapedAt": "2026-12-20T06:11:24+00:00",
+  "commit": "1782ba3da4033985a6e779c40fb188c124ed63f9",
+  "note": "Public challenge metadata, descriptions, and public player release files are sourced from the CryptoHack CTF Archive GitHub repository, released under the MIT license with credit to the challenge authors and original CTFs. Flags, solutions, and server-only files are not included. Use CryptoHack to submit flags."
+ },
+ "assets": {
+  "logo": "/ctf/cryptohack/cryptohack-logo.png",
+  "banner": "/ctf/cryptohack/cryptohack-banner.png",
+  "filesDir": "/ctf/ctf-archive/files"
+ },
+ "totals": {
+  "challenges": 75,
+  "ctfs": 26,
+  "years": 6,
+  "dynamic": 47,
+  "static": 28,
+  "localFiles": 138
+ },
+ "warnings": [],
+ "years": [
+  {
+   "id": "2025",
+   "name": "2025",
+   "challenges": [
+    {
+     "id": "BreizhCTF2025_Authentification-1",
+     "title": "Authentification 1",
+     "authors": [
+      "skilo"
+     ],
+     "originalCtf": "Breizh CTF",
+     "year": 2025,
+     "description": "I secured my web application with AES-GCM implemented by the intern! Great idea, isn't it ?",
+     "summary": "I secured my web application with AES-GCM implemented by the intern! Great idea, isn't it ?",
+     "flagFormat": "BZHCTF{FLAG}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "BreizhCTF2025_Authentification-1",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/BreizhCTF2025_Authentification-1",
+     "files": [
+      {
+       "name": "authentification-1.zip",
+       "path": "/ctf/ctf-archive/files/BreizhCTF2025_Authentification-1/authentification-1.zip",
+       "size": 371460
+      },
+      {
+       "name": "template_authentification.py",
+       "path": "/ctf/ctf-archive/files/BreizhCTF2025_Authentification-1/template_authentification.py",
+       "size": 586
+      }
+     ]
+    },
+    {
+     "id": "BreizhCTF2025_Authentification-2",
+     "title": "Authentification 2",
+     "authors": [
+      "skilo"
+     ],
+     "originalCtf": "Breizh CTF",
+     "year": 2025,
+     "description": "Damn, I'd forgotten to check the integrity... Good thing the intern pointed it out to me, he really is perfect! 😁\nHint (released during the CTF) : there is an implementation error in the file gcm.py that you need to exploit to solve this challenge.",
+     "summary": "Damn, I'd forgotten to check the integrity... Good thing the intern pointed it out to me, he really is perfect! 😁 Hint (released during the CTF) : there is an implementation error in the file gcm.py that you need to exploit to solve this challenge.",
+     "flagFormat": "BZHCTF{FLAG}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "BreizhCTF2025_Authentification-2",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/BreizhCTF2025_Authentification-2",
+     "files": [
+      {
+       "name": "authentification-2.zip",
+       "path": "/ctf/ctf-archive/files/BreizhCTF2025_Authentification-2/authentification-2.zip",
+       "size": 743093
+      },
+      {
+       "name": "template_authentification.py",
+       "path": "/ctf/ctf-archive/files/BreizhCTF2025_Authentification-2/template_authentification.py",
+       "size": 586
+      }
+     ]
+    },
+    {
+     "id": "BreizhCTF2025_Do-you-have-good-eyes",
+     "title": "Do you have good eyes?",
+     "authors": [
+      "skilo"
+     ],
+     "originalCtf": "Breizh CTF",
+     "year": 2025,
+     "description": "Can you tell the difference?",
+     "summary": "Can you tell the difference?",
+     "flagFormat": "BZHCTF{FLAG}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "BreizhCTF2025_Do-you-have-good-eyes",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/BreizhCTF2025_Do-you-have-good-eyes",
+     "files": [
+      {
+       "name": "do-you-have-good-eyes.zip",
+       "path": "/ctf/ctf-archive/files/BreizhCTF2025_Do-you-have-good-eyes/do-you-have-good-eyes.zip",
+       "size": 2272
+      }
+     ]
+    },
+    {
+     "id": "BreizhCTF2025_U-turn",
+     "title": "U-turn",
+     "authors": [
+      "skilo"
+     ],
+     "originalCtf": "Breizh CTF",
+     "year": 2025,
+     "description": "HaSh functIonS are one-way, right?",
+     "summary": "HaSh functIonS are one-way, right?",
+     "flagFormat": "BZHCTF{FLAG}",
+     "dynamic": false,
+     "type": "static",
+     "repoPath": "BreizhCTF2025_U-turn",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/BreizhCTF2025_U-turn",
+     "files": [
+      {
+       "name": "u-turn.zip",
+       "path": "/ctf/ctf-archive/files/BreizhCTF2025_U-turn/u-turn.zip",
+       "size": 5309
+      }
+     ]
+    },
+    {
+     "id": "cyber-apocalypse-2025-verilicious",
+     "title": "Verilicious",
+     "authors": [
+      "r4sti"
+     ],
+     "originalCtf": "Cyber Apocalypse 2025",
+     "year": 2025,
+     "description": "A sacred ward, once thought unbreakable, is built upon a foundation of misplaced trust. The ancient order that devised it never foresaw the cracks in their own defenses. A true cipher-weaver, one with a deep understanding of hidden structures, may find a way to tear it down. Can you?",
+     "summary": "A sacred ward, once thought unbreakable, is built upon a foundation of misplaced trust. The ancient order that devised it never foresaw the cracks in their own defenses. A true cipher-weaver, one with a deep understanding of hidden structures, may find a way to tear it down. Can you?",
+     "flagFormat": "HTB{FLAG}",
+     "dynamic": false,
+     "type": "static",
+     "repoPath": "cyber-apocalypse-2025-verilicious",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/cyber-apocalypse-2025-verilicious",
+     "files": [
+      {
+       "name": "output.txt",
+       "path": "/ctf/ctf-archive/files/cyber-apocalypse-2025-verilicious/output.txt",
+       "size": 24456
+      },
+      {
+       "name": "pubkey.pem",
+       "path": "/ctf/ctf-archive/files/cyber-apocalypse-2025-verilicious/pubkey.pem",
+       "size": 272
+      },
+      {
+       "name": "source.py",
+       "path": "/ctf/ctf-archive/files/cyber-apocalypse-2025-verilicious/source.py",
+       "size": 1042
+      }
+     ]
+    },
+    {
+     "id": "NNSCTF2025_Origami",
+     "title": "Origami",
+     "authors": [
+      "Zukane"
+     ],
+     "originalCtf": "NNS CTF 2025",
+     "year": 2025,
+     "description": "Origami is a ntruly marvellous artform",
+     "summary": "Origami is a ntruly marvellous artform",
+     "flagFormat": "NNS{FLAG}",
+     "dynamic": false,
+     "type": "static",
+     "repoPath": "NNSCTF2025_Origami",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/NNSCTF2025_Origami",
+     "files": [
+      {
+       "name": "output.txt",
+       "path": "/ctf/ctf-archive/files/NNSCTF2025_Origami/output.txt",
+       "size": 4248
+      },
+      {
+       "name": "source.sage",
+       "path": "/ctf/ctf-archive/files/NNSCTF2025_Origami/source.sage",
+       "size": 1012
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2024",
+   "name": "2024",
+   "challenges": [
+    {
+     "id": "CODEGATE2024_Greatest_Common_Multiple",
+     "title": "Greatest Common Multiple",
+     "authors": [
+      "soon_haari"
+     ],
+     "originalCtf": "CODEGATE CTF",
+     "year": 2024,
+     "description": "\"My boss 1nteger_c said we will come back with a better GCM challenge. I hereby present, the **Greatest Common Multiple**.\"",
+     "summary": "\"My boss 1nteger_c said we will come back with a better GCM challenge. I hereby present, the **Greatest Common Multiple**.\"",
+     "flagFormat": "codegate2024{.*}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "CODEGATE2024_Greatest_Common_Multiple",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/CODEGATE2024_Greatest_Common_Multiple",
+     "files": [
+      {
+       "name": "chall.py",
+       "path": "/ctf/ctf-archive/files/CODEGATE2024_Greatest_Common_Multiple/chall.py",
+       "size": 578
+      }
+     ]
+    },
+    {
+     "id": "ch2024-sigma-fischlin",
+     "title": "Fischlin's Transformation",
+     "authors": [
+      "killerdog",
+      "oberon"
+     ],
+     "originalCtf": "CryptoHack",
+     "year": 2024,
+     "description": "Mirror of Challenge for the ZKP Section",
+     "summary": "Mirror of Challenge for the ZKP Section",
+     "flagFormat": "crypto{FLAG}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "ch2024-sigma-fischlin",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/ch2024-sigma-fischlin",
+     "files": [
+      {
+       "name": "chal.py",
+       "path": "/ctf/ctf-archive/files/ch2024-sigma-fischlin/chal.py",
+       "size": 3860
+      },
+      {
+       "name": "help.html",
+       "path": "/ctf/ctf-archive/files/ch2024-sigma-fischlin/help.html",
+       "size": 3879
+      },
+      {
+       "name": "params.py",
+       "path": "/ctf/ctf-archive/files/ch2024-sigma-fischlin/params.py",
+       "size": 395
+      }
+     ]
+    },
+    {
+     "id": "ch2024-sigma-hamiltonicity",
+     "title": "Hamiltonicity",
+     "authors": [
+      "killerdog"
+     ],
+     "originalCtf": "CryptoHack",
+     "year": 2024,
+     "description": "Mirror of Challenge for the ZKP Section",
+     "summary": "Mirror of Challenge for the ZKP Section",
+     "flagFormat": "crypto{FLAG}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "ch2024-sigma-hamiltonicity",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/ch2024-sigma-hamiltonicity",
+     "files": [
+      {
+       "name": "chal.py",
+       "path": "/ctf/ctf-archive/files/ch2024-sigma-hamiltonicity/chal.py",
+       "size": 2096
+      },
+      {
+       "name": "example.py",
+       "path": "/ctf/ctf-archive/files/ch2024-sigma-hamiltonicity/example.py",
+       "size": 2569
+      },
+      {
+       "name": "hamiltonicity.py",
+       "path": "/ctf/ctf-archive/files/ch2024-sigma-hamiltonicity/hamiltonicity.py",
+       "size": 4456
+      }
+     ]
+    },
+    {
+     "id": "ch2024-sigma-hamiltonicity2",
+     "title": "Hamiltonicity 2",
+     "authors": [
+      "killerdog",
+      "{'name': 'Lance Roy', 'url': '#'}"
+     ],
+     "originalCtf": "CryptoHack",
+     "year": 2024,
+     "description": "Mirror of Challenge for the ZKP Section",
+     "summary": "Mirror of Challenge for the ZKP Section",
+     "flagFormat": "crypto{FLAG}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "ch2024-sigma-hamiltonicity2",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/ch2024-sigma-hamiltonicity2",
+     "files": [
+      {
+       "name": "chal.py",
+       "path": "/ctf/ctf-archive/files/ch2024-sigma-hamiltonicity2/chal.py",
+       "size": 2413
+      },
+      {
+       "name": "example.py",
+       "path": "/ctf/ctf-archive/files/ch2024-sigma-hamiltonicity2/example.py",
+       "size": 3103
+      },
+      {
+       "name": "hamiltonicity.py",
+       "path": "/ctf/ctf-archive/files/ch2024-sigma-hamiltonicity2/hamiltonicity.py",
+       "size": 4455
+      }
+     ]
+    },
+    {
+     "id": "ch2024-sigma-or",
+     "title": "OR Proof",
+     "authors": [
+      "killerdog"
+     ],
+     "originalCtf": "CryptoHack",
+     "year": 2024,
+     "description": "Mirror of Challenge for the ZKP Section",
+     "summary": "Mirror of Challenge for the ZKP Section",
+     "flagFormat": "crypto{FLAG}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "ch2024-sigma-or",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/ch2024-sigma-or",
+     "files": [
+      {
+       "name": "chal.py",
+       "path": "/ctf/ctf-archive/files/ch2024-sigma-or/chal.py",
+       "size": 5469
+      },
+      {
+       "name": "params.py",
+       "path": "/ctf/ctf-archive/files/ch2024-sigma-or/params.py",
+       "size": 395
+      }
+     ]
+    },
+    {
+     "id": "ch2024-ticket-maestro",
+     "title": "Ticket Maestro",
+     "authors": [
+      "{'name': 'Mathias Hall-Andersen, zksecurity.xyz', 'url': 'https://www.zksecurity.xyz/'}"
+     ],
+     "originalCtf": "CryptoHack",
+     "year": 2024,
+     "description": "Mirror of Challenge for the ZKP Section",
+     "summary": "Mirror of Challenge for the ZKP Section",
+     "flagFormat": "crypto{FLAG}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "ch2024-ticket-maestro",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/ch2024-ticket-maestro",
+     "files": [
+      {
+       "name": "Cargo.toml",
+       "path": "/ctf/ctf-archive/files/ch2024-ticket-maestro/Cargo.toml",
+       "size": 629
+      },
+      {
+       "name": "Dockerfile",
+       "path": "/ctf/ctf-archive/files/ch2024-ticket-maestro/Dockerfile",
+       "size": 295
+      },
+      {
+       "name": "example.py",
+       "path": "/ctf/ctf-archive/files/ch2024-ticket-maestro/example.py",
+       "size": 1664
+      },
+      {
+       "name": "maestro.rs",
+       "path": "/ctf/ctf-archive/files/ch2024-ticket-maestro/maestro.rs",
+       "size": 5035
+      },
+      {
+       "name": "main.rs",
+       "path": "/ctf/ctf-archive/files/ch2024-ticket-maestro/main.rs",
+       "size": 2278
+      }
+     ]
+    },
+    {
+     "id": "cscbe2024-additional-problems",
+     "title": "Additional problems",
+     "authors": [
+      "arneb"
+     ],
+     "originalCtf": "CSC Belgium",
+     "year": 2024,
+     "description": "Version 1.0 of our new encryption service has just launched! It is blazingly fast and uses state-of-the-art encryption. Stay tuned for version 2.0; I hear it will bring tons of improvements and security fixes.",
+     "summary": "Version 1.0 of our new encryption service has just launched! It is blazingly fast and uses state-of-the-art encryption. Stay tuned for version 2.0; I hear it will bring tons of improvements and security fixes.",
+     "flagFormat": "CSC{FLAG}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "cscbe2024-additional-problems",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/cscbe2024-additional-problems",
+     "files": [
+      {
+       "name": "server.py",
+       "path": "/ctf/ctf-archive/files/cscbe2024-additional-problems/server.py",
+       "size": 8637
+      }
+     ]
+    },
+    {
+     "id": "ecsc2024-OffTopic",
+     "title": "OffTopic",
+     "authors": [
+      "Drago"
+     ],
+     "originalCtf": "ECSC 2024 (Italy)",
+     "year": 2024,
+     "description": "Did you know that you only need FHE to build OT?\n_The timeout on the remote is 60 seconds._",
+     "summary": "Did you know that you only need FHE to build OT? _The timeout on the remote is 60 seconds._",
+     "flagFormat": "ECSC{FLAG}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "ecsc2024-OffTopic",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/ecsc2024-OffTopic",
+     "files": [
+      {
+       "name": "offtopic.py",
+       "path": "/ctf/ctf-archive/files/ecsc2024-OffTopic/offtopic.py",
+       "size": 2264
+      }
+     ]
+    },
+    {
+     "id": "ecsc2024-One-Round-Crypto",
+     "title": "One Round Crypto",
+     "authors": [
+      "mr96"
+     ],
+     "originalCtf": "ECSC 2024 (Italy)",
+     "year": 2024,
+     "description": "It's just one round of encryption. How hard can it be?\n_The timeout on the remote is 300 seconds._",
+     "summary": "It's just one round of encryption. How hard can it be? _The timeout on the remote is 300 seconds._",
+     "flagFormat": "ECSC{FLAG}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "ecsc2024-One-Round-Crypto",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/ecsc2024-One-Round-Crypto",
+     "files": [
+      {
+       "name": "one_round_crypto.py",
+       "path": "/ctf/ctf-archive/files/ecsc2024-One-Round-Crypto/one_round_crypto.py",
+       "size": 3827
+      }
+     ]
+    },
+    {
+     "id": "ecsc2024-Quo-vadis",
+     "title": "Quo vadis?",
+     "authors": [
+      "Robin_Jadoul"
+     ],
+     "originalCtf": "ECSC 2024 (Italy)",
+     "year": 2024,
+     "description": "Do algebraic ducks go \"quo quo\"?\n_The timeout on the remote is 600 seconds._",
+     "summary": "Do algebraic ducks go \"quo quo\"? _The timeout on the remote is 600 seconds._",
+     "flagFormat": "ECSC{FLAG}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "ecsc2024-Quo-vadis",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/ecsc2024-Quo-vadis",
+     "files": [
+      {
+       "name": "quo_vadis.sage",
+       "path": "/ctf/ctf-archive/files/ecsc2024-Quo-vadis/quo_vadis.sage",
+       "size": 1980
+      }
+     ]
+    },
+    {
+     "id": "ecsc2024-RSATogether",
+     "title": "RSATogether",
+     "authors": [
+      "Devrar"
+     ],
+     "originalCtf": "ECSC 2024 (Italy)",
+     "year": 2024,
+     "description": "RSA is cool, but I don't wanna do it alone. I found a way to do RSA together with my friends.\n_The timeout on the remote is 60 seconds._",
+     "summary": "RSA is cool, but I don't wanna do it alone. I found a way to do RSA together with my friends. _The timeout on the remote is 60 seconds._",
+     "flagFormat": "ECSC{FLAG}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "ecsc2024-RSATogether",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/ecsc2024-RSATogether",
+     "files": [
+      {
+       "name": "rsatogether.sage",
+       "path": "/ctf/ctf-archive/files/ecsc2024-RSATogether/rsatogether.sage",
+       "size": 2073
+      }
+     ]
+    },
+    {
+     "id": "ecsc2024-Smithing-contest",
+     "title": "Smithing contest",
+     "authors": [
+      "PhiQuadro"
+     ],
+     "originalCtf": "ECSC 2024 (Italy)",
+     "year": 2024,
+     "description": "Ok, so, I didn't read the part about this being a *cryptography* competition - my bad. Now it's too late to back out though, please help me figure this out!\nnote: it is recommended to use sagemath-10.4 to run the challenge locally, due to performance reasons.\n*The timeout on the remote is 120 seconds.*",
+     "summary": "Ok, so, I didn't read the part about this being a *cryptography* competition - my bad. Now it's too late to back out though, please help me figure this out! note: it is recommended to use sagemath-10.4 to run the challenge locally, due to performance reasons. *The timeout on the remote is 120 seconds.*",
+     "flagFormat": "ECSC{FLAG}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "ecsc2024-Smithing-contest",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/ecsc2024-Smithing-contest",
+     "files": [
+      {
+       "name": "smithing.sage",
+       "path": "/ctf/ctf-archive/files/ecsc2024-Smithing-contest/smithing.sage",
+       "size": 7624
+      }
+     ]
+    },
+    {
+     "id": "HITCONCTF-2024-ECLCG",
+     "title": "ECLCG",
+     "authors": [
+      "maple3142"
+     ],
+     "originalCtf": "HITCON CTF",
+     "year": 2024,
+     "description": "LCG is fun, ECDSA is fun too, so why not combine them together?",
+     "summary": "LCG is fun, ECDSA is fun too, so why not combine them together?",
+     "flagFormat": "hitcon{...}",
+     "dynamic": false,
+     "type": "static",
+     "repoPath": "HITCONCTF-2024-ECLCG",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/HITCONCTF-2024-ECLCG",
+     "files": [
+      {
+       "name": "chall.py",
+       "path": "/ctf/ctf-archive/files/HITCONCTF-2024-ECLCG/chall.py",
+       "size": 2045
+      },
+      {
+       "name": "output.txt",
+       "path": "/ctf/ctf-archive/files/HITCONCTF-2024-ECLCG/output.txt",
+       "size": 2956
+      }
+     ]
+    },
+    {
+     "id": "HITCONCTF-2024-Hyper512",
+     "title": "Hyper512",
+     "authors": [
+      "maple3142"
+     ],
+     "originalCtf": "HITCON CTF",
+     "year": 2024,
+     "description": "I don’t know how to design a secure stream cipher, but a large key space should be sufficient to block most attacks right?",
+     "summary": "I don’t know how to design a secure stream cipher, but a large key space should be sufficient to block most attacks right?",
+     "flagFormat": "hitcon{...}",
+     "dynamic": false,
+     "type": "static",
+     "repoPath": "HITCONCTF-2024-Hyper512",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/HITCONCTF-2024-Hyper512",
+     "files": [
+      {
+       "name": "chall.py",
+       "path": "/ctf/ctf-archive/files/HITCONCTF-2024-Hyper512/chall.py",
+       "size": 1751
+      },
+      {
+       "name": "output.txt",
+       "path": "/ctf/ctf-archive/files/HITCONCTF-2024-Hyper512/output.txt",
+       "size": 8330
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2023",
+   "name": "2023",
+   "challenges": [
+    {
+     "id": "BreizhCTF2023_What-a-curve",
+     "title": "What a Curve!",
+     "authors": [
+      "Shadowwws"
+     ],
+     "originalCtf": "Breizh CTF",
+     "year": 2023,
+     "description": "Elliptic curves were originally studied for their beauty, then mathematics came.",
+     "summary": "Elliptic curves were originally studied for their beauty, then mathematics came.",
+     "flagFormat": "BZHCTF{FLAG}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "BreizhCTF2023_What-a-curve",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/BreizhCTF2023_What-a-curve",
+     "files": [
+      {
+       "name": "chall.sage",
+       "path": "/ctf/ctf-archive/files/BreizhCTF2023_What-a-curve/chall.sage",
+       "size": 1495
+      }
+     ]
+    },
+    {
+     "id": "ecsc2023-blind",
+     "title": "Blind",
+     "authors": [
+      "CryptoHack"
+     ],
+     "originalCtf": "ECSC 2023 (Norway)",
+     "year": 2023,
+     "description": "Is this what people mean by \"message blinding\"?",
+     "summary": "Is this what people mean by \"message blinding\"?",
+     "flagFormat": "ECSC{FLAG}",
+     "dynamic": false,
+     "type": "static",
+     "repoPath": "ecsc2023-blind",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/ecsc2023-blind",
+     "files": [
+      {
+       "name": "blind.sage",
+       "path": "/ctf/ctf-archive/files/ecsc2023-blind/blind.sage",
+       "size": 3104
+      },
+      {
+       "name": "output.txt",
+       "path": "/ctf/ctf-archive/files/ecsc2023-blind/output.txt",
+       "size": 2544427
+      }
+     ]
+    },
+    {
+     "id": "ecsc2023-hide-and-seek",
+     "title": "Hide and seek",
+     "authors": [
+      "CryptoHack"
+     ],
+     "originalCtf": "ECSC 2023 (Norway)",
+     "year": 2023,
+     "description": "I have hidden my flag among the elliptic curve points. Go seek!",
+     "summary": "I have hidden my flag among the elliptic curve points. Go seek!",
+     "flagFormat": "ECSC{FLAG}",
+     "dynamic": false,
+     "type": "static",
+     "repoPath": "ecsc2023-hide-and-seek",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/ecsc2023-hide-and-seek",
+     "files": [
+      {
+       "name": "hide_and_seek.sage",
+       "path": "/ctf/ctf-archive/files/ecsc2023-hide-and-seek/hide_and_seek.sage",
+       "size": 694
+      },
+      {
+       "name": "output.txt",
+       "path": "/ctf/ctf-archive/files/ecsc2023-hide-and-seek/output.txt",
+       "size": 16398
+      }
+     ]
+    },
+    {
+     "id": "ecsc2023-irish-flan",
+     "title": "Irish flan",
+     "authors": [
+      "CryptoHack"
+     ],
+     "originalCtf": "ECSC 2023 (Norway)",
+     "year": 2023,
+     "description": "Yum, time for dessert.",
+     "summary": "Yum, time for dessert.",
+     "flagFormat": "ECSC{FLAG}",
+     "dynamic": false,
+     "type": "static",
+     "repoPath": "ecsc2023-irish-flan",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/ecsc2023-irish-flan",
+     "files": [
+      {
+       "name": "irish_flan.py",
+       "path": "/ctf/ctf-archive/files/ecsc2023-irish-flan/irish_flan.py",
+       "size": 3684
+      },
+      {
+       "name": "output.txt",
+       "path": "/ctf/ctf-archive/files/ecsc2023-irish-flan/output.txt",
+       "size": 25618
+      }
+     ]
+    },
+    {
+     "id": "ecsc2023-put-a-ring-on-it",
+     "title": "Put a ring on it",
+     "authors": [
+      "CryptoHack"
+     ],
+     "originalCtf": "ECSC 2023 (Norway)",
+     "year": 2023,
+     "description": "Ring Signatures are used in some cryptocurrencies to provide anonymity for who has signed a transaction or sent money. Can you break the anonymity of the ring signatures?",
+     "summary": "Ring Signatures are used in some cryptocurrencies to provide anonymity for who has signed a transaction or sent money. Can you break the anonymity of the ring signatures?",
+     "flagFormat": "ECSC{FLAG}",
+     "dynamic": false,
+     "type": "static",
+     "repoPath": "ecsc2023-put-a-ring-on-it",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/ecsc2023-put-a-ring-on-it",
+     "files": [
+      {
+       "name": "chal.py",
+       "path": "/ctf/ctf-archive/files/ecsc2023-put-a-ring-on-it/chal.py",
+       "size": 3562
+      },
+      {
+       "name": "data.json",
+       "path": "/ctf/ctf-archive/files/ecsc2023-put-a-ring-on-it/data.json",
+       "size": 59681
+      },
+      {
+       "name": "ed25519.py",
+       "path": "/ctf/ctf-archive/files/ecsc2023-put-a-ring-on-it/ed25519.py",
+       "size": 4156
+      }
+     ]
+    },
+    {
+     "id": "ecsc2023-RRSSAA",
+     "title": "RRSSAA",
+     "authors": [
+      "CryptoHack"
+     ],
+     "originalCtf": "ECSC 2023 (Norway)",
+     "year": 2023,
+     "description": "My primes are prefectly random. I wonder if you can find them.",
+     "summary": "My primes are prefectly random. I wonder if you can find them.",
+     "flagFormat": "ECSC{FLAG}",
+     "dynamic": false,
+     "type": "static",
+     "repoPath": "ecsc2023-RRSSAA",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/ecsc2023-RRSSAA",
+     "files": [
+      {
+       "name": "output.txt",
+       "path": "/ctf/ctf-archive/files/ecsc2023-RRSSAA/output.txt",
+       "size": 16034
+      },
+      {
+       "name": "RRSSAA.py",
+       "path": "/ctf/ctf-archive/files/ecsc2023-RRSSAA/RRSSAA.py",
+       "size": 435
+      }
+     ]
+    },
+    {
+     "id": "ecsc2023-tough-decisions",
+     "title": "Tough decisions",
+     "authors": [
+      "CryptoHack"
+     ],
+     "originalCtf": "ECSC 2023 (Norway)",
+     "year": 2023,
+     "description": "Champagne for my real friends, real pain for my sham friends.",
+     "summary": "Champagne for my real friends, real pain for my sham friends.",
+     "flagFormat": "ECSC{FLAG}",
+     "dynamic": false,
+     "type": "static",
+     "repoPath": "ecsc2023-tough-decisions",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/ecsc2023-tough-decisions",
+     "files": [
+      {
+       "name": "output.txt",
+       "path": "/ctf/ctf-archive/files/ecsc2023-tough-decisions/output.txt",
+       "size": 102654
+      },
+      {
+       "name": "tough_decisions.py",
+       "path": "/ctf/ctf-archive/files/ecsc2023-tough-decisions/tough_decisions.py",
+       "size": 877
+      }
+     ]
+    },
+    {
+     "id": "ecsc2023-twist-and-shout",
+     "title": "Twist and shout",
+     "authors": [
+      "CryptoHack"
+     ],
+     "originalCtf": "ECSC 2023 (Norway)",
+     "year": 2023,
+     "description": "I'll shout about my curve all day, it's totally secure. You'll have to pull the solution from my cold dead hands!",
+     "summary": "I'll shout about my curve all day, it's totally secure. You'll have to pull the solution from my cold dead hands!",
+     "flagFormat": "ECSC{FLAG}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "ecsc2023-twist-and-shout",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/ecsc2023-twist-and-shout",
+     "files": [
+      {
+       "name": "Dockerfile",
+       "path": "/ctf/ctf-archive/files/ecsc2023-twist-and-shout/Dockerfile",
+       "size": 164
+      },
+      {
+       "name": "twist_and_shout.py",
+       "path": "/ctf/ctf-archive/files/ecsc2023-twist-and-shout/twist_and_shout.py",
+       "size": 1603
+      },
+      {
+       "name": "twist_and_shout.xinetd",
+       "path": "/ctf/ctf-archive/files/ecsc2023-twist-and-shout/twist_and_shout.xinetd",
+       "size": 685
+      }
+     ]
+    },
+    {
+     "id": "HackTMCTF2023-broken-oracle",
+     "title": "broken oracle",
+     "authors": [
+      "y011d4"
+     ],
+     "originalCtf": "HackTM CTF",
+     "year": 2023,
+     "description": "I have reimplemented a cryptosystem, but it sometimes behaves strangely. But I don't think it matters.",
+     "summary": "I have reimplemented a cryptosystem, but it sometimes behaves strangely. But I don't think it matters.",
+     "flagFormat": "HackTM{FLAG}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "HackTMCTF2023-broken-oracle",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/HackTMCTF2023-broken-oracle",
+     "files": [
+      {
+       "name": "server.py",
+       "path": "/ctf/ctf-archive/files/HackTMCTF2023-broken-oracle/server.py",
+       "size": 4349
+      }
+     ]
+    },
+    {
+     "id": "HackTMCTF2023-d-phi-enc",
+     "title": "d-phi-enc",
+     "authors": [
+      "y011d4"
+     ],
+     "originalCtf": "HackTM CTF",
+     "year": 2023,
+     "description": "In CTF, there are many people who mistakenly encrypt p, q in RSA. But this time...",
+     "summary": "In CTF, there are many people who mistakenly encrypt p, q in RSA. But this time...",
+     "flagFormat": "HackTM{FLAG}",
+     "dynamic": false,
+     "type": "static",
+     "repoPath": "HackTMCTF2023-d-phi-enc",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/HackTMCTF2023-d-phi-enc",
+     "files": [
+      {
+       "name": "chall.py",
+       "path": "/ctf/ctf-archive/files/HackTMCTF2023-d-phi-enc/chall.py",
+       "size": 460
+      },
+      {
+       "name": "output.txt",
+       "path": "/ctf/ctf-archive/files/HackTMCTF2023-d-phi-enc/output.txt",
+       "size": 2504
+      }
+     ]
+    },
+    {
+     "id": "HackTMCTF2023-GLP420",
+     "title": "GLP420",
+     "authors": [
+      "y011d4"
+     ],
+     "originalCtf": "HackTM CTF",
+     "year": 2023,
+     "description": "I have developed a variant of GLP, GLP420!",
+     "summary": "I have developed a variant of GLP, GLP420!",
+     "flagFormat": "HackTM{FLAG}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "HackTMCTF2023-GLP420",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/HackTMCTF2023-GLP420",
+     "files": [
+      {
+       "name": "server.sage",
+       "path": "/ctf/ctf-archive/files/HackTMCTF2023-GLP420/server.sage",
+       "size": 2452
+      }
+     ]
+    },
+    {
+     "id": "HackTMCTF2023-kaitenzushi",
+     "title": "kaitenzushi",
+     "authors": [
+      "y011d4"
+     ],
+     "originalCtf": "HackTM CTF",
+     "year": 2023,
+     "description": "also known as conveyor belt sushi",
+     "summary": "also known as conveyor belt sushi",
+     "flagFormat": "HackTM{FLAG}",
+     "dynamic": false,
+     "type": "static",
+     "repoPath": "HackTMCTF2023-kaitenzushi",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/HackTMCTF2023-kaitenzushi",
+     "files": [
+      {
+       "name": "chall.sage",
+       "path": "/ctf/ctf-archive/files/HackTMCTF2023-kaitenzushi/chall.sage",
+       "size": 982
+      },
+      {
+       "name": "output.txt",
+       "path": "/ctf/ctf-archive/files/HackTMCTF2023-kaitenzushi/output.txt",
+       "size": 2581
+      }
+     ]
+    },
+    {
+     "id": "HackTMCTF2023-unrandom-DSA",
+     "title": "unrandom DSA",
+     "authors": [
+      "y011d4"
+     ],
+     "originalCtf": "HackTM CTF",
+     "year": 2023,
+     "description": "What if /dev/urandom is unrandom...?",
+     "summary": "What if /dev/urandom is unrandom...?",
+     "flagFormat": "HackTM{FLAG}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "HackTMCTF2023-unrandom-DSA",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/HackTMCTF2023-unrandom-DSA",
+     "files": [
+      {
+       "name": "server.py",
+       "path": "/ctf/ctf-archive/files/HackTMCTF2023-unrandom-DSA/server.py",
+       "size": 817
+      }
+     ]
+    },
+    {
+     "id": "HITCONCTF-2023-Share",
+     "title": "Share",
+     "authors": [
+      "maple3142"
+     ],
+     "originalCtf": "HITCON CTF",
+     "year": 2023,
+     "description": "I hope I actually implemented Shamir Secret Sharing correctly this year. I am pretty sure you won't be able to guess my secret even when I give you all but one share.",
+     "summary": "I hope I actually implemented Shamir Secret Sharing correctly this year. I am pretty sure you won't be able to guess my secret even when I give you all but one share.",
+     "flagFormat": "hitcon{...}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "HITCONCTF-2023-Share",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/HITCONCTF-2023-Share",
+     "files": [
+      {
+       "name": "server.py",
+       "path": "/ctf/ctf-archive/files/HITCONCTF-2023-Share/server.py",
+       "size": 1059
+      }
+     ]
+    },
+    {
+     "id": "ImaginaryCTF2023-Sus",
+     "title": "Sus",
+     "authors": [
+      "maple3142"
+     ],
+     "originalCtf": "ImaginaryCTF",
+     "year": 2023,
+     "description": "Apparently, there is something weird happening with the prime generation.",
+     "summary": "Apparently, there is something weird happening with the prime generation.",
+     "flagFormat": "ictf{...}",
+     "dynamic": false,
+     "type": "static",
+     "repoPath": "ImaginaryCTF2023-Sus",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/ImaginaryCTF2023-Sus",
+     "files": [
+      {
+       "name": "challenge.py",
+       "path": "/ctf/ctf-archive/files/ImaginaryCTF2023-Sus/challenge.py",
+       "size": 408
+      },
+      {
+       "name": "output.txt",
+       "path": "/ctf/ctf-archive/files/ImaginaryCTF2023-Sus/output.txt",
+       "size": 1868
+      }
+     ]
+    },
+    {
+     "id": "ImagianryCTF-Daily-Leet-Universe",
+     "title": "Leet Universe",
+     "authors": [
+      "maple3142"
+     ],
+     "originalCtf": "ImaginaryCTF (Daily)",
+     "year": 2023,
+     "description": "The flag is hidden somewhere in the 1337th universe.",
+     "summary": "The flag is hidden somewhere in the 1337th universe.",
+     "flagFormat": "ictf{...}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "ImagianryCTF-Daily-Leet-Universe",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/ImagianryCTF-Daily-Leet-Universe",
+     "files": [
+      {
+       "name": "server.py",
+       "path": "/ctf/ctf-archive/files/ImagianryCTF-Daily-Leet-Universe/server.py",
+       "size": 232
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2022",
+   "name": "2022",
+   "challenges": [
+    {
+     "id": "AIS3PreExam_pekobot",
+     "title": "pekobot",
+     "authors": [
+      "maple3142"
+     ],
+     "originalCtf": "AIS3 Pre-Exam",
+     "year": 2022,
+     "description": "I am a bot imitating Pekora. You can talk with me through Elliptic-curve Diffie–Hellman protocol!",
+     "summary": "I am a bot imitating Pekora. You can talk with me through Elliptic-curve Diffie–Hellman protocol!",
+     "flagFormat": "AIS3{...}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "AIS3PreExam_pekobot",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/AIS3PreExam_pekobot",
+     "files": [
+      {
+       "name": "elliptic_curve.py",
+       "path": "/ctf/ctf-archive/files/AIS3PreExam_pekobot/elliptic_curve.py",
+       "size": 2417
+      },
+      {
+       "name": "server.py",
+       "path": "/ctf/ctf-archive/files/AIS3PreExam_pekobot/server.py",
+       "size": 2084
+      }
+     ]
+    },
+    {
+     "id": "CODEGATE2022_Dark_Arts",
+     "title": "Dark Arts",
+     "authors": [
+      "rkm0959"
+     ],
+     "originalCtf": "CODEGATE CTF",
+     "year": 2022,
+     "description": "Breaking random functions is a dark art, and I need your help in this.",
+     "summary": "Breaking random functions is a dark art, and I need your help in this.",
+     "flagFormat": "CODEGATE{FLAG}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "CODEGATE2022_Dark_Arts",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/CODEGATE2022_Dark_Arts",
+     "files": [
+      {
+       "name": "chal.py",
+       "path": "/ctf/ctf-archive/files/CODEGATE2022_Dark_Arts/chal.py",
+       "size": 5015
+      }
+     ]
+    },
+    {
+     "id": "DCTF2022_key_recovery",
+     "title": "Key recovery",
+     "authors": [
+      "zeski"
+     ],
+     "originalCtf": "DCTF",
+     "year": 2022,
+     "description": "I got bored and made a new block cipher, but someone stole my flag and now i need to break it to get it back. Will you help me?",
+     "summary": "I got bored and made a new block cipher, but someone stole my flag and now i need to break it to get it back. Will you help me?",
+     "flagFormat": "dctf{\\w+}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "DCTF2022_key_recovery",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/DCTF2022_key_recovery",
+     "files": [
+      {
+       "name": "key_recovery.py",
+       "path": "/ctf/ctf-archive/files/DCTF2022_key_recovery/key_recovery.py",
+       "size": 5846
+      }
+     ]
+    },
+    {
+     "id": "firebird2022-authenticator",
+     "title": "Authenticator",
+     "authors": [
+      "Mystiz"
+     ],
+     "originalCtf": "Firebird Internal CTF",
+     "year": 2022,
+     "description": "Hash-based authentication is great and I have invented one. Can you prove that my system is secure?",
+     "summary": "Hash-based authentication is great and I have invented one. Can you prove that my system is secure?",
+     "flagFormat": "firebird{...}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "firebird2022-authenticator",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/firebird2022-authenticator",
+     "files": [
+      {
+       "name": "chall.py",
+       "path": "/ctf/ctf-archive/files/firebird2022-authenticator/chall.py",
+       "size": 4743
+      }
+     ]
+    },
+    {
+     "id": "firebird2022-collider",
+     "title": "C0ll1d3r",
+     "authors": [
+      "Mystiz"
+     ],
+     "originalCtf": "Firebird Internal CTF",
+     "year": 2022,
+     "description": "\"Find a collision for my hash algorithm! It is basically military-graded: The output is 256-bit long, and discrete log is hard! I even made it harder such that you don't even have the public parameters!\"",
+     "summary": "\"Find a collision for my hash algorithm! It is basically military-graded: The output is 256-bit long, and discrete log is hard! I even made it harder such that you don't even have the public parameters!\"",
+     "flagFormat": "firebird{...}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "firebird2022-collider",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/firebird2022-collider",
+     "files": [
+      {
+       "name": "chall.py",
+       "path": "/ctf/ctf-archive/files/firebird2022-collider/chall.py",
+       "size": 831
+      }
+     ]
+    },
+    {
+     "id": "firebird2022-lack-of-entropy",
+     "title": "Lack of Entropy",
+     "authors": [
+      "Mystiz"
+     ],
+     "originalCtf": "Firebird Internal CTF",
+     "year": 2022,
+     "description": "Mystiz's computer is lack of entropy. He needs to reuse randomness to generate the primes for RSA...",
+     "summary": "Mystiz's computer is lack of entropy. He needs to reuse randomness to generate the primes for RSA...",
+     "flagFormat": "firebird{...}",
+     "dynamic": false,
+     "type": "static",
+     "repoPath": "firebird2022-lack-of-entropy",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/firebird2022-lack-of-entropy",
+     "files": [
+      {
+       "name": "chall.py",
+       "path": "/ctf/ctf-archive/files/firebird2022-lack-of-entropy/chall.py",
+       "size": 515
+      },
+      {
+       "name": "output.txt",
+       "path": "/ctf/ctf-archive/files/firebird2022-lack-of-entropy/output.txt",
+       "size": 498
+      }
+     ]
+    },
+    {
+     "id": "googlectf2022-maybe-someday",
+     "title": "Maybe Someday",
+     "authors": [
+      "Mystiz"
+     ],
+     "originalCtf": "GoogleCTF",
+     "year": 2022,
+     "description": "Find a collision for my hash algorithm! It is basically military-graded: The output is 256-bit long, and discrete log is hard! I even made it harder such that you don't even have the public parameters!",
+     "summary": "Find a collision for my hash algorithm! It is basically military-graded: The output is 256-bit long, and discrete log is hard! I even made it harder such that you don't even have the public parameters!",
+     "flagFormat": "CTF{...}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "googlectf2022-maybe-someday",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/googlectf2022-maybe-someday",
+     "files": [
+      {
+       "name": "chall.py",
+       "path": "/ctf/ctf-archive/files/googlectf2022-maybe-someday/chall.py",
+       "size": 4187
+      }
+     ]
+    },
+    {
+     "id": "ICC2022_ed25519-magic",
+     "title": "ed25519 magic",
+     "authors": [
+      "CryptoHack"
+     ],
+     "originalCtf": "ICC Athens",
+     "year": 2022,
+     "description": "Ed25519 is all the rage these days - it's fast, has small keys and signatures, and is designed to be robust against side-channel attacks. But the scheme has some magic as originally conceived.",
+     "summary": "Ed25519 is all the rage these days - it's fast, has small keys and signatures, and is designed to be robust against side-channel attacks. But the scheme has some magic as originally conceived.",
+     "flagFormat": "ICC{FLAG}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "ICC2022_ed25519-magic",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/ICC2022_ed25519-magic",
+     "files": [
+      {
+       "name": "chal.py",
+       "path": "/ctf/ctf-archive/files/ICC2022_ed25519-magic/chal.py",
+       "size": 1563
+      },
+      {
+       "name": "Dockerfile",
+       "path": "/ctf/ctf-archive/files/ICC2022_ed25519-magic/Dockerfile",
+       "size": 786
+      },
+      {
+       "name": "magic.xinetd",
+       "path": "/ctf/ctf-archive/files/ICC2022_ed25519-magic/magic.xinetd",
+       "size": 666
+      }
+     ]
+    },
+    {
+     "id": "ICC2022_functional",
+     "title": "Functional",
+     "authors": [
+      "CryptoHack"
+     ],
+     "originalCtf": "ICC Athens",
+     "year": 2022,
+     "description": "It only took me four heat deaths of the universe to encrypt this flag.",
+     "summary": "It only took me four heat deaths of the universe to encrypt this flag.",
+     "flagFormat": "ICC{FLAG}",
+     "dynamic": false,
+     "type": "static",
+     "repoPath": "ICC2022_functional",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/ICC2022_functional",
+     "files": [
+      {
+       "name": "functional.sage",
+       "path": "/ctf/ctf-archive/files/ICC2022_functional/functional.sage",
+       "size": 1709
+      },
+      {
+       "name": "output.txt",
+       "path": "/ctf/ctf-archive/files/ICC2022_functional/output.txt",
+       "size": 22588
+      }
+     ]
+    },
+    {
+     "id": "ICC2022_unbalanced",
+     "title": "Unbalanced",
+     "authors": [
+      "CryptoHack"
+     ],
+     "originalCtf": "ICC Athens",
+     "year": 2022,
+     "description": "I want to keep my private key small, but I've heard this is dangerous. I think I've found a way around this though!",
+     "summary": "I want to keep my private key small, but I've heard this is dangerous. I think I've found a way around this though!",
+     "flagFormat": "ICC{FLAG}",
+     "dynamic": false,
+     "type": "static",
+     "repoPath": "ICC2022_unbalanced",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/ICC2022_unbalanced",
+     "files": [
+      {
+       "name": "challenge.py",
+       "path": "/ctf/ctf-archive/files/ICC2022_unbalanced/challenge.py",
+       "size": 765
+      },
+      {
+       "name": "output.txt",
+       "path": "/ctf/ctf-archive/files/ICC2022_unbalanced/output.txt",
+       "size": 788
+      }
+     ]
+    },
+    {
+     "id": "SEETF2022_probability",
+     "title": "Probability",
+     "authors": [
+      "Neobeo"
+     ],
+     "originalCtf": "SEETF",
+     "year": 2022,
+     "description": "I've been learning about probability distributions, but it's all very confusing so I'm just going to assume that my variant of blackjack gives an advantage to the house. I'll even bet a flag on it.",
+     "summary": "I've been learning about probability distributions, but it's all very confusing so I'm just going to assume that my variant of blackjack gives an advantage to the house. I'll even bet a flag on it.",
+     "flagFormat": "SEE{FLAG}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "SEETF2022_probability",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/SEETF2022_probability",
+     "files": [
+      {
+       "name": "Dockerfile",
+       "path": "/ctf/ctf-archive/files/SEETF2022_probability/Dockerfile",
+       "size": 145
+      },
+      {
+       "name": "probability.py",
+       "path": "/ctf/ctf-archive/files/SEETF2022_probability/probability.py",
+       "size": 1603
+      }
+     ]
+    },
+    {
+     "id": "SekaiCTF_2022-diffecient",
+     "title": "diffecient",
+     "authors": [
+      "deuterium"
+     ],
+     "originalCtf": "SekaiCTF",
+     "year": 2022,
+     "description": "\"Welcome to the Diffecient Security Key Database API, for securely and efficiently saving tons of long security keys! Feel *free* to query your security keys, and pay a little to add your own to our state-of-the-art database. We trust our product so much that we even save our own keys here!\"",
+     "summary": "\"Welcome to the Diffecient Security Key Database API, for securely and efficiently saving tons of long security keys! Feel *free* to query your security keys, and pay a little to add your own to our state-of-the-art database. We trust our product so much that we even save our own keys here!\"",
+     "flagFormat": "zh3r0{.*}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "SekaiCTF_2022-diffecient",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/SekaiCTF_2022-diffecient",
+     "files": [
+      {
+       "name": "ctf.xinetd",
+       "path": "/ctf/ctf-archive/files/SekaiCTF_2022-diffecient/ctf.xinetd",
+       "size": 471
+      },
+      {
+       "name": "Dockerfile",
+       "path": "/ctf/ctf-archive/files/SekaiCTF_2022-diffecient/Dockerfile",
+       "size": 141
+      },
+      {
+       "name": "source.py",
+       "path": "/ctf/ctf-archive/files/SekaiCTF_2022-diffecient/source.py",
+       "size": 4235
+      }
+     ]
+    },
+    {
+     "id": "SekaiCTF_2022-FaILProof",
+     "title": "FaILProof",
+     "authors": [
+      "deuterium"
+     ],
+     "originalCtf": "SekaiCTF",
+     "year": 2022,
+     "description": "\"I have designed a failproof encryption system with possibly arbitrarily small public keys. I will be as famous as Et Al one day, but only if I can somehow figure out a decryption mechanism...\"",
+     "summary": "\"I have designed a failproof encryption system with possibly arbitrarily small public keys. I will be as famous as Et Al one day, but only if I can somehow figure out a decryption mechanism...\"",
+     "flagFormat": "zh3r0{.*}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "SekaiCTF_2022-FaILProof",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/SekaiCTF_2022-FaILProof",
+     "files": [
+      {
+       "name": "ctf.xinetd",
+       "path": "/ctf/ctf-archive/files/SekaiCTF_2022-FaILProof/ctf.xinetd",
+       "size": 471
+      },
+      {
+       "name": "Dockerfile",
+       "path": "/ctf/ctf-archive/files/SekaiCTF_2022-FaILProof/Dockerfile",
+       "size": 113
+      },
+      {
+       "name": "source.py",
+       "path": "/ctf/ctf-archive/files/SekaiCTF_2022-FaILProof/source.py",
+       "size": 1135
+      }
+     ]
+    },
+    {
+     "id": "SekaiCTF_2022-FaILProof_Revenge",
+     "title": "FaILProof Revenge",
+     "authors": [
+      "deuterium"
+     ],
+     "originalCtf": "SekaiCTF",
+     "year": 2022,
+     "description": "\"I am sure it's failproof now, I have increased the security levels too!¬\"",
+     "summary": "\"I am sure it's failproof now, I have increased the security levels too!¬\"",
+     "flagFormat": "zh3r0{.*}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "SekaiCTF_2022-FaILProof_Revenge",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/SekaiCTF_2022-FaILProof_Revenge",
+     "files": [
+      {
+       "name": "ctf.xinetd",
+       "path": "/ctf/ctf-archive/files/SekaiCTF_2022-FaILProof_Revenge/ctf.xinetd",
+       "size": 471
+      },
+      {
+       "name": "Dockerfile",
+       "path": "/ctf/ctf-archive/files/SekaiCTF_2022-FaILProof_Revenge/Dockerfile",
+       "size": 113
+      },
+      {
+       "name": "source.py",
+       "path": "/ctf/ctf-archive/files/SekaiCTF_2022-FaILProof_Revenge/source.py",
+       "size": 1184
+      }
+     ]
+    },
+    {
+     "id": "TSJCTF2022_Signature",
+     "title": "Signature",
+     "authors": [
+      "maple3142"
+     ],
+     "originalCtf": "TSJ CTF",
+     "year": 2022,
+     "description": "Another boring crypto challenge about signatures.",
+     "summary": "Another boring crypto challenge about signatures.",
+     "flagFormat": "TSJ{...}",
+     "dynamic": false,
+     "type": "static",
+     "repoPath": "TSJCTF2022_Signature",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/TSJCTF2022_Signature",
+     "files": [
+      {
+       "name": "challenge.py",
+       "path": "/ctf/ctf-archive/files/TSJCTF2022_Signature/challenge.py",
+       "size": 897
+      },
+      {
+       "name": "output.txt",
+       "path": "/ctf/ctf-archive/files/TSJCTF2022_Signature/output.txt",
+       "size": 1768
+      }
+     ]
+    },
+    {
+     "id": "WACON2022_RSA_Permutation",
+     "title": "RSA Permutation",
+     "authors": [
+      "rkm0959"
+     ],
+     "originalCtf": "WACON",
+     "year": 2022,
+     "description": "So I got all the hex digits of the private key, but it seems that the hex digits went through some sort of a permutation.... Can you help me?",
+     "summary": "So I got all the hex digits of the private key, but it seems that the hex digits went through some sort of a permutation.... Can you help me?",
+     "flagFormat": "WACon{FLAG}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "WACON2022_RSA_Permutation",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/WACON2022_RSA_Permutation",
+     "files": [
+      {
+       "name": "chal.py",
+       "path": "/ctf/ctf-archive/files/WACON2022_RSA_Permutation/chal.py",
+       "size": 1099
+      }
+     ]
+    },
+    {
+     "id": "WACON2022_RSA_Secret_Sharing",
+     "title": "RSA Secret Sharing",
+     "authors": [
+      "rkm0959"
+     ],
+     "originalCtf": "WACON",
+     "year": 2022,
+     "description": "ON 2-out-of-3 SECRET SHARING BASED ON RSA - MemeCrypt 2022",
+     "summary": "ON 2-out-of-3 SECRET SHARING BASED ON RSA - MemeCrypt 2022",
+     "flagFormat": "WACon{FLAG}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "WACON2022_RSA_Secret_Sharing",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/WACON2022_RSA_Secret_Sharing",
+     "files": [
+      {
+       "name": "chal.py",
+       "path": "/ctf/ctf-archive/files/WACON2022_RSA_Secret_Sharing/chal.py",
+       "size": 1584
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2021",
+   "name": "2021",
+   "challenges": [
+    {
+     "id": "DUCTF2021_1337crypt-v2",
+     "title": "1337crypt v2",
+     "authors": [
+      "joseph"
+     ],
+     "originalCtf": "DownUnderCTF",
+     "year": 2021,
+     "description": "1337crypt is back. This time, with added complexity.",
+     "summary": "1337crypt is back. This time, with added complexity.",
+     "flagFormat": "DUCTF{FLAG}",
+     "dynamic": false,
+     "type": "static",
+     "repoPath": "DUCTF2021_1337crypt-v2",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/DUCTF2021_1337crypt-v2",
+     "files": [
+      {
+       "name": "1337crypt-v2.sage",
+       "path": "/ctf/ctf-archive/files/DUCTF2021_1337crypt-v2/1337crypt-v2.sage",
+       "size": 606
+      },
+      {
+       "name": "output.txt",
+       "path": "/ctf/ctf-archive/files/DUCTF2021_1337crypt-v2/output.txt",
+       "size": 7285
+      }
+     ]
+    },
+    {
+     "id": "DUCTF2021_substitution-cipher-iii",
+     "title": "Substitution Cipher III",
+     "authors": [
+      "joseph"
+     ],
+     "originalCtf": "DownUnderCTF",
+     "year": 2021,
+     "description": "Wait a MInute, that's not a substitution cipher!",
+     "summary": "Wait a MInute, that's not a substitution cipher!",
+     "flagFormat": "DUCTF{FLAG}",
+     "dynamic": false,
+     "type": "static",
+     "repoPath": "DUCTF2021_substitution-cipher-iii",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/DUCTF2021_substitution-cipher-iii",
+     "files": [
+      {
+       "name": "output.txt",
+       "path": "/ctf/ctf-archive/files/DUCTF2021_substitution-cipher-iii/output.txt",
+       "size": 1252194
+      },
+      {
+       "name": "substitution-cipher-iii.sage",
+       "path": "/ctf/ctf-archive/files/DUCTF2021_substitution-cipher-iii/substitution-cipher-iii.sage",
+       "size": 1280
+      }
+     ]
+    },
+    {
+     "id": "firebird2021-oofbleck",
+     "title": "Oofbleck",
+     "authors": [
+      "Mystiz"
+     ],
+     "originalCtf": "Firebird Internal CTF",
+     "year": 2021,
+     "description": "Some of the block cipher modes of operation are pretty vulnerable, which includes but not limited to padding oracle in CBC, key-recovery attacks with repeated nonces in GCM and _Zerologon_ in CFB8... What about OFB?",
+     "summary": "Some of the block cipher modes of operation are pretty vulnerable, which includes but not limited to padding oracle in CBC, key-recovery attacks with repeated nonces in GCM and _Zerologon_ in CFB8... What about OFB?",
+     "flagFormat": "firebird{...}",
+     "dynamic": false,
+     "type": "static",
+     "repoPath": "firebird2021-oofbleck",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/firebird2021-oofbleck",
+     "files": [
+      {
+       "name": "chall.py",
+       "path": "/ctf/ctf-archive/files/firebird2021-oofbleck/chall.py",
+       "size": 779
+      },
+      {
+       "name": "output.txt",
+       "path": "/ctf/ctf-archive/files/firebird2021-oofbleck/output.txt",
+       "size": 129
+      },
+      {
+       "name": "secret.py",
+       "path": "/ctf/ctf-archive/files/firebird2021-oofbleck/secret.py",
+       "size": 31
+      }
+     ]
+    },
+    {
+     "id": "hkcert2021-a-joke-cipher",
+     "title": "A Joke Cipher",
+     "authors": [
+      "Mystiz"
+     ],
+     "originalCtf": "HKCERT CTF",
+     "year": 2021,
+     "description": "In the beginning of 2020, Khaled A. Nagaty invented a cryptosystem based on key exchange. The cipher is faster than ever... It is impossible to break, right?",
+     "summary": "In the beginning of 2020, Khaled A. Nagaty invented a cryptosystem based on key exchange. The cipher is faster than ever... It is impossible to break, right?",
+     "flagFormat": "hkcert21{...}",
+     "dynamic": false,
+     "type": "static",
+     "repoPath": "hkcert2021-a-joke-cipher",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/hkcert2021-a-joke-cipher",
+     "files": [
+      {
+       "name": "chall.py",
+       "path": "/ctf/ctf-archive/files/hkcert2021-a-joke-cipher/chall.py",
+       "size": 2401
+      },
+      {
+       "name": "output.txt",
+       "path": "/ctf/ctf-archive/files/hkcert2021-a-joke-cipher/output.txt",
+       "size": 1163
+      }
+     ]
+    },
+    {
+     "id": "hkcert2021-freedom",
+     "title": "Cipher Mode Picker",
+     "authors": [
+      "Mystiz"
+     ],
+     "originalCtf": "HKCERT CTF",
+     "year": 2021,
+     "description": "Every slightest mistake in cryptography would lead to a disastrous result. Let's see what will happen when you allow end-users to pick the mode of operation...",
+     "summary": "Every slightest mistake in cryptography would lead to a disastrous result. Let's see what will happen when you allow end-users to pick the mode of operation...",
+     "flagFormat": "hkcert21{...}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "hkcert2021-freedom",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/hkcert2021-freedom",
+     "files": [
+      {
+       "name": "chall.py",
+       "path": "/ctf/ctf-archive/files/hkcert2021-freedom/chall.py",
+       "size": 1334
+      }
+     ]
+    },
+    {
+     "id": "hkcert2021-key-backup-service-1",
+     "title": "Key Backup Service 1",
+     "authors": [
+      "Mystiz"
+     ],
+     "originalCtf": "HKCERT CTF",
+     "year": 2021,
+     "description": "Mystiz made a key vault which could encrypts his darkest secrets (i.e., the flag). Everything is protected with a bank-level encryption (i.e., a 256-bit key). You are welcome to look at the encrypted secrets and praise his cryptographic knowledge.",
+     "summary": "Mystiz made a key vault which could encrypts his darkest secrets (i.e., the flag). Everything is protected with a bank-level encryption (i.e., a 256-bit key). You are welcome to look at the encrypted secrets and praise his cryptographic knowledge.",
+     "flagFormat": "hkcert21{...}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "hkcert2021-key-backup-service-1",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/hkcert2021-key-backup-service-1",
+     "files": [
+      {
+       "name": "chall.py",
+       "path": "/ctf/ctf-archive/files/hkcert2021-key-backup-service-1/chall.py",
+       "size": 3060
+      }
+     ]
+    },
+    {
+     "id": "hkcert2021-key-backup-service-2",
+     "title": "Key Backup Service 2",
+     "authors": [
+      "Mystiz"
+     ],
+     "originalCtf": "HKCERT CTF",
+     "year": 2021,
+     "description": "Mystiz is really lazy. He expects that someone would crack the bank-level encryption, but he doesn't care about that. After all, the darkest secret is not that dark. He decided to change the numbers and release it to the public again. Now crack it!",
+     "summary": "Mystiz is really lazy. He expects that someone would crack the bank-level encryption, but he doesn't care about that. After all, the darkest secret is not that dark. He decided to change the numbers and release it to the public again. Now crack it!",
+     "flagFormat": "hkcert21{...}",
+     "dynamic": false,
+     "type": "static",
+     "repoPath": "hkcert2021-key-backup-service-2",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/hkcert2021-key-backup-service-2",
+     "files": [
+      {
+       "name": "chall.py",
+       "path": "/ctf/ctf-archive/files/hkcert2021-key-backup-service-2/chall.py",
+       "size": 2967
+      },
+      {
+       "name": "transcript.zip",
+       "path": "/ctf/ctf-archive/files/hkcert2021-key-backup-service-2/transcript.zip",
+       "size": 7340457
+      }
+     ]
+    },
+    {
+     "id": "hkcert2021-sign-in-please-again",
+     "title": "Sign In Please, Again",
+     "authors": [
+      "Mystiz"
+     ],
+     "originalCtf": "HKCERT CTF",
+     "year": 2021,
+     "description": "Okay. My secure authentication system was proved insecure (see [here](https://github.com/samueltangz/ctf-archive-created/tree/master/20201006-hkcert-ctf/sign-in-please)) as it got exploited last year by a bunch of bad guys. I improved the system and you would not be able to eavesdrop the passwords ever again.",
+     "summary": "Okay. My secure authentication system was proved insecure (see [here](https://github.com/samueltangz/ctf-archive-created/tree/master/20201006-hkcert-ctf/sign-in-please)) as it got exploited last year by a bunch of bad guys. I improved the system and you would not be able to eavesdrop the passwords ever again.",
+     "flagFormat": "hkcert21{...}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "hkcert2021-sign-in-please-again",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/hkcert2021-sign-in-please-again",
+     "files": [
+      {
+       "name": "chall.py",
+       "path": "/ctf/ctf-archive/files/hkcert2021-sign-in-please-again/chall.py",
+       "size": 2466
+      }
+     ]
+    },
+    {
+     "id": "hkcert2021-sratslla-sea",
+     "title": "Sratslla SEA",
+     "authors": [
+      "Mystiz"
+     ],
+     "originalCtf": "HKCERT CTF",
+     "year": 2021,
+     "description": "`AddRoundKey`, `SubBytes`, `ShiftRows` and `MixColumns` are four crucial components are AES. They are used to protect the world in 2021. I wonder what will happen if some of them is out of function.",
+     "summary": "`AddRoundKey`, `SubBytes`, `ShiftRows` and `MixColumns` are four crucial components are AES. They are used to protect the world in 2021. I wonder what will happen if some of them is out of function.",
+     "flagFormat": "hkcert21{...}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "hkcert2021-sratslla-sea",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/hkcert2021-sratslla-sea",
+     "files": [
+      {
+       "name": "aes.py",
+       "path": "/ctf/ctf-archive/files/hkcert2021-sratslla-sea/aes.py",
+       "size": 9426
+      },
+      {
+       "name": "chall.py",
+       "path": "/ctf/ctf-archive/files/hkcert2021-sratslla-sea/chall.py",
+       "size": 1972
+      }
+     ]
+    },
+    {
+     "id": "hkcert2021-tenet-the-plagarism",
+     "title": "Tenet: The Plagarism",
+     "authors": [
+      "Mystiz"
+     ],
+     "originalCtf": "HKCERT CTF",
+     "year": 2021,
+     "description": "The deadline for writing challenges is coming! Mystiz, who claimed himself <a href=\"https://mystiz.hk/posts/2021/2021-03-28-hkcert-ctf/#interesting-flag-submissions-osint-master\">not well-known for reusing challenges</a>, decided to free-ride and plagarize challenges from HKCERT CTF 2020. Maybe you can reuse the solve script last year for the flag. Ciphertext: `6ccb80c46c19243a37633d316a66871ca70ec8a44f48a80134f31d8d27f920c6bd5d810831833221d0f282130d2c222de38c2080ef995b2ad10dc5af8518`",
+     "summary": "The deadline for writing challenges is coming! Mystiz, who claimed himself <a href=\"https://mystiz.hk/posts/2021/2021-03-28-hkcert-ctf/#interesting-flag-submissions-osint-master\">not well-known for reusing challenges</a>, decided to free-ride and plagarize challenges from HKCERT CTF 2020. Maybe you can reuse the solve script last year for the flag. Ciphertext: `6ccb80c46c19243a37633d316a66871ca70ec8a44f48a80134f31d8d27f920c6bd5d810831833221d0f282130d2c222de38c2080ef995b2ad10dc5af8518`",
+     "flagFormat": "hkcert21{...}",
+     "dynamic": false,
+     "type": "static",
+     "repoPath": "hkcert2021-tenet-the-plagarism",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/hkcert2021-tenet-the-plagarism",
+     "files": [
+      {
+       "name": "challenge.py",
+       "path": "/ctf/ctf-archive/files/hkcert2021-tenet-the-plagarism/challenge.py",
+       "size": 4032
+      }
+     ]
+    },
+    {
+     "id": "HTB2021_Spongebob",
+     "title": "SpongeBob SquarePants / Battle for Bikini Bottom - Rehydrated",
+     "authors": [
+      "CryptoHack"
+     ],
+     "originalCtf": "HTB Cyber Apocalypse",
+     "year": 2021,
+     "description": "* Wait, `spongebob` and `squarepants` don't hash to the same thing?",
+     "summary": "* Wait, `spongebob` and `squarepants` don't hash to the same thing?",
+     "flagFormat": "CHTB{FLAG}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "HTB2021_Spongebob",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/HTB2021_Spongebob",
+     "files": [
+      {
+       "name": "spongebob.py",
+       "path": "/ctf/ctf-archive/files/HTB2021_Spongebob/spongebob.py",
+       "size": 2567
+      }
+     ]
+    },
+    {
+     "id": "TETCTF2021_unevaluated",
+     "title": "Unevaluated",
+     "authors": [
+      "NDH"
+     ],
+     "originalCtf": "TETCTF",
+     "year": 2021,
+     "description": "We’re about to launch a new public key cryptosystem, but its security has not been carefully reviewed yet. Can you help us?",
+     "summary": "We’re about to launch a new public key cryptosystem, but its security has not been carefully reviewed yet. Can you help us?",
+     "flagFormat": "TetCTF{FLAG}",
+     "dynamic": false,
+     "type": "static",
+     "repoPath": "TETCTF2021_unevaluated",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/TETCTF2021_unevaluated",
+     "files": [
+      {
+       "name": "output.txt",
+       "path": "/ctf/ctf-archive/files/TETCTF2021_unevaluated/output.txt",
+       "size": 804
+      },
+      {
+       "name": "source.py",
+       "path": "/ctf/ctf-archive/files/TETCTF2021_unevaluated/source.py",
+       "size": 2843
+      }
+     ]
+    },
+    {
+     "id": "TETCTF2021_unimplemented",
+     "title": "Unimplemented",
+     "authors": [
+      "NDH"
+     ],
+     "originalCtf": "TETCTF",
+     "year": 2021,
+     "description": "A new public key encryption algorithm is being invented, but the author is not quite sure how to implement the decryption routine correctly. Can you help him?",
+     "summary": "A new public key encryption algorithm is being invented, but the author is not quite sure how to implement the decryption routine correctly. Can you help him?",
+     "flagFormat": "TetCTF{FLAG}",
+     "dynamic": false,
+     "type": "static",
+     "repoPath": "TETCTF2021_unimplemented",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/TETCTF2021_unimplemented",
+     "files": [
+      {
+       "name": "output.txt",
+       "path": "/ctf/ctf-archive/files/TETCTF2021_unimplemented/output.txt",
+       "size": 2453
+      },
+      {
+       "name": "source.py",
+       "path": "/ctf/ctf-archive/files/TETCTF2021_unimplemented/source.py",
+       "size": 1901
+      }
+     ]
+    },
+    {
+     "id": "Zh3r0_CTF_V2_2021-1n_jection",
+     "title": "1n_jection",
+     "authors": [
+      "deuterium"
+     ],
+     "originalCtf": "Zh3r0 CTF V2",
+     "year": 2021,
+     "description": "\"COVID: *exists* vaccine jokes: *challenge_name*\"",
+     "summary": "\"COVID: *exists* vaccine jokes: *challenge_name*\"",
+     "flagFormat": "zh3r0{.*}",
+     "dynamic": false,
+     "type": "static",
+     "repoPath": "Zh3r0_CTF_V2_2021-1n_jection",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/Zh3r0_CTF_V2_2021-1n_jection",
+     "files": [
+      {
+       "name": "challenge.py",
+       "path": "/ctf/ctf-archive/files/Zh3r0_CTF_V2_2021-1n_jection/challenge.py",
+       "size": 500
+      }
+     ]
+    },
+    {
+     "id": "Zh3r0_CTF_V2_2021-chaos",
+     "title": "Chaos",
+     "authors": [
+      "deuterium"
+     ],
+     "originalCtf": "Zh3r0 CTF V2",
+     "year": 2021,
+     "description": "\"What's the fun of rolling up a hash function if it's not chaotic enough?\"",
+     "summary": "\"What's the fun of rolling up a hash function if it's not chaotic enough?\"",
+     "flagFormat": "zh3r0{.*}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "Zh3r0_CTF_V2_2021-chaos",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/Zh3r0_CTF_V2_2021-chaos",
+     "files": [
+      {
+       "name": "challenge.py",
+       "path": "/ctf/ctf-archive/files/Zh3r0_CTF_V2_2021-chaos/challenge.py",
+       "size": 1839
+      },
+      {
+       "name": "chaos.xinetd",
+       "path": "/ctf/ctf-archive/files/Zh3r0_CTF_V2_2021-chaos/chaos.xinetd",
+       "size": 476
+      },
+      {
+       "name": "Dockerfile",
+       "path": "/ctf/ctf-archive/files/Zh3r0_CTF_V2_2021-chaos/Dockerfile",
+       "size": 120
+      }
+     ]
+    },
+    {
+     "id": "Zh3r0_CTF_V2_2021-import_numpy_as_MT",
+     "title": "import numpy as MT",
+     "authors": [
+      "deuterium"
+     ],
+     "originalCtf": "Zh3r0 CTF V2",
+     "year": 2021,
+     "description": "\"Python is so slow! Lets use nUmPy tO MAkE iT FaSTer. Only if there was a module for crypto in it :(\"",
+     "summary": "\"Python is so slow! Lets use nUmPy tO MAkE iT FaSTer. Only if there was a module for crypto in it :(\"",
+     "flagFormat": "zh3r0{.*}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "Zh3r0_CTF_V2_2021-import_numpy_as_MT",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/Zh3r0_CTF_V2_2021-import_numpy_as_MT",
+     "files": [
+      {
+       "name": "challenge.py",
+       "path": "/ctf/ctf-archive/files/Zh3r0_CTF_V2_2021-import_numpy_as_MT/challenge.py",
+       "size": 487
+      },
+      {
+       "name": "Dockerfile",
+       "path": "/ctf/ctf-archive/files/Zh3r0_CTF_V2_2021-import_numpy_as_MT/Dockerfile",
+       "size": 153
+      },
+      {
+       "name": "numpymt.xinetd",
+       "path": "/ctf/ctf-archive/files/Zh3r0_CTF_V2_2021-import_numpy_as_MT/numpymt.xinetd",
+       "size": 478
+      }
+     ]
+    },
+    {
+     "id": "Zh3r0_CTF_V2_2021-Real_Mersenne",
+     "title": "Real Mersenne",
+     "authors": [
+      "deuterium"
+     ],
+     "originalCtf": "Zh3r0 CTF V2",
+     "year": 2021,
+     "description": "\"Do you believe in games of luck? I hope you make your guesses real or you'll be floating around,\"",
+     "summary": "\"Do you believe in games of luck? I hope you make your guesses real or you'll be floating around,\"",
+     "flagFormat": "zh3r0{.*}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "Zh3r0_CTF_V2_2021-Real_Mersenne",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/Zh3r0_CTF_V2_2021-Real_Mersenne",
+     "files": [
+      {
+       "name": "challenge.py",
+       "path": "/ctf/ctf-archive/files/Zh3r0_CTF_V2_2021-Real_Mersenne/challenge.py",
+       "size": 747
+      },
+      {
+       "name": "Dockerfile",
+       "path": "/ctf/ctf-archive/files/Zh3r0_CTF_V2_2021-Real_Mersenne/Dockerfile",
+       "size": 118
+      },
+      {
+       "name": "real.xinetd",
+       "path": "/ctf/ctf-archive/files/Zh3r0_CTF_V2_2021-Real_Mersenne/real.xinetd",
+       "size": 475
+      }
+     ]
+    },
+    {
+     "id": "Zh3r0_CTF_V2_2021-Twist_and_Shout",
+     "title": "Twist and Shout",
+     "authors": [
+      "deuterium"
+     ],
+     "originalCtf": "Zh3r0 CTF V2",
+     "year": 2021,
+     "description": "\"Wise men once said, “Well, shake it up, baby, now Twist and shout come on and work it on out” I obliged, not the flag is as twisted as my sense of humour\"",
+     "summary": "\"Wise men once said, “Well, shake it up, baby, now Twist and shout come on and work it on out” I obliged, not the flag is as twisted as my sense of humour\"",
+     "flagFormat": "zh3r0{.*}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "Zh3r0_CTF_V2_2021-Twist_and_Shout",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/Zh3r0_CTF_V2_2021-Twist_and_Shout",
+     "files": [
+      {
+       "name": "challenge.py",
+       "path": "/ctf/ctf-archive/files/Zh3r0_CTF_V2_2021-Twist_and_Shout/challenge.py",
+       "size": 438
+      },
+      {
+       "name": "Dockerfile",
+       "path": "/ctf/ctf-archive/files/Zh3r0_CTF_V2_2021-Twist_and_Shout/Dockerfile",
+       "size": 120
+      },
+      {
+       "name": "twist.xinetd",
+       "path": "/ctf/ctf-archive/files/Zh3r0_CTF_V2_2021-Twist_and_Shout/twist.xinetd",
+       "size": 476
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2020",
+   "name": "2020",
+   "challenges": [
+    {
+     "id": "DUCTF2020_1337crypt",
+     "title": "1337crypt",
+     "authors": [
+      "joseph"
+     ],
+     "originalCtf": "DownUnderCTF",
+     "year": 2020,
+     "description": "Can you solve my factorisation problem if I give you a hint?",
+     "summary": "Can you solve my factorisation problem if I give you a hint?",
+     "flagFormat": "DUCTF{FLAG}",
+     "dynamic": false,
+     "type": "static",
+     "repoPath": "DUCTF2020_1337crypt",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/DUCTF2020_1337crypt",
+     "files": [
+      {
+       "name": "1337crypt.sage",
+       "path": "/ctf/ctf-archive/files/DUCTF2020_1337crypt/1337crypt.sage",
+       "size": 692
+      },
+      {
+       "name": "output.txt",
+       "path": "/ctf/ctf-archive/files/DUCTF2020_1337crypt/output.txt",
+       "size": 387525
+      }
+     ]
+    },
+    {
+     "id": "hkcert2020-calm-down",
+     "title": "Calm Down",
+     "authors": [
+      "Mystiz"
+     ],
+     "originalCtf": "HKCERT CTF",
+     "year": 2020,
+     "description": "I am so excited having a chance talking to Alice. She told me to calm down - and sent me an encrypted secret.",
+     "summary": "I am so excited having a chance talking to Alice. She told me to calm down - and sent me an encrypted secret.",
+     "flagFormat": "hkcert20{...}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "hkcert2020-calm-down",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/hkcert2020-calm-down",
+     "files": [
+      {
+       "name": "chall.py",
+       "path": "/ctf/ctf-archive/files/hkcert2020-calm-down/chall.py",
+       "size": 1855
+      }
+     ]
+    },
+    {
+     "id": "hkcert2020-sign-in-please",
+     "title": "Sign in Please",
+     "authors": [
+      "Mystiz"
+     ],
+     "originalCtf": "HKCERT CTF",
+     "year": 2020,
+     "description": "I have implemented a secure authentication system. You can't eavesdrop the passwords, can you?",
+     "summary": "I have implemented a secure authentication system. You can't eavesdrop the passwords, can you?",
+     "flagFormat": "hkcert20{...}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "hkcert2020-sign-in-please",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/hkcert2020-sign-in-please",
+     "files": [
+      {
+       "name": "chall.py",
+       "path": "/ctf/ctf-archive/files/hkcert2020-sign-in-please/chall.py",
+       "size": 1947
+      }
+     ]
+    },
+    {
+     "id": "TETCTF2020_2020",
+     "title": "2020",
+     "authors": [
+      "ndh"
+     ],
+     "originalCtf": "TETCTF",
+     "year": 2020,
+     "description": "Can you guess the 2020th number?",
+     "summary": "Can you guess the 2020th number?",
+     "flagFormat": "TetCTF{FLAG}",
+     "dynamic": true,
+     "type": "dynamic",
+     "repoPath": "TETCTF2020_2020",
+     "repoUrl": "https://github.com/cryptohack/ctf_archive/tree/main/TETCTF2020_2020",
+     "files": [
+      {
+       "name": "2020.py",
+       "path": "/ctf/ctf-archive/files/TETCTF2020_2020/2020.py",
+       "size": 385
+      },
+      {
+       "name": "Dockerfile",
+       "path": "/ctf/ctf-archive/files/TETCTF2020_2020/Dockerfile",
+       "size": 131
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

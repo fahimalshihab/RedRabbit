@@ -1,0 +1,14 @@
+{
+ "source": "CryptoHack CTF Archive",
+ "sourceUrl": "https://github.com/cryptohack/ctf_archive",
+ "scrapedAt": "2026-12-20T06:11:24+00:00",
+ "commit": "1782ba3da4033985a6e779c40fb188c124ed63f9",
+ "challenges": 75,
+ "ctfs": 26,
+ "years": 6,
+ "dynamic": 47,
+ "static": 28,
+ "localFiles": 138,
+ "logo": "/ctf/cryptohack/cryptohack-logo.png",
+ "banner": "/ctf/cryptohack/cryptohack-banner.png"
+}
