@@ -1,0 +1,1121 @@
+export type ReTool = {
+  id: string;
+  name: string;
+  url: string;
+  description: string;
+};
+
+export type ReToolGroup = {
+  id: string;
+  name: string;
+  description: string;
+  toolIds: string[];
+};
+
+export const RE_TOOLS: Record<string, ReTool> = {
+  // Disassemblers and decompilers
+  ghidra: {
+    id: "ghidra",
+    name: "Ghidra",
+    url: "https://github.com/NationalSecurityAgency/ghidra",
+    description: "NSA's open-source software reverse-engineering suite with decompiler.",
+  },
+  "ida-free": {
+    id: "ida-free",
+    name: "IDA Free",
+    url: "https://hex-rays.com/ida-free",
+    description: "Free version of Hex-Rays IDA disassembler and decompiler.",
+  },
+  "ida-pro": {
+    id: "ida-pro",
+    name: "IDA Pro",
+    url: "https://hex-rays.com/ida-pro",
+    description: "Industry-standard interactive disassembler and decompiler.",
+  },
+  "binary-ninja": {
+    id: "binary-ninja",
+    name: "Binary Ninja",
+    url: "https://binary.ninja/",
+    description: "Multi-platform binary analysis platform and disassembler with decompiler.",
+  },
+  radare2: {
+    id: "radare2",
+    name: "radare2",
+    url: "https://github.com/radareorg/radare2",
+    description: "Reverse-engineering framework with disassembler, debugger, and analyzers.",
+  },
+  rizin: {
+    id: "rizin",
+    name: "Rizin",
+    url: "https://github.com/rizinorg/rizin",
+    description: "Fork of radare2 focused on usability and correctness.",
+  },
+  cutter: {
+    id: "cutter",
+    name: "Cutter",
+    url: "https://github.com/rizinorg/cutter",
+    description: "GUI for the Rizin reverse-engineering framework.",
+  },
+  retdec: {
+    id: "retdec",
+    name: "RetDec",
+    url: "https://github.com/avast/retdec",
+    description: "Retargetable machine-code decompiler.",
+  },
+  snowman: {
+    id: "snowman",
+    name: "Snowman Decompiler",
+    url: "https://github.com/yegord/snowman",
+    description: "C/C++ decompiler built on LLVM.",
+  },
+  reko: {
+    id: "reko",
+    name: "Reko",
+    url: "https://github.com/uxmal/reko",
+    description: "Decompiler and binary analysis framework.",
+  },
+  boomerang: {
+    id: "boomerang",
+    name: "Boomerang",
+    url: "https://github.com/BoomerangDecompiler/boomerang",
+    description: "Decompiler that recovers C-like source from binaries.",
+  },
+  jeb: {
+    id: "jeb",
+    name: "JEB Decompiler",
+    url: "https://www.pnfsoftware.com/",
+    description: "Commercial disassembler/decompiler suite for Android, native, and more.",
+  },
+  hopper: {
+    id: "hopper",
+    name: "Hopper",
+    url: "https://www.hopperapp.com/",
+    description: "Disassembler and decompiler for macOS and Linux.",
+  },
+  "decompiler-explorer": {
+    id: "decompiler-explorer",
+    name: "Decompiler Explorer",
+    url: "https://dogbolt.org/",
+    description: "Online front-end comparing multiple decompilers on an uploaded binary.",
+  },
+  redasm: {
+    id: "redasm",
+    name: "REDasm",
+    url: "https://github.com/REDasmOrg/REDasm",
+    description: "Interactive multi-architecture disassembler framework.",
+  },
+
+  // Debuggers and dynamic analysis
+  gdb: {
+    id: "gdb",
+    name: "GDB",
+    url: "https://sourceware.org/gdb/",
+    description: "GNU debugging facility for programs.",
+  },
+  pwndbg: {
+    id: "pwndbg",
+    name: "pwndbg",
+    url: "https://github.com/pwndbg/pwndbg",
+    description: "GDB plugin for exploit development and reverse engineering.",
+  },
+  gef: {
+    id: "gef",
+    name: "GEF",
+    url: "https://github.com/hugsy/gef",
+    description: "GDB Enhanced Features plugin for exploit developers.",
+  },
+  peda: {
+    id: "peda",
+    name: "PEDA",
+    url: "https://github.com/longld/peda",
+    description: "Python Exploit Development Assistance for GDB.",
+  },
+  lldb: {
+    id: "lldb",
+    name: "LLDB",
+    url: "https://lldb.llvm.org/",
+    description: "Next-generation debugger from the LLVM project.",
+  },
+  x64dbg: {
+    id: "x64dbg",
+    name: "x64dbg",
+    url: "https://github.com/x64dbg/x64dbg",
+    description: "Open-source x64/x32 debugger for Windows.",
+  },
+  windbg: {
+    id: "windbg",
+    name: "WinDbg",
+    url: "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/",
+    description: "Microsoft debugger for Windows kernel and user mode.",
+  },
+  ollydbg: {
+    id: "ollydbg",
+    name: "OllyDbg",
+    url: "https://www.ollydbg.de/",
+    description: "Classic 32-bit Windows assembler-level debugger.",
+  },
+  "immunity-debugger": {
+    id: "immunity-debugger",
+    name: "Immunity Debugger",
+    url: "https://www.immunityinc.com/products/debugger/",
+    description: "Windows debugger with Python scripting for exploit development.",
+  },
+  rr: {
+    id: "rr",
+    name: "rr",
+    url: "https://github.com/rr-debugger/rr",
+    description: "Record and replay deterministic debugger for Linux.",
+  },
+  dbgshell: {
+    id: "dbgshell",
+    name: "DbgX",
+    url: "https://github.com/microsoft/DbgShell",
+    description: "Microsoft debugger engine and shell (DbgX).",
+  },
+  valgrind: {
+    id: "valgrind",
+    name: "Valgrind",
+    url: "https://valgrind.org/",
+    description: "Instrumentation framework for memory debugging, profiling, and analysis.",
+  },
+
+  // Binary analysis and inspection
+  binutils: {
+    id: "binutils",
+    name: "GNU Binutils",
+    url: "https://www.gnu.org/software/binutils/",
+    description: "Collection of binary tools including ld, as, and objdump.",
+  },
+  objdump: {
+    id: "objdump",
+    name: "objdump",
+    url: "https://sourceware.org/binutils/",
+    description: "Display information from object files and disassemble code.",
+  },
+  readelf: {
+    id: "readelf",
+    name: "readelf",
+    url: "https://sourceware.org/binutils/",
+    description: "Display information about ELF files.",
+  },
+  strings: {
+    id: "strings",
+    name: "strings",
+    url: "https://sourceware.org/binutils/",
+    description: "Print printable character sequences from files.",
+  },
+  file: {
+    id: "file",
+    name: "file",
+    url: "https://github.com/file/file",
+    description: "Determine file type from magic bytes.",
+  },
+  die: {
+    id: "die",
+    name: "Detect It Easy (DIE)",
+    url: "https://github.com/horsicq/DIE-engine",
+    description: "Identify binary types, compilers, packers, and protectors.",
+  },
+  "pe-bear": {
+    id: "pe-bear",
+    name: "PE-bear",
+    url: "https://github.com/hasherezade/pe-bear",
+    description: "PE file viewer and editor.",
+  },
+  "cff-explorer": {
+    id: "cff-explorer",
+    name: "CFF Explorer",
+    url: "https://ntcore.com/exsuite.php",
+    description: "PE editing and inspection suite for Windows.",
+  },
+  pestudio: {
+    id: "pestudio",
+    name: "pestudio",
+    url: "https://www.winitor.com/",
+    description: "PE file inspection tool with malware indicators.",
+  },
+  lief: {
+    id: "lief",
+    name: "LIEF",
+    url: "https://github.com/lief-project/LIEF",
+    description: "Library to parse, modify, and abstract ELF, PE, and Mach-O formats.",
+  },
+  capstone: {
+    id: "capstone",
+    name: "Capstone",
+    url: "https://github.com/capstone-engine/capstone",
+    description: "Multi-architecture disassembly framework.",
+  },
+  keystone: {
+    id: "keystone",
+    name: "Keystone",
+    url: "https://github.com/keystone-engine/keystone",
+    description: "Assembler framework for multiple architectures.",
+  },
+  zydis: {
+    id: "zydis",
+    name: "Zydis",
+    url: "https://github.com/zyantific/zydis",
+    description: "Fast x86/x86-64 disassembler and decoder library.",
+  },
+  distorm: {
+    id: "distorm",
+    name: "distorm",
+    url: "https://github.com/gdabah/distorm",
+    description: "Powerful x86/x64 disassembler library.",
+  },
+  "kaitai-struct": {
+    id: "kaitai-struct",
+    name: "Kaitai Struct",
+    url: "https://github.com/kaitai-io/kaitai_struct",
+    description: "Declarative language for describing binary formats and generating parsers.",
+  },
+
+  // Symbolic execution and automated analysis
+  angr: {
+    id: "angr",
+    name: "angr",
+    url: "https://github.com/angr/angr",
+    description: "Binary analysis platform with symbolic execution and VEX IR.",
+  },
+  "angr-management": {
+    id: "angr-management",
+    name: "angr-management",
+    url: "https://github.com/angr/angr-management",
+    description: "GUI front-end for angr.",
+  },
+  triton: {
+    id: "triton",
+    name: "Triton",
+    url: "https://github.com/JonathanSalwan/Triton",
+    description: "Dynamic binary analysis framework with symbolic execution.",
+  },
+  unicorn: {
+    id: "unicorn",
+    name: "Unicorn Engine",
+    url: "https://github.com/unicorn-engine/unicorn",
+    description: "CPU emulator framework based on QEMU.",
+  },
+  z3: {
+    id: "z3",
+    name: "Z3 Solver",
+    url: "https://github.com/Z3Prover/z3",
+    description: "SMT solver for symbolic execution and constraint solving.",
+  },
+  miasm: {
+    id: "miasm",
+    name: "Miasm",
+    url: "https://github.com/cea-sec/miasm",
+    description: "Reverse-engineering framework with symbolic execution and IR.",
+  },
+  barf: {
+    id: "barf",
+    name: "BARF",
+    url: "https://github.com/programa-stic/barf-project",
+    description: "Binary Analysis and Reverse-engineering Framework.",
+  },
+  s2e: {
+    id: "s2e",
+    name: "S2E",
+    url: "https://github.com/S2E/s2e",
+    description: "Selective symbolic execution platform.",
+  },
+  klee: {
+    id: "klee",
+    name: "KLEE",
+    url: "https://github.com/klee/klee",
+    description: "Symbolic virtual machine built on LLVM.",
+  },
+  qiling: {
+    id: "qiling",
+    name: "Qiling Framework",
+    url: "https://github.com/qilingframework/qiling",
+    description: "Advanced binary emulation framework.",
+  },
+  manticore: {
+    id: "manticore",
+    name: "Manticore",
+    url: "https://github.com/trailofbits/manticore",
+    description: "Symbolic execution tool for binaries and smart contracts.",
+  },
+  bap: {
+    id: "bap",
+    name: "BAP",
+    url: "https://github.com/BinaryAnalysisPlatform/bap",
+    description: "Binary Analysis Platform with IR lifting.",
+  },
+  vivisect: {
+    id: "vivisect",
+    name: "Vivisect",
+    url: "https://github.com/vivisect/vivisect",
+    description: "Python-based static binary analysis framework.",
+  },
+
+  // Dynamic instrumentation and API tracing
+  frida: {
+    id: "frida",
+    name: "Frida",
+    url: "https://github.com/frida/frida",
+    description: "Dynamic instrumentation toolkit for native and mobile apps.",
+  },
+  "frida-tools": {
+    id: "frida-tools",
+    name: "Frida Scripts",
+    url: "https://github.com/frida/frida-tools",
+    description: "CLI tools and scripts for Frida.",
+  },
+  dynamorio: {
+    id: "dynamorio",
+    name: "DynamoRIO",
+    url: "https://github.com/DynamoRIO/dynamorio",
+    description: "Dynamic binary instrumentation and analysis framework.",
+  },
+  "intel-pin": {
+    id: "intel-pin",
+    name: "Intel Pin",
+    url: "https://www.intel.com/content/www/us/en/developer/articles/tool/pin-a-dynamic-binary-instrumentation-tool.html",
+    description: "Dynamic binary instrumentation tool for program analysis.",
+  },
+  dtrace: {
+    id: "dtrace",
+    name: "DTrace",
+    url: "https://github.com/opendtrace/opendtrace",
+    description: "Dynamic tracing framework for system and program analysis.",
+  },
+  strace: {
+    id: "strace",
+    name: "strace",
+    url: "https://github.com/strace/strace",
+    description: "Trace system calls and signals.",
+  },
+  ltrace: {
+    id: "ltrace",
+    name: "ltrace",
+    url: "https://github.com/dkogan/ltrace",
+    description: "Trace library calls of a program.",
+  },
+  sysmon: {
+    id: "sysmon",
+    name: "Sysmon",
+    url: "https://github.com/Microsoft/Sysmon",
+    description: "Windows system monitoring tool for process and network events.",
+  },
+  "api-monitor": {
+    id: "api-monitor",
+    name: "API Monitor",
+    url: "https://www.rohitab.com/apimonitor",
+    description: "Monitor and control API calls made by applications.",
+  },
+  winapioverride: {
+    id: "winapioverride",
+    name: "WinAPIOverride",
+    url: "https://github.com/Th3Spl/WinAPIOverride",
+    description: "API monitoring and hooking tool for Windows.",
+  },
+
+  // Binary emulation and architecture tools
+  qemu: {
+    id: "qemu",
+    name: "QEMU",
+    url: "https://github.com/qemu/qemu",
+    description: "Open-source machine emulator and virtualizer.",
+  },
+  bochs: {
+    id: "bochs",
+    name: "Bochs",
+    url: "https://github.com/bochs-emu/Bochs",
+    description: "x86 emulator and debugger.",
+  },
+  dosbox: {
+    id: "dosbox",
+    name: "DOSBox",
+    url: "https://github.com/dosbox-staging/dosbox-staging",
+    description: "DOS/x86 emulator focused on retro software.",
+  },
+  llvm: {
+    id: "llvm",
+    name: "LLVM",
+    url: "https://github.com/llvm/llvm-project",
+    description: "Compiler infrastructure and toolchain projects.",
+  },
+  "llvm-mca": {
+    id: "llvm-mca",
+    name: "LLVM-MCA",
+    url: "https://llvm.org/docs/CommandGuide/llvm-mca.html",
+    description: "LLVM Machine Code Analyzer for CPU pipeline modeling.",
+  },
+  "crosstool-ng": {
+    id: "crosstool-ng",
+    name: "Cross-compiler collection",
+    url: "https://github.com/crosstool-ng/crosstool-ng",
+    description: "Automated toolchain builder for cross-compiling.",
+  },
+
+  // ELF and Linux reversing tools
+  checksec: {
+    id: "checksec",
+    name: "checksec",
+    url: "https://github.com/slimm609/checksec",
+    description: "Check ELF/PE security mitigations enabled in binaries.",
+  },
+  pwntools: {
+    id: "pwntools",
+    name: "pwntools",
+    url: "https://github.com/Gallopsled/pwntools",
+    description: "CTF framework and exploit development library.",
+  },
+  patchelf: {
+    id: "patchelf",
+    name: "patchelf",
+    url: "https://github.com/NixOS/patchelf",
+    description: "Modify ELF executables and shared libraries.",
+  },
+  elfutils: {
+    id: "elfutils",
+    name: "elfutils",
+    url: "https://sourceware.org/elfutils/",
+    description: "ELF and DWARF utilities for Linux.",
+  },
+  pyelftools: {
+    id: "pyelftools",
+    name: "pyelftools",
+    url: "https://github.com/eliben/pyelftools",
+    description: "Python library for parsing ELF and DWARF files.",
+  },
+  elfio: {
+    id: "elfio",
+    name: "ELFIO",
+    url: "https://github.com/serge1/ELFIO",
+    description: "Header-only C++ ELF reader/writer library.",
+  },
+  libelf: {
+    id: "libelf",
+    name: "libelf",
+    url: "https://sourceware.org/elfutils/",
+    description: "ELF access library.",
+  },
+  pahole: {
+    id: "pahole",
+    name: "pahole",
+    url: "https://github.com/acmel/dwarves",
+    description: "Inspect DWARF debug info and C structs in binaries.",
+  },
+  "eu-readelf": {
+    id: "eu-readelf",
+    name: "eu-readelf",
+    url: "https://sourceware.org/elfutils/",
+    description: "elfutils' readelf implementation.",
+  },
+
+  // Windows PE and .NET reversing
+  dnspy: {
+    id: "dnspy",
+    name: "dnSpyEx",
+    url: "https://github.com/dnSpyEx/dnSpy",
+    description: ".NET debugger and assembly editor.",
+  },
+  ilspy: {
+    id: "ilspy",
+    name: "ILSpy",
+    url: "https://github.com/icsharpcode/ILSpy",
+    description: "Open-source .NET assembly browser and decompiler.",
+  },
+  dotpeek: {
+    id: "dotpeek",
+    name: "dotPeek",
+    url: "https://www.jetbrains.com/decompiler/",
+    description: "Free .NET decompiler from JetBrains.",
+  },
+  de4dot: {
+    id: "de4dot",
+    name: "de4dot",
+    url: "https://github.com/de4dot/de4dot",
+    description: ".NET deobfuscator and unpacker.",
+  },
+  dnlib: {
+    id: "dnlib",
+    name: "dnlib",
+    url: "https://github.com/0xd4d/dnlib",
+    description: "Library for reading and writing .NET assemblies.",
+  },
+  "mono-cecil": {
+    id: "mono-cecil",
+    name: "Mono.Cecil",
+    url: "https://github.com/jbevain/cecil",
+    description: "Library to generate and inspect .NET assemblies.",
+  },
+  "resource-hacker": {
+    id: "resource-hacker",
+    name: "Resource Hacker",
+    url: "https://www.angusj.com/resourcehacker/",
+    description: "Resource editor/viewer for Windows binaries.",
+  },
+
+  // Android and mobile application reversing
+  jadx: {
+    id: "jadx",
+    name: "JADX",
+    url: "https://github.com/skylot/jadx",
+    description: "Dex to Java decompiler for Android APKs.",
+  },
+  apktool: {
+    id: "apktool",
+    name: "Apktool",
+    url: "https://github.com/iBotPeaches/Apktool",
+    description: "Reverse-engineer and rebuild Android APK resources.",
+  },
+  objection: {
+    id: "objection",
+    name: "Objection",
+    url: "https://github.com/sensepost/objection",
+    description: "Runtime mobile exploration toolkit powered by Frida.",
+  },
+  mobsf: {
+    id: "mobsf",
+    name: "MobSF",
+    url: "https://github.com/MobSF/Mobile-Security-Framework-MobSF",
+    description: "Mobile application security testing framework.",
+  },
+  "bytecode-viewer": {
+    id: "bytecode-viewer",
+    name: "Bytecode Viewer",
+    url: "https://github.com/Konloch/bytecode-viewer",
+    description: "Java decompiler and bytecode analysis tool.",
+  },
+  smali: {
+    id: "smali",
+    name: "Smali/Baksmali",
+    url: "https://github.com/JesusFreke/smali",
+    description: "Assembler/disassembler for Android's dex format.",
+  },
+  apkid: {
+    id: "apkid",
+    name: "APKiD",
+    url: "https://github.com/rednaga/APKiD",
+    description: "Identify APK compilers, packers, and obfuscators.",
+  },
+  gda: {
+    id: "gda",
+    name: "GDA",
+    url: "https://github.com/charles2gan/GDA-android-reversing-Tool",
+    description: "Android reverse-engineering and decompilation tool.",
+  },
+  androguard: {
+    id: "androguard",
+    name: "Androguard",
+    url: "https://github.com/androguard/androguard",
+    description: "Python framework for Android app analysis.",
+  },
+
+  // Python and JavaScript reversing
+  uncompyle6: {
+    id: "uncompyle6",
+    name: "uncompyle6",
+    url: "https://github.com/rocky/python-uncompyle6",
+    description: "Python cross-version bytecode decompiler and disassembler.",
+  },
+  decompyle3: {
+    id: "decompyle3",
+    name: "decompyle3",
+    url: "https://github.com/rocky/python-decompile3",
+    description: "Modern Python bytecode decompiler.",
+  },
+  pycdc: {
+    id: "pycdc",
+    name: "pycdc",
+    url: "https://github.com/zrax/pycdc",
+    description: "C++ Python bytecode decompiler.",
+  },
+  pyinstxtractor: {
+    id: "pyinstxtractor",
+    name: "pyinstxtractor",
+    url: "https://github.com/extremecoders-re/pyinstxtractor",
+    description: "Extract PyInstaller archives.",
+  },
+  pylingual: {
+    id: "pylingual",
+    name: "PyLingual",
+    url: "https://github.com/syssec-utd/pylingual",
+    description: "Python bytecode decompiler for multiple versions.",
+  },
+  jpexs: {
+    id: "jpexs",
+    name: "JPEXS Free Flash Decompiler",
+    url: "https://github.com/jindrapetrik/jpexs-decompiler",
+    description: "SWF/Flash decompiler and editor.",
+  },
+  de4js: {
+    id: "de4js",
+    name: "de4js",
+    url: "https://github.com/lelinhtinh/de4js",
+    description: "JavaScript deobfuscator and unpacker.",
+  },
+  webcrack: {
+    id: "webcrack",
+    name: "WebCrack",
+    url: "https://github.com/j4k0xb/webcrack",
+    description: "Deobfuscate and unminify JavaScript bundles.",
+  },
+
+  // Obfuscation, unpacking and deobfuscation
+  upx: {
+    id: "upx",
+    name: "UPX",
+    url: "https://github.com/upx/upx",
+    description: "The Ultimate Packer for eXecutables.",
+  },
+  unipacker: {
+    id: "unipacker",
+    name: "Unpacker",
+    url: "https://github.com/unipacker/unipacker",
+    description: "Automatic unpacking engine for packers.",
+  },
+  "pe-sieve": {
+    id: "pe-sieve",
+    name: "PE-sieve",
+    url: "https://github.com/hasherezade/pe-sieve",
+    description: "Detect and dump malicious code injected in running processes.",
+  },
+  scylla: {
+    id: "scylla",
+    name: "Scylla",
+    url: "https://github.com/NtQuery/Scylla",
+    description: "PE import and dump reconstruction tool for unpacked binaries.",
+  },
+  titanhide: {
+    id: "titanhide",
+    name: "TitanHide",
+    url: "https://github.com/mrexodia/TitanHide",
+    description: "Kernel-mode hiding driver for anti-debug bypass.",
+  },
+  "x64dbg-plugins": {
+    id: "x64dbg-plugins",
+    name: "x64dbg plugins",
+    url: "https://github.com/x64dbg/PluginTemplate",
+    description: "x64dbg plugin template and plugin examples.",
+  },
+  floss: {
+    id: "floss",
+    name: "FLOSS",
+    url: "https://github.com/mandiant/flare-floss",
+    description: "Automatically extract obfuscated strings from executable files.",
+  },
+  capa: {
+    id: "capa",
+    name: "capa",
+    url: "https://github.com/mandiant/capa",
+    description: "Identify capabilities in executable files using rules.",
+  },
+  pefile: {
+    id: "pefile",
+    name: "pefile",
+    url: "https://github.com/erocarrera/pefile",
+    description: "Python PE file parsing library.",
+  },
+  scyllahide: {
+    id: "scyllahide",
+    name: "ScyllaHide",
+    url: "https://github.com/x64dbg/ScyllaHide",
+    description: "Anti-anti-debugging plugin for debuggers.",
+  },
+
+  // Binary diffing and patch analysis
+  diaphora: {
+    id: "diaphora",
+    name: "Diaphora",
+    url: "https://github.com/joxeankoret/diaphora",
+    description: "Binary diffing plugin for IDA Pro.",
+  },
+  bindiff: {
+    id: "bindiff",
+    name: "BinDiff",
+    url: "https://github.com/google/bindiff",
+    description: "Binary diffing and similarity analysis tool.",
+  },
+  darungrim: {
+    id: "darungrim",
+    name: "DarunGrim",
+    url: "https://github.com/ohjeongwook/DarunGrim",
+    description: "Binary diffing tool for Windows PE files.",
+  },
+  ddisasm: {
+    id: "ddisasm",
+    name: "DDisasm",
+    url: "https://github.com/GrammaTech/ddisasm",
+    description: "Disassembler converting binaries to Datalog/GTIRB.",
+  },
+  binexport: {
+    id: "binexport",
+    name: "BinExport",
+    url: "https://github.com/google/binexport",
+    description: "Export tool for binary diffing (BinDiff/BinNavi).",
+  },
+  "ghidra-vt": {
+    id: "ghidra-vt",
+    name: "Ghidra Version Tracking",
+    url: "https://github.com/NationalSecurityAgency/ghidra",
+    description: "Ghidra's version tracking feature for binary diffing.",
+  },
+  radiff2: {
+    id: "radiff2",
+    name: "radiff2",
+    url: "https://github.com/radareorg/radare2",
+    description: "Binary diffing tool from radare2.",
+  },
+
+  // Malware and executable analysis utilities
+  yara: {
+    id: "yara",
+    name: "YARA",
+    url: "https://github.com/VirusTotal/yara",
+    description: "Pattern matching tool for malware identification.",
+  },
+  "yara-x": {
+    id: "yara-x",
+    name: "YARA-X",
+    url: "https://github.com/VirusTotal/yara-x",
+    description: "Rust rewrite of the YARA pattern matching engine.",
+  },
+  hollowshunter: {
+    id: "hollowshunter",
+    name: "HollowsHunter",
+    url: "https://github.com/hasherezade/hollows_hunter",
+    description: "Scans processes for detected malicious implants and dumps them.",
+  },
+  "fakenet-ng": {
+    id: "fakenet-ng",
+    name: "FakeNet-NG",
+    url: "https://github.com/mandiant/flare-fakenet-ng",
+    description: "Dynamic network analysis tool for Windows.",
+  },
+  volatility3: {
+    id: "volatility3",
+    name: "Volatility 3",
+    url: "https://github.com/volatilityfoundation/volatility3",
+    description: "Memory forensics framework.",
+  },
+
+  // Resource directories
+  "awesome-re": {
+    id: "awesome-re",
+    name: "awesome-reverse-engineering",
+    url: "https://github.com/morluto/awesome-reverse-engineering",
+    description: "Curated list of reverse-engineering tools, write-ups, and resources.",
+  },
+  "wtsxdev-re": {
+    id: "wtsxdev-re",
+    name: "wtsxDev reverse-engineering",
+    url: "https://github.com/wtsxDev/reverse-engineering",
+    description: "Large collection of reverse-engineering resources and tooling.",
+  },
+  "alphaseclab-re": {
+    id: "alphaseclab-re",
+    name: "alphaSeclab Reverse-Engineering",
+    url: "https://github.com/alphaSeclab/Reverse-Engineering",
+    description: "Collection of reverse-engineering papers, tools, and notes.",
+  },
+  "z0fcourse-re": {
+    id: "z0fcourse-re",
+    name: "0xZ0F Z0FCourse_ReverseEngineering",
+    url: "https://github.com/0xZ0F/Z0FCourse_ReverseEngineering",
+    description: "Hands-on reverse-engineering course and exercises.",
+  },
+  "blackbeard666-re": {
+    id: "blackbeard666-re",
+    name: "blackbeard666 Reverse-Engineering",
+    url: "https://github.com/blackbeard666/Reverse-Engineering",
+    description: "Reverse-engineering notes and resources.",
+  },
+  "gh-topic-reverse-engineering": {
+    id: "gh-topic-reverse-engineering",
+    name: "GitHub topic: reverse-engineering",
+    url: "https://github.com/topics/reverse-engineering",
+    description: "GitHub repositories tagged reverse-engineering.",
+  },
+  "gh-topic-binary-analysis": {
+    id: "gh-topic-binary-analysis",
+    name: "GitHub topic: binary-analysis",
+    url: "https://github.com/topics/binary-analysis",
+    description: "GitHub repositories tagged binary-analysis.",
+  },
+  "gh-topic-decompiler": {
+    id: "gh-topic-decompiler",
+    name: "GitHub topic: decompiler",
+    url: "https://github.com/topics/decompiler",
+    description: "GitHub repositories tagged decompiler.",
+  },
+  "gh-topic-disassembler": {
+    id: "gh-topic-disassembler",
+    name: "GitHub topic: disassembler",
+    url: "https://github.com/topics/disassembler",
+    description: "GitHub repositories tagged disassembler.",
+  },
+};
+
+export const RE_TOOL_GROUPS: ReToolGroup[] = [
+  {
+    id: "disassemblers-and-decompilers",
+    name: "Disassemblers and Decompilers",
+    description: "Essential disassembler and decompiler tools for static binary analysis.",
+    toolIds: [
+      "ghidra",
+      "ida-free",
+      "ida-pro",
+      "binary-ninja",
+      "radare2",
+      "rizin",
+      "cutter",
+      "retdec",
+      "snowman",
+      "reko",
+      "boomerang",
+      "jeb",
+      "hopper",
+      "decompiler-explorer",
+      "redasm",
+    ],
+  },
+  {
+    id: "debuggers-and-dynamic-analysis",
+    name: "Debuggers and Dynamic Analysis",
+    description: "Debuggers, GDB plugins, and dynamic analysis helpers.",
+    toolIds: [
+      "gdb",
+      "pwndbg",
+      "gef",
+      "peda",
+      "lldb",
+      "x64dbg",
+      "windbg",
+      "ollydbg",
+      "immunity-debugger",
+      "rr",
+      "dbgshell",
+      "valgrind",
+    ],
+  },
+  {
+    id: "binary-analysis-and-inspection",
+    name: "Binary Analysis and Inspection",
+    description: "Binary format inspection, disassembly libraries, and metadata tools.",
+    toolIds: [
+      "binutils",
+      "objdump",
+      "readelf",
+      "strings",
+      "file",
+      "die",
+      "pe-bear",
+      "cff-explorer",
+      "pestudio",
+      "lief",
+      "capstone",
+      "keystone",
+      "zydis",
+      "distorm",
+      "kaitai-struct",
+    ],
+  },
+  {
+    id: "symbolic-execution-and-automated-analysis",
+    name: "Symbolic Execution and Automated Analysis",
+    description: "Advanced CTF reversing: symbolic execution, emulation, and analysis frameworks.",
+    toolIds: [
+      "angr",
+      "angr-management",
+      "triton",
+      "unicorn",
+      "z3",
+      "miasm",
+      "barf",
+      "s2e",
+      "klee",
+      "qiling",
+      "manticore",
+      "bap",
+      "vivisect",
+    ],
+  },
+  {
+    id: "dynamic-instrumentation-and-api-tracing",
+    name: "Dynamic Instrumentation and API Tracing",
+    description: "Runtime instrumentation, tracing, and API monitoring tooling.",
+    toolIds: [
+      "frida",
+      "frida-tools",
+      "dynamorio",
+      "intel-pin",
+      "dtrace",
+      "strace",
+      "ltrace",
+      "sysmon",
+      "api-monitor",
+      "winapioverride",
+    ],
+  },
+  {
+    id: "binary-emulation-and-architecture-tools",
+    name: "Binary Emulation and Architecture Tools",
+    description: "Emulators, assembler/disassembler libraries, and architecture toolchains.",
+    toolIds: [
+      "unicorn",
+      "qemu",
+      "qiling",
+      "bochs",
+      "dosbox",
+      "capstone",
+      "keystone",
+      "llvm",
+      "llvm-mca",
+      "crosstool-ng",
+    ],
+  },
+  {
+    id: "elf-and-linux-reversing-tools",
+    name: "ELF and Linux Reversing Tools",
+    description: "ELF inspection, mitigation checks, and Linux exploit tooling.",
+    toolIds: [
+      "checksec",
+      "pwntools",
+      "patchelf",
+      "elfutils",
+      "pyelftools",
+      "lief",
+      "elfio",
+      "libelf",
+      "pahole",
+      "eu-readelf",
+    ],
+  },
+  {
+    id: "windows-pe-and-net-reversing",
+    name: "Windows PE and .NET Reversing",
+    description: ".NET decompilers, PE editors, and Windows binary inspection tools.",
+    toolIds: [
+      "dnspy",
+      "ilspy",
+      "dotpeek",
+      "de4dot",
+      "dnlib",
+      "mono-cecil",
+      "pe-bear",
+      "die",
+      "resource-hacker",
+      "cff-explorer",
+    ],
+  },
+  {
+    id: "android-and-mobile-application-reversing",
+    name: "Android and Mobile Application Reversing",
+    description: "Android decompilers, APK tooling, and mobile instrumentation frameworks.",
+    toolIds: [
+      "jadx",
+      "apktool",
+      "frida",
+      "objection",
+      "mobsf",
+      "bytecode-viewer",
+      "smali",
+      "apkid",
+      "gda",
+      "androguard",
+    ],
+  },
+  {
+    id: "python-and-javascript-reversing",
+    name: "Python and JavaScript Reversing",
+    description: "Bytecode decompilers and deobfuscators for Python, JavaScript, and Flash.",
+    toolIds: [
+      "uncompyle6",
+      "decompyle3",
+      "pycdc",
+      "pyinstxtractor",
+      "pylingual",
+      "jpexs",
+      "jadx",
+      "bytecode-viewer",
+      "de4js",
+      "webcrack",
+    ],
+  },
+  {
+    id: "obfuscation-unpacking-and-deobfuscation",
+    name: "Obfuscation, Unpacking and Deobfuscation",
+    description: "Packers, unpackers, anti-debug helpers, and deobfuscation utilities.",
+    toolIds: [
+      "upx",
+      "unipacker",
+      "pe-sieve",
+      "scylla",
+      "titanhide",
+      "x64dbg-plugins",
+      "de4dot",
+      "retdec",
+      "floss",
+      "capa",
+      "pefile",
+      "scyllahide",
+    ],
+  },
+  {
+    id: "binary-diffing-and-patch-analysis",
+    name: "Binary Diffing and Patch Analysis",
+    description: "Binary diffing, version tracking, and patch analysis tools.",
+    toolIds: [
+      "diaphora",
+      "bindiff",
+      "darungrim",
+      "ddisasm",
+      "binexport",
+      "ghidra-vt",
+      "radiff2",
+    ],
+  },
+  {
+    id: "malware-and-executable-analysis-utilities",
+    name: "Malware and Executable Analysis Utilities",
+    description: "Capability detection, string extraction, YARA, and memory/network analysis.",
+    toolIds: [
+      "capa",
+      "floss",
+      "yara",
+      "yara-x",
+      "pe-sieve",
+      "hollowshunter",
+      "fakenet-ng",
+      "pestudio",
+      "die",
+      "volatility3",
+    ],
+  },
+  {
+    id: "complete-reverse-engineering-resource-directories",
+    name: "Complete Reverse Engineering Resource Directories",
+    description: "Curated lists and GitHub topic pages for discovering more tools and plugins.",
+    toolIds: [
+      "awesome-re",
+      "wtsxdev-re",
+      "alphaseclab-re",
+      "z0fcourse-re",
+      "blackbeard666-re",
+      "gh-topic-reverse-engineering",
+      "gh-topic-binary-analysis",
+      "gh-topic-decompiler",
+      "gh-topic-disassembler",
+    ],
+  },
+];
+
+export function reToolsForGroup(group: ReToolGroup): ReTool[] {
+  return group.toolIds
+    .map((id) => RE_TOOLS[id])
+    .filter((tool): tool is ReTool => Boolean(tool));
+}
+
+export function reToolHostname(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+}

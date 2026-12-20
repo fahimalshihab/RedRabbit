@@ -1,5 +1,5 @@
 # Runtime data and secrets
-data/
+/data/
 .env
 *.db
 *.db-shm
