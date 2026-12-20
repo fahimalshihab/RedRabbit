@@ -1,0 +1,96 @@
+id: ftp-07-data-channel
+name: "FTP 07 · Data Channel Modes"
+version: 1.0.0
+
+category: network-security
+difficulty: intermediate
+estimated_minutes: 25
+
+description: >
+  Inspect the FTP data-channel negotiation and submit the reply code that
+  announces passive mode.
+
+environment:
+  provider: libvirt
+  target_image: redrabbit-metasploitable2
+
+learning_goals:
+  - Explain the difference between the FTP control and data connections.
+  - Understand passive (PASV) and active (PORT) connection modes.
+  - Interpret the 227 passive-mode reply.
+
+suggested_commands:
+  - label: Request a passive data port
+    command: "ftp -p {host} {port_21}"
+    description: Log in as anonymous, then run quote PASV.
+
+objectives:
+  - id: identify-ftp-service
+    internal: true
+    title: Confirm the FTP service
+    description: Verify that the FTP control port is reachable on the target.
+    xp: 10
+    validation:
+      type: service_check
+      port: 21
+
+  - id: submit-pasv-code
+    title: Submit the passive-mode reply code
+    description: >
+      Send PASV over the control channel and submit the three-digit reply code
+      that announces the data port.
+    xp: 45
+    validation:
+      type: flag_check
+      flag_sha256: dfe62e836a0a6f2633422230c81287700a56e2639652c73f264e6562220c207a
+
+hints:
+  - level: 1
+    objective_id: submit-pasv-code
+    text: Log in with the FTP client, then send the raw PASV command using quote PASV.
+  - level: 2
+    objective_id: submit-pasv-code
+    text: The server reply starts with a three-digit code followed by "Entering Passive Mode".
+  - level: 3
+    objective_id: submit-pasv-code
+    text: Submit the reply code 227.
+
+lessons:
+  - id: pasv-negotiation
+    title: "01 · Passive and active data channels"
+    summary: See how FTP negotiates a second TCP connection for data.
+    blocks:
+      - type: text
+        content: |
+          FTP keeps commands and replies on the TCP 21 control connection, but
+          directory listings and file contents use a separate data connection.
+
+          In passive mode (`PASV`) the client asks the server to open a data
+          port and the server answers with a `227` reply containing the address
+          and port. In active mode (`PORT`) the client tells the server where to
+          connect back.
+      - type: command
+        label: Ask the server for a passive data port
+        command: "ftp -p {host} {port_21}"
+        description: "Log in as anonymous, then run: quote PASV"
+        expected_output: |
+          227 Entering Passive Mode (192,168,170,20,174,54).
+        note: The numbers in parentheses encode the server address and data port.
+      - type: table
+        title: Data channel modes
+        headers: [Mode, Command, Who opens the data connection]
+        rows:
+          - ["Passive", "PASV", "Client connects to the server's advertised port"]
+          - ["Active", "PORT", "Server connects back to the client's advertised port"]
+      - type: callout
+        tone: info
+        title: Port-forward limitation
+        content: >
+          In RedRabbit port-forward mode only allowlisted control ports such as
+          TCP 21 are forwarded. The PASV reply is still visible on the control
+          channel; the separate data connection may fail or time out.
+      - type: callout
+        tone: info
+        title: Submit your answer
+        content: >
+          Submit the three-digit reply code from the PASV response.

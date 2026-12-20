@@ -1,0 +1,100 @@
+id: ssh-08-port-forwarding
+name: SSH 08 · Local Port Forwarding
+version: 1.0.0
+category: network-security
+difficulty: advanced
+estimated_minutes: 35
+description: Create an SSH local port-forward tunnel and use it to read the MySQL handshake from a target-local port.
+environment:
+  provider: libvirt
+  target_image: redrabbit-metasploitable2
+learning_goals:
+- Understand SSH local port forwarding (-L).
+- Create an encrypted tunnel to target 127.0.0.1:3306.
+- Read the tunneled service handshake and submit the MySQL version prefix.
+suggested_commands:
+- label: Start the SSH local tunnel (terminal 1)
+  command: sshpass -p msfadmin ssh -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa -o StrictHostKeyChecking=no
+    -o UserKnownHostsFile=/dev/null -p {port_22} -N -L 13306:127.0.0.1:3306 msfadmin@{host}
+  description: Keep this terminal open while the tunnel is active.
+- label: Probe the tunneled port (terminal 2)
+  command: nc -w 2 127.0.0.1 13306 | strings | head -5
+  description: Read the service handshake through the local tunnel endpoint.
+objectives:
+- id: identify-ssh
+  internal: true
+  title: Confirm the SSH service
+  description: Verify that the SSH port is reachable on the target.
+  xp: 10
+  validation:
+    type: service_check
+    port: 22
+- id: submit-forwarding
+  title: Submit the tunneled MySQL version prefix
+  description: Create the SSH local tunnel and submit the MySQL version prefix (before the hyphen) shown by the handshake
+    on 127.0.0.1:13306.
+  xp: 60
+  validation:
+    type: flag_check
+    flag_sha256: dd9661acb2b5db99f81ce3b4f184cdc4bbfa01bd83d13d7941a726670ac95c56
+hints:
+- level: 1
+  objective_id: null
+  text: Start the tunnel in terminal 1, then run the nc command in terminal 2.
+- level: 2
+  objective_id: null
+  text: The handshake contains a string starting with 5.0.51a followed by a hyphen.
+- level: 3
+  objective_id: null
+  text: 'Submit exactly: 5.0.51a'
+lessons:
+- id: tunnel-setup
+  title: 01 · Create the SSH local tunnel
+  summary: Forward a local port through the encrypted SSH session.
+  blocks:
+  - type: text
+    content: 'SSH local port forwarding lets you reach a service that the target can see on its own localhost. The -L option
+      binds a local port on your machine and sends traffic through the encrypted SSH session to a host:port reachable from
+      the target.
+
+
+      Here -L 13306:127.0.0.1:3306 makes your local 127.0.0.1:13306 connect to target 127.0.0.1:3306. Leave this command running
+      in terminal 1.'
+  - type: command
+    label: Terminal 1 — start the local SSH tunnel
+    command: sshpass -p msfadmin ssh -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa -o StrictHostKeyChecking=no
+      -o UserKnownHostsFile=/dev/null -p {port_22} -N -L 13306:127.0.0.1:3306 msfadmin@{host}
+    description: Keep this terminal open while the tunnel is active.
+    expected_output: (terminal stays open — leave it running)
+    note: Press Ctrl+C in terminal 1 to close the tunnel when finished.
+  - type: table
+    title: Tunnel mapping
+    headers:
+    - Local endpoint
+    - Remote endpoint
+    - Purpose
+    rows:
+    - - 127.0.0.1:13306
+      - 127.0.0.1:3306 on target
+      - Reach the target-local MySQL port through SSH
+  - type: callout
+    tone: info
+    title: Two terminals
+    content: Run the tunnel command in terminal 1 and keep it open. Run the probe command in a second terminal.
+- id: tunnel-probe
+  title: 02 · Probe the forwarded service
+  summary: Connect to the local tunnel endpoint and read the service response.
+  blocks:
+  - type: text
+    content: With the tunnel running, connect to 127.0.0.1:13306 from your own machine. The SSH client forwards the bytes
+      to the target-local MySQL port. MySQL sends a binary handshake packet that contains the server version string.
+  - type: command
+    label: Terminal 2 — read the tunneled MySQL handshake
+    command: nc -w 2 127.0.0.1 13306 | strings | head -5
+    description: Read printable strings from the handshake through the local tunnel.
+    expected_output: 5.0.51a-3ubuntu5
+    note: The packet is binary; strings extracts the readable version text.
+  - type: callout
+    tone: info
+    title: Submit your answer
+    content: Submit the MySQL version prefix before the hyphen exactly as 5.0.51a.

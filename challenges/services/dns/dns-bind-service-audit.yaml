@@ -1,0 +1,136 @@
+id: dns-bind-service-audit
+name: DNS 01 · Discovery & Banner
+version: 1.0.0
+category: network-services
+difficulty: intermediate
+estimated_minutes: 25
+description: 'Investigate the BIND DNS service exposed by the target. Confirm TCP DNS reachability, understand what DNS version/zone
+  exposure can reveal, and explain how to harden a DNS server.
+
+
+  For this beginner lab, read the service response and submit the identifying answer.'
+environment:
+  provider: libvirt
+  target_image: redrabbit-metasploitable2
+learning_goals:
+- Identify a BIND DNS service on TCP port 53.
+- Understand DNS version disclosure, zone transfer, and open resolver risks.
+- Explain defensive DNS configuration and segmentation.
+- Read the service response and submit the required answer.
+suggested_commands:
+- label: Discover DNS
+  command: nmap -sV -p {port_53} {host}
+  description: Service-detect the forwarded DNS port(s).
+- label: Read the DNS answer
+  command: dig +tcp @{host} -p {port_53} -t txt -c ch version.bind +short
+  description: Query the BIND version and submit the version number without the surrounding quotes.
+objectives:
+- id: identify-dns
+  title: Identify the DNS service
+  description: Confirm TCP port 53 is reachable on the target.
+  xp: 25
+  validation:
+    type: service_check
+    port: 53
+  internal: true
+- id: explain-dns-risk
+  title: Explain DNS exposure risk
+  description: 'Explain the risks of exposing a legacy BIND DNS service and describe defensive controls.
+
+    '
+  xp: 50
+  validation:
+    type: instructor_review
+    rubric: 'Learner identifies version disclosure, zone-transfer misconfiguration, and open resolver/amplification risk,
+      and recommends restricting recursion/queries to trusted clients, disabling version disclosure, limiting zone transfers,
+      patching, and network segmentation.
+
+      '
+  internal: true
+- id: submit-answer
+  title: Submit the DNS answer
+  description: Query the BIND version and submit the version number without the surrounding quotes.
+  xp: 50
+  validation:
+    type: flag_check
+    flag_sha256: 2f890dd1306c05943f00d8035e8e7cc58c42efd2faaa2048a7e25bf390124fbd
+hints:
+- level: 1
+  objective_id: null
+  text: Use the Lesson 04 command for DNS from your external machine.
+- level: 2
+  objective_id: null
+  text: The TXT answer contains a quoted version such as "9.4.2"; submit only 9.4.2.
+- level: 3
+  objective_id: null
+  text: 'Submit exactly: 9.4.2'
+reset:
+  strategy: snapshot_restore
+lessons:
+- id: overview
+  title: 01 · Introduction to DNS
+  summary: What this service is, why it matters, and what you will do in this lab.
+  blocks:
+  - type: text
+    content: 'DNS is a network service on TCP port(s) 53. This beginner lab focuses on one practical task: discover the service
+      from your external machine, read its response, and submit the identifying answer.
+
+
+      Use the Lesson sections in order. Every command is safe to run against the isolated RedRabbit target only.'
+  - type: table
+    title: Lab facts
+    headers:
+    - Item
+    - Value
+    rows:
+    - - Service
+      - DNS
+    - - Port(s)
+      - '53'
+    - - Typical tools
+      - dig, nmap
+    - - Your task
+      - Query the BIND version and submit the version number without the surrounding quotes.
+- id: how-it-works
+  title: 02 · How DNS works
+  summary: A short protocol overview before you scan or connect.
+  blocks:
+  - type: text
+    content: 'DNS resolves names to addresses. BIND can disclose its version through a special version.bind TXT query, and
+      a poorly restricted server may also allow unwanted recursion or zone transfers.
+
+
+      In this lab, the RedRabbit host forwards an allowlisted TCP port from the target. You connect to the host IP and forwarded
+      port from your own Kali/Linux machine.'
+- id: discovery
+  title: 03 · Service Discovery
+  summary: Confirm the service is reachable from your external machine.
+  blocks:
+  - type: text
+    content: Run service/version detection from your external machine. The example uses the forwarded host port shown in Lab
+      Workspace; if you still see a placeholder, start the lab first.
+  - type: command
+    label: Discover the service
+    command: nmap -sV -p {port_53} {host}
+    description: Scan the allowlisted host-side forwarded port(s) with service detection.
+    expected_output: 'PORT     STATE SERVICE VERSION
+
+      53/tcp open  domain  ISC BIND 9.4.2'
+    note: The forwarded host port may differ from the target port shown in the service list.
+- id: read-answer
+  title: 04 · Read the answer
+  summary: Capture the identifying value and submit it in Your Task.
+  blocks:
+  - type: text
+    content: Query the BIND version and submit the version number without the surrounding quotes. Run the command below from
+      your external machine and use the response as your answer.
+  - type: command
+    label: Read the service response
+    command: dig +tcp @{host} -p {port_53} -t txt -c ch version.bind +short
+    description: Run this against the forwarded host port from your external machine.
+    expected_output: '"9.4.2"'
+    note: Submit the answer exactly as shown; do not include extra explanation.
+  - type: callout
+    tone: info
+    title: Submit your answer
+    content: After you see the value above, enter it in Your Task and click Submit answer. If you get stuck, use Hint.

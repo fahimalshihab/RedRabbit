@@ -1,0 +1,89 @@
+id: ssh-07-config-audit
+name: SSH 07 · Configuration Audit
+version: 1.0.0
+category: network-security
+difficulty: intermediate
+estimated_minutes: 25
+description: Inspect the SSH daemon configuration over the authenticated session and submit the PermitRootLogin directive.
+environment:
+  provider: libvirt
+  target_image: redrabbit-metasploitable2
+learning_goals:
+- Read sshd_config over an authenticated SSH session.
+- Identify risky SSH configuration settings.
+- Submit the exact PermitRootLogin directive line.
+suggested_commands:
+- label: Read the root-login setting
+  command: sshpass -p msfadmin ssh -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa -o StrictHostKeyChecking=no
+    -o UserKnownHostsFile=/dev/null -p {port_22} msfadmin@{host} "grep '^PermitRootLogin' /etc/ssh/sshd_config"
+  description: Log in over SSH and print the exact PermitRootLogin line.
+objectives:
+- id: identify-ssh
+  internal: true
+  title: Confirm the SSH service
+  description: Verify that the SSH port is reachable on the target.
+  xp: 10
+  validation:
+    type: service_check
+    port: 22
+- id: submit-audit
+  title: Submit the PermitRootLogin directive
+  description: Inspect /etc/ssh/sshd_config over SSH and submit the exact PermitRootLogin line returned by grep.
+  xp: 45
+  validation:
+    type: flag_check
+    flag_sha256: d03f926d89007daf217c5f4969a0e0e1ac8b21bc244c9986d5dcfd1ed8e35842
+hints:
+- level: 1
+  objective_id: null
+  text: Run the SSH command from the lesson to grep PermitRootLogin in /etc/ssh/sshd_config.
+- level: 2
+  objective_id: null
+  text: Submit the whole returned directive line, including the setting name and value.
+- level: 3
+  objective_id: null
+  text: 'Submit exactly: PermitRootLogin yes'
+lessons:
+- id: sshd-config-audit
+  title: 01 · Audit sshd_config
+  summary: Read key SSH server settings over your authenticated session.
+  blocks:
+  - type: text
+    content: 'The SSH daemon configuration file /etc/ssh/sshd_config controls authentication and remote-access behavior. Auditing
+      it after login often reveals risky settings such as direct root login, X11 forwarding, or weak legacy protocol options.
+
+
+      On this target PermitRootLogin is explicitly enabled, which is a significant hardening finding.'
+  - type: command
+    label: Check the PermitRootLogin directive
+    command: sshpass -p msfadmin ssh -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa -o StrictHostKeyChecking=no
+      -o UserKnownHostsFile=/dev/null -p {port_22} msfadmin@{host} "grep '^PermitRootLogin' /etc/ssh/sshd_config"
+    description: Read the PermitRootLogin line over the authenticated SSH session.
+    expected_output: PermitRootLogin yes
+    note: Submit the complete directive line printed by grep.
+  - type: table
+    title: Key sshd_config findings on this target
+    headers:
+    - Setting
+    - Value
+    rows:
+    - - Protocol
+      - '2'
+    - - PermitRootLogin
+      - 'yes'
+    - - PubkeyAuthentication
+      - 'yes'
+    - - PermitEmptyPasswords
+      - 'no'
+    - - X11Forwarding
+      - 'yes'
+    - - UsePAM
+      - 'yes'
+  - type: callout
+    tone: warning
+    title: Risk note
+    content: PermitRootLogin yes allows direct root login attempts, increasing exposure to credential attacks.
+  - type: callout
+    tone: info
+    title: Submit your answer
+    content: Submit the complete directive line exactly as PermitRootLogin yes.

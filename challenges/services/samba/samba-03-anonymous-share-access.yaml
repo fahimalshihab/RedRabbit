@@ -1,0 +1,63 @@
+id: samba-03-anonymous-share-access
+name: Samba 03 · Anonymous Share Access
+version: 1.0.0
+category: network-security
+difficulty: intermediate
+estimated_minutes: 25
+description: Access the tmp share anonymously and submit the status line confirming the login.
+environment:
+  provider: libvirt
+  target_image: redrabbit-metasploitable2
+learning_goals:
+- Connect to an SMB share anonymously.
+- List files inside a share with smbclient -c.
+- Submit the anonymous login status message.
+suggested_commands:
+- label: List the tmp share anonymously
+  command: smbclient -N //{host}/tmp -p {port_445} -c 'ls'
+  description: Connect to the tmp share over the forwarded SMB port and list its contents.
+objectives:
+- id: identify-service
+  internal: true
+  title: Confirm the Samba service
+  description: Verify that target TCP port 445 is reachable on the target.
+  xp: 10
+  validation:
+    type: service_check
+    port: 445
+- id: submit-answer
+  title: Submit the anonymous login status message
+  description: Connect to the tmp share anonymously with smbclient and submit the status line showing the login succeeded.
+  xp: 45
+  validation:
+    type: flag_check
+    flag_sha256: 3c69bf6726987ee8c758d3e03316e7cd1ed15944fc3c00c9cdb29fafd6a9f50b
+hints:
+- level: 1
+  objective_id: null
+  text: Run the smbclient -N //{host}/tmp command from the lesson.
+- level: 2
+  objective_id: null
+  text: Submit the first status line printed before the file listing.
+- level: 3
+  objective_id: null
+  text: 'Submit exactly: Anonymous login successful'
+lessons:
+- id: anonymous-access
+  title: 01 · Access the tmp share anonymously
+  summary: Connect to the tmp share without credentials and list files.
+  blocks:
+  - type: text
+    content: Anonymous share listing is only a finding; anonymous share access is worse. Here smbclient can connect to //target/tmp
+      with -N (no password) and list its contents, proving guest write/read exposure.
+  - type: command
+    label: List files in the tmp share anonymously
+    command: smbclient -N //{host}/tmp -p {port_445} -c 'ls'
+    description: Connect to the tmp share anonymously and run ls.
+    expected_output: "Anonymous login successful\n  .                                   D        0 ...\n  ..             \
+      \                     DR        0 ...\n  .ICE-unix                          DH        0 ..."
+    note: The exact file timestamps change per run; only the status line is stable.
+  - type: callout
+    tone: info
+    title: Submit your answer
+    content: Submit the status line exactly as Anonymous login successful.

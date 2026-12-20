@@ -1,0 +1,65 @@
+id: telnet-03-command-execution
+name: Telnet 03 · Clear-Text Command Execution
+version: 1.0.0
+category: network-security
+difficulty: intermediate
+estimated_minutes: 25
+description: Automate a Telnet login and execute id remotely, then submit the uid proof.
+environment:
+  provider: libvirt
+  target_image: redrabbit-metasploitable2
+learning_goals:
+- Understand how Telnet sessions can be automated with a pipe.
+- Execute a command over a remote Telnet login.
+- Submit the uid proof from the id output.
+suggested_commands:
+- label: Automate the Telnet login and run id
+  command: (sleep 1; printf 'msfadmin\r\n'; sleep 1; printf 'msfadmin\r\n'; sleep 2; printf 'id\r\n'; sleep 2; printf 'exit\r\n')
+    | telnet {host} {port_23}
+  description: Pipe login credentials into Telnet and capture the id output.
+objectives:
+- id: identify-service
+  internal: true
+  title: Confirm the Telnet service
+  description: Verify that target TCP port 23 is reachable on the target.
+  xp: 10
+  validation:
+    type: service_check
+    port: 23
+- id: submit-answer
+  title: Submit the uid proof from id
+  description: Run the piped Telnet command and submit the uid portion of the id line printed in the remote session.
+  xp: 45
+  validation:
+    type: flag_check
+    flag_sha256: f20bc2bf5770375f6f6835ae3616951326fb392479c4a1a789de4b851c4b8cd1
+hints:
+- level: 1
+  objective_id: null
+  text: Run the piped Telnet command from the lesson against the forwarded port.
+- level: 2
+  objective_id: null
+  text: Look for the id output line and copy the uid=...(...) part.
+- level: 3
+  objective_id: null
+  text: 'Submit exactly: uid=1000(msfadmin)'
+lessons:
+- id: automated-command
+  title: 01 · Automate a Telnet command
+  summary: Pipe login credentials into Telnet and capture command output.
+  blocks:
+  - type: text
+    content: Because Telnet has no encryption or session integrity, a short scripted pipe can drive a login and run commands.
+      This is exactly why Telnet is unsuitable for untrusted networks and why SSH replaced it. The command below logs in as
+      msfadmin and runs id.
+  - type: command
+    label: Automate Telnet login and run id
+    command: (sleep 1; printf 'msfadmin\r\n'; sleep 1; printf 'msfadmin\r\n'; sleep 2; printf 'id\r\n'; sleep 2; printf 'exit\r\n')
+      | telnet {host} {port_23}
+    description: Pipe the default credentials and commands into the remote Telnet session.
+    expected_output: uid=1000(msfadmin) gid=1000(msfadmin) groups=4(adm),20(dialout),...
+    note: The prompt may echo control characters; look for the line starting with uid=.
+  - type: callout
+    tone: info
+    title: Submit your answer
+    content: Submit the uid portion exactly as uid=1000(msfadmin).

@@ -1,0 +1,76 @@
+id: distcc-03-protocol-security
+name: Distccd 03 · Protocol & Security
+version: 1.0.0
+category: network-security
+difficulty: intermediate
+estimated_minutes: 15
+description: 'Distccd: distccd compiler daemon. distccd accepts distributed compilation jobs from remote clients.'
+environment:
+  provider: libvirt
+  target_image: redrabbit-metasploitable2
+learning_goals:
+- Review the Distccd protocol and exposure.
+- Understand the main risk of an exposed Distccd service.
+- Apply the recommended hardening action.
+suggested_commands:
+- label: Fingerprint Distccd
+  command: nmap -sV -p {port_3632} {host}
+  description: Service-detect the forwarded Distccd port.
+objectives:
+- id: identify-service
+  internal: true
+  title: Confirm the Distccd service
+  description: Verify that target TCP port 3632 is reachable.
+  xp: 10
+  validation:
+    type: service_check
+    port: 3632
+- id: submit-answer
+  title: Submit the transport protocol
+  description: 'Distccd: distccd compiler daemon. distccd accepts distributed compilation jobs from remote clients.'
+  xp: 35
+  validation:
+    type: flag_check
+    flag_sha256: 00645195b93272275b50a6c935a23fb62e3e793e8476e83414fed0fcdfee8b41
+hints:
+- level: 1
+  objective_id: null
+  text: Run the command from the lesson against the forwarded Distccd port.
+- level: 2
+  objective_id: null
+  text: Look for /tcp in the nmap service line and submit the transport protocol token.
+- level: 3
+  objective_id: null
+  text: 'Submit exactly: tcp'
+lessons:
+- id: security-review
+  title: 01 · Exposure & hardening review
+  summary: 'Distccd: distccd compiler daemon. distccd accepts distributed compilation jobs from remote clients.'
+  blocks:
+  - type: text
+    content: Distccd runs on TCP port 3632. The nmap line marks the transport as tcp. Review the protocol and the main exposure,
+      then submit the transport token from the scan output.
+  - type: command
+    label: Fingerprint Distccd
+    command: nmap -sV -p {port_3632} {host}
+    description: Scan the forwarded port with service detection.
+    expected_output: 'PORT     STATE SERVICE VERSION
+
+      3632/tcp open  Distccd'
+    note: The forwarded host port may differ; the transport protocol remains TCP.
+  - type: table
+    title: Security review
+    headers:
+    - Aspect
+    - Detail
+    rows:
+    - - Transport
+      - TCP
+    - - Main risk
+      - Unauthenticated compiler jobs can execute commands on the daemon host.
+    - - Hardening
+      - Disable distccd or restrict it to trusted build clients and firewall the port.
+  - type: callout
+    tone: info
+    title: Submit your answer
+    content: Submit the transport protocol shown for this service in nmap output.

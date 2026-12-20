@@ -1,0 +1,153 @@
+id: unrealircd-service-audit
+name: UnrealIRCd 01 · Discovery & Banner
+version: 1.0.0
+category: chat-services
+difficulty: intermediate
+estimated_minutes: 20
+description: 'Investigate the UnrealIRCd IRC service exposed by the target. Confirm the IRC ports, read the authentication
+  notice banner, and explain the risks of exposing a legacy IRC daemon.
+
+
+  For this beginner lab, read the service response and submit the identifying answer.'
+environment:
+  provider: libvirt
+  target_image: redrabbit-metasploitable2
+learning_goals:
+- Identify IRC services on TCP ports 6667 and 6697.
+- Read and interpret the UnrealIRCd NOTICE AUTH banner.
+- Explain the security history and defensive controls for IRC services.
+- Read the service response and submit the required answer.
+suggested_commands:
+- label: Discover UnrealIRCd
+  command: nmap -sV -p {port_6667},{port_6697} {host}
+  description: Service-detect the forwarded UnrealIRCd port(s).
+- label: Read the UnrealIRCd answer
+  command: nc {host} {port_6667}
+  description: Read the IRC NOTICE lines and submit the IRC server name shown before NOTICE AUTH.
+objectives:
+- id: identify-irc
+  title: Identify the IRC service
+  description: Confirm TCP port 6667 is reachable on the target.
+  xp: 20
+  validation:
+    type: service_check
+    port: 6667
+  internal: true
+- id: identify-irc-banner
+  title: Capture the IRC banner
+  description: Read the UnrealIRCd authentication notice banner.
+  xp: 40
+  validation:
+    type: service_fingerprint
+    port: 6667
+    pattern: irc\.Metasploitable\.LAN
+    read_bytes: 512
+  internal: true
+- id: identify-irc-secondary
+  title: Identify secondary IRC port
+  description: Confirm TCP port 6697 is reachable on the target.
+  xp: 20
+  validation:
+    type: service_check
+    port: 6697
+  internal: true
+- id: explain-irc-risk
+  title: Explain IRC exposure risk
+  description: 'Explain the risks of exposing a legacy UnrealIRCd daemon and what a defender should do.
+
+    '
+  xp: 50
+  validation:
+    type: instructor_review
+    rubric: 'Learner identifies the legacy IRC daemon and its history of backdoors/remote code execution, and recommends removing
+      or restricting the service, patching/upgrading, authentication/TLS, network allowlisting, and monitoring.
+
+      '
+  internal: true
+- id: submit-answer
+  title: Submit the UnrealIRCd answer
+  description: Read the IRC NOTICE lines and submit the IRC server name shown before NOTICE AUTH.
+  xp: 50
+  validation:
+    type: flag_check
+    flag_sha256: 73066ec250dfc86f560545ce0653e1c8c01b527bf808b3286dd8249d0c83dba0
+hints:
+- level: 1
+  objective_id: null
+  text: Use the Lesson 04 command for UnrealIRCd from your external machine.
+- level: 2
+  objective_id: null
+  text: The server name appears after the leading colon and ends with .LAN.
+- level: 3
+  objective_id: null
+  text: 'Submit exactly: irc.Metasploitable.LAN'
+reset:
+  strategy: snapshot_restore
+lessons:
+- id: overview
+  title: 01 · Introduction to UnrealIRCd
+  summary: What this service is, why it matters, and what you will do in this lab.
+  blocks:
+  - type: text
+    content: 'UnrealIRCd is a network service on TCP port(s) 6667, 6697. This beginner lab focuses on one practical task:
+      discover the service from your external machine, read its response, and submit the identifying answer.
+
+
+      Use the Lesson sections in order. Every command is safe to run against the isolated RedRabbit target only.'
+  - type: table
+    title: Lab facts
+    headers:
+    - Item
+    - Value
+    rows:
+    - - Service
+      - UnrealIRCd
+    - - Port(s)
+      - 6667, 6697
+    - - Typical tools
+      - nc, nmap
+    - - Your task
+      - Read the IRC NOTICE lines and submit the IRC server name shown before NOTICE AUTH.
+- id: how-it-works
+  title: 02 · How UnrealIRCd works
+  summary: A short protocol overview before you scan or connect.
+  blocks:
+  - type: text
+    content: 'UnrealIRCd is an IRC daemon. Old IRC builds have a history of supply-chain backdoors and remote code execution,
+      so the version and banner deserve scrutiny.
+
+
+      In this lab, the RedRabbit host forwards an allowlisted TCP port from the target. You connect to the host IP and forwarded
+      port from your own Kali/Linux machine.'
+- id: discovery
+  title: 03 · Service Discovery
+  summary: Confirm the service is reachable from your external machine.
+  blocks:
+  - type: text
+    content: Run service/version detection from your external machine. The example uses the forwarded host port shown in Lab
+      Workspace; if you still see a placeholder, start the lab first.
+  - type: command
+    label: Discover the service
+    command: nmap -sV -p {port_6667},{port_6697} {host}
+    description: Scan the allowlisted host-side forwarded port(s) with service detection.
+    expected_output: 'PORT     STATE SERVICE VERSION
+
+      6667/tcp open  irc  UnrealIRCd'
+    note: The forwarded host port may differ from the target port shown in the service list.
+- id: read-answer
+  title: 04 · Read the answer
+  summary: Capture the identifying value and submit it in Your Task.
+  blocks:
+  - type: text
+    content: Read the IRC NOTICE lines and submit the IRC server name shown before NOTICE AUTH. Run the command below from
+      your external machine and use the response as your answer.
+  - type: command
+    label: Read the service response
+    command: nc {host} {port_6667}
+    description: Run this against the forwarded host port from your external machine.
+    expected_output: :irc.Metasploitable.LAN NOTICE AUTH :*** Looking up your hostname...
+    note: Submit the answer exactly as shown; do not include extra explanation.
+  - type: callout
+    tone: info
+    title: Submit your answer
+    content: After you see the value above, enter it in Your Task and click Submit answer. If you get stuck, use Hint.

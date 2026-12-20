@@ -1,0 +1,77 @@
+id: mysql-03-database-enumeration
+name: MySQL 03 · Database Enumeration
+version: 1.0.0
+category: network-security
+difficulty: intermediate
+estimated_minutes: 25
+description: Enumerate MySQL databases as root and submit the DVWA application database name.
+environment:
+  provider: libvirt
+  target_image: redrabbit-metasploitable2
+learning_goals:
+- List databases after passwordless login.
+- Identify application-specific databases.
+- Submit the dvwa database name.
+suggested_commands:
+- label: Show MySQL databases
+  command: mysql --skip-ssl -h {host} -P {port_3306} -u root -e 'show databases;'
+  description: List databases on the forwarded MySQL port.
+objectives:
+- id: identify-service
+  internal: true
+  title: Confirm the MySQL service
+  description: Verify that target TCP port 3306 is reachable on the target.
+  xp: 10
+  validation:
+    type: service_check
+    port: 3306
+- id: submit-answer
+  title: Submit the DVWA database name
+  description: Run show databases as root and submit the database name belonging to the DVWA web application.
+  xp: 45
+  validation:
+    type: flag_check
+    flag_sha256: 84692eeea365d7af67a5c804825e046e8de4487e4904bc97cbd7740ec964b979
+hints:
+- level: 1
+  objective_id: null
+  text: Run the mysql show databases command from the lesson.
+- level: 2
+  objective_id: null
+  text: Find the database name for DVWA and submit it in lowercase.
+- level: 3
+  objective_id: null
+  text: 'Submit exactly: dvwa'
+lessons:
+- id: database-enum
+  title: 01 · Enumerate MySQL databases
+  summary: List databases exposed by the passwordless root account.
+  blocks:
+  - type: text
+    content: With database access, enumeration starts with listing schemas. Application databases often contain user tables,
+      password hashes, and sensitive configuration data. Here the server exposes several schemas including dvwa, metasploit,
+      and owasp10.
+  - type: command
+    label: List databases as root
+    command: mysql --skip-ssl -h {host} -P {port_3306} -u root -e 'show databases;'
+    description: List all databases on the forwarded MySQL port.
+    expected_output: 'Database
+
+      information_schema
+
+      dvwa
+
+      metasploit
+
+      mysql
+
+      owasp10
+
+      tikiwiki
+
+      tikiwiki195'
+    note: Submit only the application database name, not the header.
+  - type: callout
+    tone: info
+    title: Submit your answer
+    content: Submit the database name exactly as dvwa.

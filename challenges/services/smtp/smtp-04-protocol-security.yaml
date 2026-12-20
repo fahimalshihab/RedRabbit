@@ -1,0 +1,76 @@
+id: smtp-04-protocol-security
+name: SMTP 04 · Protocol & Security
+version: 1.0.0
+category: network-security
+difficulty: beginner
+estimated_minutes: 15
+description: 'SMTP: SMTP / Postfix. SMTP exchanges mail and may support VRFY and relay behavior.'
+environment:
+  provider: libvirt
+  target_image: redrabbit-metasploitable2
+learning_goals:
+- Review the SMTP protocol and exposure.
+- Understand the main risk of an exposed SMTP service.
+- Apply the recommended hardening action.
+suggested_commands:
+- label: Fingerprint SMTP
+  command: nmap -sV -p {port_25} {host}
+  description: Service-detect the forwarded SMTP port.
+objectives:
+- id: identify-service
+  internal: true
+  title: Confirm the SMTP service
+  description: Verify that target TCP port 25 is reachable.
+  xp: 10
+  validation:
+    type: service_check
+    port: 25
+- id: submit-answer
+  title: Submit the transport protocol
+  description: 'SMTP: SMTP / Postfix. SMTP exchanges mail and may support VRFY and relay behavior.'
+  xp: 35
+  validation:
+    type: flag_check
+    flag_sha256: 00645195b93272275b50a6c935a23fb62e3e793e8476e83414fed0fcdfee8b41
+hints:
+- level: 1
+  objective_id: null
+  text: Run the command from the lesson against the forwarded SMTP port.
+- level: 2
+  objective_id: null
+  text: Look for /tcp in the nmap service line and submit the transport protocol token.
+- level: 3
+  objective_id: null
+  text: 'Submit exactly: tcp'
+lessons:
+- id: security-review
+  title: 01 · Exposure & hardening review
+  summary: 'SMTP: SMTP / Postfix. SMTP exchanges mail and may support VRFY and relay behavior.'
+  blocks:
+  - type: text
+    content: SMTP runs on TCP port 25. The nmap line marks the transport as tcp. Review the protocol and the main exposure,
+      then submit the transport token from the scan output.
+  - type: command
+    label: Fingerprint SMTP
+    command: nmap -sV -p {port_25} {host}
+    description: Scan the forwarded port with service detection.
+    expected_output: 'PORT     STATE SERVICE VERSION
+
+      25/tcp open  SMTP'
+    note: The forwarded host port may differ; the transport protocol remains TCP.
+  - type: table
+    title: Security review
+    headers:
+    - Aspect
+    - Detail
+    rows:
+    - - Transport
+      - TCP
+    - - Main risk
+      - User enumeration and open relay abuse are common SMTP risks.
+    - - Hardening
+      - Disable open relay, require authentication/TLS, and restrict port 25.
+  - type: callout
+    tone: info
+    title: Submit your answer
+    content: Submit the transport protocol shown for this service in nmap output.

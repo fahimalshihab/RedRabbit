@@ -1,0 +1,62 @@
+id: web-02-app-fingerprinting
+name: HTTP 02 · Web Page Fingerprinting
+version: 1.0.0
+category: network-security
+difficulty: beginner
+estimated_minutes: 20
+description: Read the HTTP index page title and submit the site title shown by the web server.
+environment:
+  provider: libvirt
+  target_image: redrabbit-metasploitable2
+learning_goals:
+- Fetch a web page body from the forwarded HTTP port.
+- Extract the HTML title element.
+- Submit the site title.
+suggested_commands:
+- label: Read the HTTP page title
+  command: curl -s http://{host}:{port_80}/ | grep -o '<title>[^<]*' | sed 's/<title>//'
+  description: Fetch the index page and print its title text.
+objectives:
+- id: identify-service
+  internal: true
+  title: Confirm the HTTP service
+  description: Verify that target TCP port 80 is reachable on the target.
+  xp: 10
+  validation:
+    type: service_check
+    port: 80
+- id: submit-answer
+  title: Submit the web page title
+  description: Fetch the HTTP index page and submit the text inside its title tag.
+  xp: 45
+  validation:
+    type: flag_check
+    flag_sha256: 059e26b9f8907bc27d5e70714c372802827183f3b584138c87b3545654fa973c
+hints:
+- level: 1
+  objective_id: null
+  text: Run the curl command from the lesson against the forwarded HTTP port.
+- level: 2
+  objective_id: null
+  text: Submit the page title text without the HTML tags.
+- level: 3
+  objective_id: null
+  text: 'Submit exactly: Metasploitable2 - Linux'
+lessons:
+- id: page-title
+  title: 01 · Read the web page title
+  summary: Fetch the index page and extract its title.
+  blocks:
+  - type: text
+    content: The default web page reveals what system the web server is hosting. Reading the HTML title is a quick fingerprinting
+      step that complements the Server header. Here the index page title identifies the Metasploitable2 Linux image.
+  - type: command
+    label: Fetch the index page title
+    command: curl -s http://{host}:{port_80}/ | grep -o '<title>[^<]*' | sed 's/<title>//'
+    description: Fetch the index page body and print the title text.
+    expected_output: Metasploitable2 - Linux
+    note: The title tag is removed by sed; submit only the title text.
+  - type: callout
+    tone: info
+    title: Submit your answer
+    content: Submit the page title exactly as Metasploitable2 - Linux.

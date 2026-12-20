@@ -1,0 +1,76 @@
+id: rsh-03-hardening
+name: Rsh 03 · Exposure & Hardening
+version: 1.0.0
+category: network-security
+difficulty: intermediate
+estimated_minutes: 15
+description: Review exposure and hardening for the Rsh service.
+environment:
+  provider: libvirt
+  target_image: redrabbit-metasploitable2
+learning_goals:
+- Review the Rsh protocol and exposure.
+- Understand the main risk of an exposed Rsh service.
+- Apply the recommended hardening action.
+suggested_commands:
+- label: Check Rsh exposure
+  command: nc -vz {host} {port_514}
+  description: Confirm the forwarded Rsh port is reachable.
+objectives:
+- id: identify-service
+  internal: true
+  title: Confirm the Rsh service
+  description: Verify that target TCP port 514 is reachable.
+  xp: 10
+  validation:
+    type: service_check
+    port: 514
+- id: submit-answer
+  title: Submit the first hardening action
+  description: Review exposure and hardening for the Rsh service.
+  xp: 40
+  validation:
+    type: flag_check
+    flag_sha256: e9d8992f348162fd95acf6d07922aff61ebd06a143eaf134f29d72e76cb420ce
+hints:
+- level: 1
+  objective_id: null
+  text: Run the command from the lesson against the forwarded Rsh port.
+- level: 2
+  objective_id: null
+  text: If the service is not required, the safest first step is to disable it; otherwise restrict it with a firewall and
+    strong authentication.
+- level: 3
+  objective_id: null
+  text: 'Submit exactly: disable'
+lessons:
+- id: security-review
+  title: 01 · Exposure & hardening review
+  summary: Review exposure and hardening for the Rsh service.
+  blocks:
+  - type: text
+    content: 'Rsh on TCP port 514 is part of the target attack surface. Trusted-host mistakes can allow remote command execution.
+      The standard hardening sequence is: Disable rsh and use SSH with per-user authentication and least privilege. If the
+      service is not required, the first and strongest step is to disable it rather than only filtering it.'
+  - type: command
+    label: Check Rsh reachability
+    command: nc -vz {host} {port_514}
+    description: Confirm the forwarded Rsh port is reachable.
+    expected_output: Connection to <host> <forwarded-port> succeeded!
+    note: The forwarded host port may differ from the target port.
+  - type: table
+    title: Hardening review
+    headers:
+    - Aspect
+    - Detail
+    rows:
+    - - Exposure
+      - 'Rsh: Rsh remote shell. Rsh sends remote commands in clear text and relies on trusted-host configuration.'
+    - - Main risk
+      - Trusted-host mistakes can allow remote command execution.
+    - - Recommended control
+      - Disable rsh and use SSH with per-user authentication and least privilege.
+  - type: callout
+    tone: info
+    title: Submit your answer
+    content: For an unnecessary Rsh service, submit the recommended first hardening action.

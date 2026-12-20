@@ -1,0 +1,76 @@
+id: telnet-04-protocol-security
+name: Telnet 04 · Protocol & Security
+version: 1.0.0
+category: network-security
+difficulty: beginner
+estimated_minutes: 15
+description: 'Telnet: Telnet. Telnet sends credentials and session data in clear text.'
+environment:
+  provider: libvirt
+  target_image: redrabbit-metasploitable2
+learning_goals:
+- Review the Telnet protocol and exposure.
+- Understand the main risk of an exposed Telnet service.
+- Apply the recommended hardening action.
+suggested_commands:
+- label: Fingerprint Telnet
+  command: nmap -sV -p {port_23} {host}
+  description: Service-detect the forwarded Telnet port.
+objectives:
+- id: identify-service
+  internal: true
+  title: Confirm the Telnet service
+  description: Verify that target TCP port 23 is reachable.
+  xp: 10
+  validation:
+    type: service_check
+    port: 23
+- id: submit-answer
+  title: Submit the transport protocol
+  description: 'Telnet: Telnet. Telnet sends credentials and session data in clear text.'
+  xp: 35
+  validation:
+    type: flag_check
+    flag_sha256: 00645195b93272275b50a6c935a23fb62e3e793e8476e83414fed0fcdfee8b41
+hints:
+- level: 1
+  objective_id: null
+  text: Run the command from the lesson against the forwarded Telnet port.
+- level: 2
+  objective_id: null
+  text: Look for /tcp in the nmap service line and submit the transport protocol token.
+- level: 3
+  objective_id: null
+  text: 'Submit exactly: tcp'
+lessons:
+- id: security-review
+  title: 01 · Exposure & hardening review
+  summary: 'Telnet: Telnet. Telnet sends credentials and session data in clear text.'
+  blocks:
+  - type: text
+    content: Telnet runs on TCP port 23. The nmap line marks the transport as tcp. Review the protocol and the main exposure,
+      then submit the transport token from the scan output.
+  - type: command
+    label: Fingerprint Telnet
+    command: nmap -sV -p {port_23} {host}
+    description: Scan the forwarded port with service detection.
+    expected_output: 'PORT     STATE SERVICE VERSION
+
+      23/tcp open  Telnet'
+    note: The forwarded host port may differ; the transport protocol remains TCP.
+  - type: table
+    title: Security review
+    headers:
+    - Aspect
+    - Detail
+    rows:
+    - - Transport
+      - TCP
+    - - Main risk
+      - A network observer can capture logins and commands.
+    - - Hardening
+      - Replace Telnet with SSH and disable the Telnet daemon.
+  - type: callout
+    tone: info
+    title: Submit your answer
+    content: Submit the transport protocol shown for this service in nmap output.

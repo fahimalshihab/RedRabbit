@@ -1,0 +1,76 @@
+id: smtp-02-vrfy-enumeration
+name: SMTP 02 · VRFY User Enumeration
+version: 1.0.0
+category: network-security
+difficulty: beginner
+estimated_minutes: 20
+description: Use the SMTP VRFY command to verify whether a local user exists and submit the reply line.
+environment:
+  provider: libvirt
+  target_image: redrabbit-metasploitable2
+learning_goals:
+- Understand SMTP VRFY user enumeration.
+- Run raw SMTP commands over the forwarded port.
+- Submit the VRFY reply line for root.
+suggested_commands:
+- label: Run VRFY over SMTP
+  command: printf 'VRFY root\r\nQUIT\r\n' | nc -w 3 {host} {port_25}
+  description: Send VRFY root to the SMTP service and read the reply.
+objectives:
+- id: identify-service
+  internal: true
+  title: Confirm the SMTP service
+  description: Verify that target TCP port 25 is reachable on the target.
+  xp: 10
+  validation:
+    type: service_check
+    port: 25
+- id: submit-answer
+  title: Submit the VRFY reply line for root
+  description: Send VRFY root to the SMTP service and submit the complete 252 reply line.
+  xp: 45
+  validation:
+    type: flag_check
+    flag_sha256: 128f283182c5db5fc7eb435a7a580151dba1e9dea379fb97b03a8844195852fb
+hints:
+- level: 1
+  objective_id: null
+  text: Run the printf | nc command from the lesson against the forwarded SMTP port.
+- level: 2
+  objective_id: null
+  text: Find the line that begins with 252 and submit it in full.
+- level: 3
+  objective_id: null
+  text: 'Submit exactly: 252 2.0.0 root'
+lessons:
+- id: vrfy-enum
+  title: 01 · SMTP user enumeration with VRFY
+  summary: Ask the SMTP server whether a user exists.
+  blocks:
+  - type: text
+    content: SMTP VRFY asks the mail server whether a local account exists. Older or permissive configurations answer 252
+      with the account name, which helps attackers enumerate valid users. The target accepts VRFY root and VRFY msfadmin.
+  - type: command
+    label: Probe VRFY for root
+    command: printf 'VRFY root\r\nQUIT\r\n' | nc -w 3 {host} {port_25}
+    description: Send raw SMTP VRFY and QUIT commands over the forwarded port.
+    expected_output: '220 metasploitable.localdomain ESMTP Postfix (Ubuntu)
+
+      252 2.0.0 root
+
+      221 2.0.0 Bye'
+    note: SMTP expects CRLF line endings; printf supplies them.
+  - type: table
+    title: SMTP replies
+    headers:
+    - Reply
+    - Meaning
+    rows:
+    - - 252 2.0.0 root
+      - User root is verified/accepted.
+    - - '502'
+      - Command not recognized (seen for EXPN).
+  - type: callout
+    tone: info
+    title: Submit your answer
+    content: Submit the complete reply line exactly as 252 2.0.0 root.

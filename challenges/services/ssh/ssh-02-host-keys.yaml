@@ -1,0 +1,78 @@
+id: ssh-02-host-keys
+name: SSH 02 · Host Keys & Fingerprinting
+version: 1.0.0
+category: network-security
+difficulty: beginner
+estimated_minutes: 20
+description: Enumerate the SSH host key offered by the target and submit the host key algorithm.
+environment:
+  provider: libvirt
+  target_image: redrabbit-metasploitable2
+learning_goals:
+- Understand what an SSH host key proves.
+- Enumerate the server host key with ssh-keyscan.
+- Identify the host key algorithm used by the target.
+suggested_commands:
+- label: Enumerate SSH host keys
+  command: ssh-keyscan -T 4 -p {port_22} {host}
+  description: Read the host key type and public key from the forwarded SSH port.
+objectives:
+- id: identify-ssh
+  internal: true
+  title: Confirm the SSH service
+  description: Verify that the SSH port is reachable on the target.
+  xp: 10
+  validation:
+    type: service_check
+    port: 22
+- id: submit-keys
+  title: Submit the SSH host key algorithm
+  description: Run ssh-keyscan against the forwarded SSH port and submit the key-type token shown on the returned key line.
+  xp: 40
+  validation:
+    type: flag_check
+    flag_sha256: c3024ba2369e34bf080e76387f5f2afbacb4c6a7c816cb63e79bbfa1ca686785
+hints:
+- level: 1
+  objective_id: null
+  text: Run ssh-keyscan against the forwarded SSH port. The forwarded host port is shown in Lab Workspace.
+- level: 2
+  objective_id: null
+  text: The returned key line has the host, a key-type token, and the base64 key. Submit only the key-type token.
+- level: 3
+  objective_id: null
+  text: 'Submit exactly: ssh-rsa'
+lessons:
+- id: host-key-enum
+  title: 01 · SSH host keys and algorithms
+  summary: Read the server host key and identify its algorithm.
+  blocks:
+  - type: text
+    content: 'An SSH server uses a host key to prove its identity. The host key is not a user credential; it identifies the
+      server. Legacy images often advertise old host-key algorithms such as ssh-rsa and ssh-dss.
+
+
+      Modern OpenSSH clients may refuse these old algorithms by default. When you need to connect later in this SSH series,
+      add the legacy-compatibility options shown in the commands.'
+  - type: command
+    label: Enumerate the SSH host key
+    command: ssh-keyscan -T 4 -p {port_22} {host}
+    description: Read the server host key through the forwarded SSH port.
+    expected_output: '# <host>:<port> SSH-2.0-OpenSSH_4.7p1 Debian-8ubuntu1
+
+      <host> ssh-rsa AAAAB3NzaC1yc2E...'
+    note: The base64 key is long; you only need the key-type token.
+  - type: table
+    title: Host key types seen on this target
+    headers:
+    - Algorithm
+    - Status
+    rows:
+    - - ssh-rsa
+      - Present and returned by ssh-keyscan
+    - - ssh-dss
+      - Legacy DSA key also advertised by the old server
+  - type: callout
+    tone: info
+    title: Submit your answer
+    content: Submit the key-type token on the returned key line exactly as ssh-rsa.

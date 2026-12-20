@@ -1,0 +1,63 @@
+id: tomcat-02-manager-protection
+name: Tomcat 02 · Manager Interface Attack Surface
+version: 1.0.0
+category: network-security
+difficulty: intermediate
+estimated_minutes: 20
+description: Probe the Tomcat manager interface and submit the HTTP status code indicating authentication is required.
+environment:
+  provider: libvirt
+  target_image: redrabbit-metasploitable2
+learning_goals:
+- Identify Tomcat manager interface exposure.
+- Use curl status-only output.
+- Submit the 401 authentication-required status code.
+suggested_commands:
+- label: Check /manager/html without credentials
+  command: curl -s -o /dev/null -w '%{http_code}\n' http://{host}:{port_8180}/manager/html
+  description: Request the Tomcat manager page and print only the HTTP status code.
+objectives:
+- id: identify-service
+  internal: true
+  title: Confirm the Tomcat service
+  description: Verify that target TCP port 8180 is reachable on the target.
+  xp: 10
+  validation:
+    type: service_check
+    port: 8180
+- id: submit-answer
+  title: Submit the manager interface HTTP status code
+  description: Request /manager/html without credentials and submit the three-digit HTTP status code returned.
+  xp: 45
+  validation:
+    type: flag_check
+    flag_sha256: dcaadad1cfce437735b81ab025f776e5857e48558c47f6960e6a5f2595664a85
+hints:
+- level: 1
+  objective_id: null
+  text: Run the curl command from the lesson against the forwarded Tomcat port.
+- level: 2
+  objective_id: null
+  text: A 401 status means authentication is required; submit 401.
+- level: 3
+  objective_id: null
+  text: 'Submit exactly: 401'
+lessons:
+- id: manager-surface
+  title: 01 · Probe the Tomcat manager interface
+  summary: Check whether Tomcat management is exposed and protected.
+  blocks:
+  - type: text
+    content: Tomcat ships with a manager web application for deploying applications. If exposed to the network, it becomes
+      an administrative attack surface. An unauthenticated request here returns HTTP 401, confirming the interface exists
+      and asks for credentials.
+  - type: command
+    label: Check manager status
+    command: curl -s -o /dev/null -w '%{http_code}\n' http://{host}:{port_8180}/manager/html
+    description: Request /manager/html without credentials and print only the status code.
+    expected_output: '401'
+    note: HTTP 401 means Unauthorized; the manager exists and requires login.
+  - type: callout
+    tone: info
+    title: Submit your answer
+    content: Submit the HTTP status code exactly as 401.

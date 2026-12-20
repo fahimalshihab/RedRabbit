@@ -1,0 +1,76 @@
+id: telnet-05-hardening
+name: Telnet 05 · Exposure & Hardening
+version: 1.0.0
+category: network-security
+difficulty: intermediate
+estimated_minutes: 15
+description: Review exposure and hardening for the Telnet service.
+environment:
+  provider: libvirt
+  target_image: redrabbit-metasploitable2
+learning_goals:
+- Review the Telnet protocol and exposure.
+- Understand the main risk of an exposed Telnet service.
+- Apply the recommended hardening action.
+suggested_commands:
+- label: Check Telnet exposure
+  command: nc -vz {host} {port_23}
+  description: Confirm the forwarded Telnet port is reachable.
+objectives:
+- id: identify-service
+  internal: true
+  title: Confirm the Telnet service
+  description: Verify that target TCP port 23 is reachable.
+  xp: 10
+  validation:
+    type: service_check
+    port: 23
+- id: submit-answer
+  title: Submit the first hardening action
+  description: Review exposure and hardening for the Telnet service.
+  xp: 40
+  validation:
+    type: flag_check
+    flag_sha256: e9d8992f348162fd95acf6d07922aff61ebd06a143eaf134f29d72e76cb420ce
+hints:
+- level: 1
+  objective_id: null
+  text: Run the command from the lesson against the forwarded Telnet port.
+- level: 2
+  objective_id: null
+  text: If the service is not required, the safest first step is to disable it; otherwise restrict it with a firewall and
+    strong authentication.
+- level: 3
+  objective_id: null
+  text: 'Submit exactly: disable'
+lessons:
+- id: security-review
+  title: 01 · Exposure & hardening review
+  summary: Review exposure and hardening for the Telnet service.
+  blocks:
+  - type: text
+    content: 'Telnet on TCP port 23 is part of the target attack surface. A network observer can capture logins and commands.
+      The standard hardening sequence is: Replace Telnet with SSH and disable the Telnet daemon. If the service is not required,
+      the first and strongest step is to disable it rather than only filtering it.'
+  - type: command
+    label: Check Telnet reachability
+    command: nc -vz {host} {port_23}
+    description: Confirm the forwarded Telnet port is reachable.
+    expected_output: Connection to <host> <forwarded-port> succeeded!
+    note: The forwarded host port may differ from the target port.
+  - type: table
+    title: Hardening review
+    headers:
+    - Aspect
+    - Detail
+    rows:
+    - - Exposure
+      - 'Telnet: Telnet. Telnet sends credentials and session data in clear text.'
+    - - Main risk
+      - A network observer can capture logins and commands.
+    - - Recommended control
+      - Replace Telnet with SSH and disable the Telnet daemon.
+  - type: callout
+    tone: info
+    title: Submit your answer
+    content: For an unnecessary Telnet service, submit the recommended first hardening action.

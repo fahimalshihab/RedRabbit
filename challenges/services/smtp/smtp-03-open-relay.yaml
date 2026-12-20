@@ -1,0 +1,69 @@
+id: smtp-03-open-relay
+name: SMTP 03 · Open Relay Check
+version: 1.0.0
+category: network-security
+difficulty: intermediate
+estimated_minutes: 25
+description: Test whether the SMTP service accepts a relay-style RCPT TO and submit the acceptance reply.
+environment:
+  provider: libvirt
+  target_image: redrabbit-metasploitable2
+learning_goals:
+- Understand what an open mail relay is.
+- Test MAIL FROM and RCPT TO without sending a message.
+- Submit the RCPT TO acceptance reply line.
+suggested_commands:
+- label: Test SMTP relay acceptance
+  command: printf 'MAIL FROM:<a@test>\r\nRCPT TO:<root@localhost>\r\nQUIT\r\n' | nc -w 3 {host} {port_25}
+  description: Send MAIL FROM and RCPT TO commands and stop before DATA.
+objectives:
+- id: identify-service
+  internal: true
+  title: Confirm the SMTP service
+  description: Verify that target TCP port 25 is reachable on the target.
+  xp: 10
+  validation:
+    type: service_check
+    port: 25
+- id: submit-answer
+  title: Submit the RCPT TO reply line
+  description: Run the relay check command and submit the complete 250 reply returned for RCPT TO.
+  xp: 45
+  validation:
+    type: flag_check
+    flag_sha256: 5acdc445268b9ec6a1f28e358c544bdcb2f61c3c0870b22d397ec8e1669f5562
+hints:
+- level: 1
+  objective_id: null
+  text: Run the printf | nc relay command from the lesson against the forwarded SMTP port.
+- level: 2
+  objective_id: null
+  text: Find the second 250 line (the RCPT TO response) and submit it in full.
+- level: 3
+  objective_id: null
+  text: 'Submit exactly: 250 2.1.5 Ok'
+lessons:
+- id: relay-check
+  title: 01 · Test SMTP relay acceptance
+  summary: Check whether the server accepts a relay-style recipient without sending mail.
+  blocks:
+  - type: text
+    content: An open relay accepts mail for domains it does not own, which spammers can abuse. This safe check stops after
+      RCPT TO and never sends message data. The target responds 250 to both MAIL FROM and RCPT TO, showing that the server
+      accepts the relay attempt.
+  - type: command
+    label: Check MAIL FROM and RCPT TO replies
+    command: printf 'MAIL FROM:<a@test>\r\nRCPT TO:<root@localhost>\r\nQUIT\r\n' | nc -w 3 {host} {port_25}
+    description: Send MAIL FROM and RCPT TO and read the replies without sending DATA.
+    expected_output: '220 metasploitable.localdomain ESMTP Postfix (Ubuntu)
+
+      250 2.1.0 Ok
+
+      250 2.1.5 Ok
+
+      221 2.0.0 Bye'
+    note: Two different 250 replies appear; the second is the RCPT TO reply.
+  - type: callout
+    tone: info
+    title: Submit your answer
+    content: Submit the RCPT TO reply line exactly as 250 2.1.5 Ok.

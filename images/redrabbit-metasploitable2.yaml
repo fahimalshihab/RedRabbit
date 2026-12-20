@@ -1,0 +1,41 @@
+id: redrabbit-metasploitable2
+version: 2.0.0
+
+name: Metasploitable2
+
+architecture: x86_64
+guest_os: linux
+
+source:
+  name: Official Metasploitable2 release
+  provider: Rapid7
+  format: vmdk
+  imported_as_is: true
+
+resources:
+  memory_mb: 1536
+  vcpus: 1
+  disk_gb: 8
+
+formats:
+  - vmdk
+  - qcow2
+
+hypervisors:
+  - kvm
+  - virtualbox
+
+network:
+  role: target
+
+reset:
+  strategy: snapshot_restore
+
+checksum:
+  algorithm: sha256
+  value: d75afaf67149fb64c1330bc7ffc6654de13e485fdce0ac922c4315ef7382b684
+
+download:
+  url: https://sourceforge.net/projects/metasploitable/files/Metasploitable2/metasploitable-linux-2.0.0.zip/download
+  archive_sha256: 2ae8788e95273eee87bd379a250d86ec52f286fa7fe84773a3a8f6524085a1ff
+  filename: metasploitable-linux-2.0.0.zip

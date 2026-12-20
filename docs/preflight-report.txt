@@ -1,0 +1,98 @@
+=== RedRabbit host preflight ===
+Date: 2026-12-16T11:29:04Z
+
+OS: Kali GNU/Linux Rolling (id=kali version=2026.3)
+Kernel: Linux kali 7.0.12+kali-amd64 (x86_64)
+Hostname: kali
+User: iftx uid=1000 groups=iftx adm dialout cdrom floppy sudo audio dip video plugdev users netdev scanner wireshark kaboxer libvirt bluetooth lpadmin
+
+--- CPU / memory ---
+CPU threads: 16
+               total        used        free      shared  buff/cache   available
+Mem:            14Gi       2.8Gi       4.2Gi        41Mi       8.3Gi        12Gi
+Swap:           15Gi        56Ki        15Gi
+
+--- Disk ---
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p2  453G  339G   91G  79% /
+
+--- Virtualization (KVM / libvirt) ---
+KVM: /dev/kvm present and accessible
+qemu-img: qemu-img version 11.0.3 (Debian 1:11.0.3+ds-2)
+virsh: 12.6.0
+libvirt (qemu:///system): connected
+Existing libvirt domains (read-only list):
+   Id   Name       State
+  ---------------------------
+   -    pa-dc01    shut off
+   -    pa-lnx01   shut off
+  
+Existing libvirt networks (read-only list):
+   Name                State      Autostart   Persistent
+  --------------------------------------------------------
+   default             active     yes         yes
+   isolated-mal        inactive   no          yes
+   pa-sim-breach-lab   active     yes         yes
+  
+libvirt storage pools:
+   Name        State      Autostart
+  -----------------------------------
+   AV          inactive   yes
+   default     active     yes
+   Downloads   active     yes
+   own_lab     inactive   yes
+   seed        inactive   yes
+  
+libvirt Python bindings: OK
+
+--- Docker ---
+docker CLI: Docker version 28.5.2+dfsg4, build 9cc6dea35e9a963f281434761c656fba4ac43aed
+Docker daemon: connected via docker group (current shell predates group change; re-login or use newgrp docker)
+Docker Python SDK: OK
+
+--- Other hypervisors ---
+VBoxManage: NOT found
+vmrun: NOT found
+
+--- Network interfaces / routes ---
+  lo               UNKNOWN        127.0.0.1/8 ::1/128 
+  wlan0            UP             192.168.31.130/24 fe80::f06c:accb:4726:8e03/64 
+  br-c96aa2861c3f  DOWN           172.23.0.1/16 
+  br-ebf8a7e7bf48  DOWN           172.20.0.1/16 
+  br-2b95045a50f4  DOWN           172.21.0.1/16 
+  br-83e4ecd7b919  DOWN           172.18.0.1/16 
+  br-96cff0a87d83  DOWN           172.19.0.1/16 
+  br-b61c1950d72e  DOWN           172.22.0.1/16 
+  docker0          DOWN           172.17.0.1/16 
+  virbr1           DOWN           192.168.100.1/24 
+  virbr0           DOWN           192.168.122.1/24 
+
+IPv4 routes:
+  default via 192.168.31.1 dev wlan0 proto dhcp src 192.168.31.130 metric 600 
+  172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 linkdown 
+  172.18.0.0/16 dev br-83e4ecd7b919 proto kernel scope link src 172.18.0.1 linkdown 
+  172.19.0.0/16 dev br-96cff0a87d83 proto kernel scope link src 172.19.0.1 linkdown 
+  172.20.0.0/16 dev br-ebf8a7e7bf48 proto kernel scope link src 172.20.0.1 linkdown 
+  172.21.0.0/16 dev br-2b95045a50f4 proto kernel scope link src 172.21.0.1 linkdown 
+  172.22.0.0/16 dev br-b61c1950d72e proto kernel scope link src 172.22.0.1 linkdown 
+  172.23.0.0/16 dev br-c96aa2861c3f proto kernel scope link src 172.23.0.1 linkdown 
+  192.168.31.0/24 dev wlan0 proto kernel scope link src 192.168.31.130 metric 600 
+  192.168.100.0/24 dev virbr1 proto kernel scope link src 192.168.100.1 linkdown 
+  192.168.122.0/24 dev virbr0 proto kernel scope link src 192.168.122.1 linkdown 
+
+--- Libvirt network subnets (for conflict detection) ---
+  default: 192.168.122.1/255.255.255.0
+  isolated-mal: 192.168.210.1/255.255.255.0
+  pa-sim-breach-lab: 192.168.100.1/24
+
+--- RedRabbit firewall marker ---
+nftables marker present: /run/redrabbit-firewall.active (rules applied; re-run after reboot)
+
+--- Host OS recommendation ---
+Detected 'kali' (rolling/non-recommended host).
+Recommendation: Ubuntu Server 24.04 LTS or Debian 12 for a long-running virtualization host.
+Kali Linux is a rolling penetration-testing distribution; package and kernel changes may
+affect libvirt/KVM stability. RedRabbit does not migrate the OS automatically.
+Continuing on this host requires explicit developer acceptance (recorded in README).
+
+Preflight complete. No host resources were modified.

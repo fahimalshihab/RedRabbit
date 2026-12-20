@@ -1,0 +1,166 @@
+id: ssh-basic-audit
+name: SSH 01 · Discovery & Banner
+version: 1.0.0
+category: network-security
+difficulty: beginner
+estimated_minutes: 20
+description: Discover the SSH service on the lab target, read its protocol banner, and submit the exact OpenSSH version shown
+  by the server.
+environment:
+  provider: libvirt
+  target_image: redrabbit-metasploitable2
+learning_goals:
+- Identify an SSH service from an external attack machine.
+- Read and interpret the SSH protocol banner.
+- Submit the OpenSSH version as the challenge answer.
+suggested_commands:
+- label: Service and version discovery
+  command: nmap -sV -p {port_22} {host}
+  description: Scan the forwarded SSH port with service detection.
+- label: Read the SSH banner
+  command: nc {host} {port_22}
+  description: Read the SSH protocol banner without logging in.
+objectives:
+- id: identify-ssh
+  internal: true
+  title: Confirm the SSH service
+  description: Verify that the SSH port is reachable on the target.
+  xp: 10
+  validation:
+    type: service_check
+    port: 22
+- id: identify-version
+  internal: true
+  title: Identify SSH version fingerprint
+  description: Backend verification of the SSH protocol banner.
+  xp: 25
+  validation:
+    type: service_fingerprint
+    port: 22
+    pattern: SSH-2\.0-OpenSSH_[0-9].*
+    read_bytes: 256
+    timeout_seconds: 3.0
+- id: submit-banner-version
+  title: Submit the SSH server version
+  description: Read the SSH protocol banner and submit the OpenSSH version token (for example, OpenSSH_4.7p1).
+  xp: 25
+  validation:
+    type: flag_check
+    flag_sha256: b69f9b2a6633a08fe684653807d0be8deadfbe04e1ff1439efecd403065c4cc2
+hints:
+- level: 1
+  objective_id: null
+  text: Connect to the forwarded SSH port with nc or scan it with nmap service detection.
+- level: 2
+  objective_id: null
+  text: The banner starts with SSH-2.0- and includes the OpenSSH version token.
+- level: 3
+  objective_id: null
+  text: 'Submit exactly: OpenSSH_4.7p1'
+lessons:
+- id: ssh-basics
+  title: 01 · Introduction to SSH
+  summary: What SSH is, why it matters, and what you will do in this lab.
+  blocks:
+  - type: text
+    content: 'SSH (Secure Shell) is an encrypted protocol for remote login and command execution. It normally listens on TCP
+      port 22. This beginner lab asks you to discover the service, read its banner, and submit the OpenSSH version token.
+
+
+      Use the Lesson sections in order and run every command from your own external machine against the isolated RedRabbit
+      target.'
+  - type: table
+    title: Beginner glossary
+    headers:
+    - Term
+    - Meaning
+    rows:
+    - - SSH
+      - 'Secure Shell: encrypted remote login and command execution.'
+    - - Banner
+      - The first text line the SSH server sends before authentication.
+    - - Host key
+      - The server identity key used during the SSH handshake.
+    - - OpenSSH
+      - The SSH server implementation running on the lab target.
+- id: how-ssh-works
+  title: 02 · SSH Protocol Operation
+  summary: A simple view of an SSH connection from TCP connect to encrypted session.
+  blocks:
+  - type: text
+    content: An SSH session starts with a TCP connection to port 22. The server sends its version banner and both sides exchange
+      cryptographic parameters. The server proves its identity with a host key, the user authenticates, and then all further
+      traffic is encrypted in a secure channel.
+  - type: table
+    title: One SSH session at a glance
+    headers:
+    - Stage
+    - What happens
+    rows:
+    - - 1. TCP connect
+      - Client connects to the server on TCP port 22.
+    - - 2. Version exchange
+      - Server and client send SSH protocol banners.
+    - - 3. Key exchange
+      - Both sides negotiate algorithms and derive session keys.
+    - - 4. Host key
+      - The server proves its identity with its host key.
+    - - 5. Authentication
+      - The client authenticates with a password or key.
+    - - 6. Encrypted channel
+      - Commands and output flow inside the encrypted session.
+  - type: callout
+    tone: info
+    title: Encrypted by design
+    content: SSH protects credentials and session data in transit. The visible banner still discloses the server implementation
+      and version before authentication begins.
+- id: recon
+  title: 03 · Service Discovery
+  summary: Confirm the SSH service is reachable and identify its version.
+  blocks:
+  - type: text
+    content: Run service and version detection against the forwarded SSH port shown in Lab Workspace. The forwarded host port
+      is usually in the 22000 range and maps to target TCP 22.
+  - type: command
+    label: Service and version discovery
+    command: nmap -sV -p {port_22} {host}
+    description: Scan the allowlisted host-side forwarded port with service detection.
+    expected_output: 'PORT     STATE SERVICE VERSION
+
+      22/tcp   open  ssh     OpenSSH 4.7p1 Debian 8ubuntu1 (protocol 2.0)'
+    note: The forwarded host port may differ from the target port; the service is still SSH.
+  - type: checklist
+    title: Discovery checklist
+    items:
+    - Confirm the forwarded port is open.
+    - Identify the service as SSH.
+    - Record the server implementation and version from the scan.
+- id: banner
+  title: 04 · Banner Grabbing and Fingerprinting
+  summary: Read the raw SSH banner and submit the OpenSSH version.
+  blocks:
+  - type: text
+    content: SSH sends its version banner immediately after the TCP connection is established. Connect with nc and read the
+      first line.
+  - type: command
+    label: Read the SSH protocol banner
+    command: nc {host} {port_22}
+    description: Connect to the forwarded SSH port and read the banner without logging in.
+    expected_output: SSH-2.0-OpenSSH_4.7p1 Debian-8ubuntu1
+    note: Press Ctrl+C if nc keeps the connection open.
+  - type: table
+    title: Interpreting the banner
+    headers:
+    - Part
+    - Meaning
+    rows:
+    - - SSH-2.0-
+      - SSH protocol version 2.0.
+    - - OpenSSH_4.7p1
+      - Server implementation and version.
+    - - Debian-8ubuntu1
+      - Operating system package build suffix.
+  - type: callout
+    tone: info
+    title: Submit your answer
+    content: Submit the OpenSSH version token exactly as OpenSSH_4.7p1. If you get stuck, use Hint.

@@ -1,0 +1,77 @@
+id: distcc-04-hardening
+name: Distccd 04 · Exposure & Hardening
+version: 1.0.0
+category: network-security
+difficulty: intermediate
+estimated_minutes: 15
+description: Review exposure and hardening for the Distccd service.
+environment:
+  provider: libvirt
+  target_image: redrabbit-metasploitable2
+learning_goals:
+- Review the Distccd protocol and exposure.
+- Understand the main risk of an exposed Distccd service.
+- Apply the recommended hardening action.
+suggested_commands:
+- label: Check Distccd exposure
+  command: nc -vz {host} {port_3632}
+  description: Confirm the forwarded Distccd port is reachable.
+objectives:
+- id: identify-service
+  internal: true
+  title: Confirm the Distccd service
+  description: Verify that target TCP port 3632 is reachable.
+  xp: 10
+  validation:
+    type: service_check
+    port: 3632
+- id: submit-answer
+  title: Submit the first hardening action
+  description: Review exposure and hardening for the Distccd service.
+  xp: 40
+  validation:
+    type: flag_check
+    flag_sha256: e9d8992f348162fd95acf6d07922aff61ebd06a143eaf134f29d72e76cb420ce
+hints:
+- level: 1
+  objective_id: null
+  text: Run the command from the lesson against the forwarded Distccd port.
+- level: 2
+  objective_id: null
+  text: If the service is not required, the safest first step is to disable it; otherwise restrict it with a firewall and
+    strong authentication.
+- level: 3
+  objective_id: null
+  text: 'Submit exactly: disable'
+lessons:
+- id: security-review
+  title: 01 · Exposure & hardening review
+  summary: Review exposure and hardening for the Distccd service.
+  blocks:
+  - type: text
+    content: 'Distccd on TCP port 3632 is part of the target attack surface. Unauthenticated compiler jobs can execute commands
+      on the daemon host. The standard hardening sequence is: Disable distccd or restrict it to trusted build clients and
+      firewall the port. If the service is not required, the first and strongest step is to disable it rather than only filtering
+      it.'
+  - type: command
+    label: Check Distccd reachability
+    command: nc -vz {host} {port_3632}
+    description: Confirm the forwarded Distccd port is reachable.
+    expected_output: Connection to <host> <forwarded-port> succeeded!
+    note: The forwarded host port may differ from the target port.
+  - type: table
+    title: Hardening review
+    headers:
+    - Aspect
+    - Detail
+    rows:
+    - - Exposure
+      - 'Distccd: distccd compiler daemon. distccd accepts distributed compilation jobs from remote clients.'
+    - - Main risk
+      - Unauthenticated compiler jobs can execute commands on the daemon host.
+    - - Recommended control
+      - Disable distccd or restrict it to trusted build clients and firewall the port.
+  - type: callout
+    tone: info
+    title: Submit your answer
+    content: For an unnecessary Distccd service, submit the recommended first hardening action.

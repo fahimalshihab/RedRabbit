@@ -1,0 +1,76 @@
+id: smtp-05-hardening
+name: SMTP 05 · Exposure & Hardening
+version: 1.0.0
+category: network-security
+difficulty: intermediate
+estimated_minutes: 15
+description: Review exposure and hardening for the SMTP service.
+environment:
+  provider: libvirt
+  target_image: redrabbit-metasploitable2
+learning_goals:
+- Review the SMTP protocol and exposure.
+- Understand the main risk of an exposed SMTP service.
+- Apply the recommended hardening action.
+suggested_commands:
+- label: Check SMTP exposure
+  command: nc -vz {host} {port_25}
+  description: Confirm the forwarded SMTP port is reachable.
+objectives:
+- id: identify-service
+  internal: true
+  title: Confirm the SMTP service
+  description: Verify that target TCP port 25 is reachable.
+  xp: 10
+  validation:
+    type: service_check
+    port: 25
+- id: submit-answer
+  title: Submit the first hardening action
+  description: Review exposure and hardening for the SMTP service.
+  xp: 40
+  validation:
+    type: flag_check
+    flag_sha256: e9d8992f348162fd95acf6d07922aff61ebd06a143eaf134f29d72e76cb420ce
+hints:
+- level: 1
+  objective_id: null
+  text: Run the command from the lesson against the forwarded SMTP port.
+- level: 2
+  objective_id: null
+  text: If the service is not required, the safest first step is to disable it; otherwise restrict it with a firewall and
+    strong authentication.
+- level: 3
+  objective_id: null
+  text: 'Submit exactly: disable'
+lessons:
+- id: security-review
+  title: 01 · Exposure & hardening review
+  summary: Review exposure and hardening for the SMTP service.
+  blocks:
+  - type: text
+    content: 'SMTP on TCP port 25 is part of the target attack surface. User enumeration and open relay abuse are common SMTP
+      risks. The standard hardening sequence is: Disable open relay, require authentication/TLS, and restrict port 25. If
+      the service is not required, the first and strongest step is to disable it rather than only filtering it.'
+  - type: command
+    label: Check SMTP reachability
+    command: nc -vz {host} {port_25}
+    description: Confirm the forwarded SMTP port is reachable.
+    expected_output: Connection to <host> <forwarded-port> succeeded!
+    note: The forwarded host port may differ from the target port.
+  - type: table
+    title: Hardening review
+    headers:
+    - Aspect
+    - Detail
+    rows:
+    - - Exposure
+      - 'SMTP: SMTP / Postfix. SMTP exchanges mail and may support VRFY and relay behavior.'
+    - - Main risk
+      - User enumeration and open relay abuse are common SMTP risks.
+    - - Recommended control
+      - Disable open relay, require authentication/TLS, and restrict port 25.
+  - type: callout
+    tone: info
+    title: Submit your answer
+    content: For an unnecessary SMTP service, submit the recommended first hardening action.

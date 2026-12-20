@@ -1,0 +1,135 @@
+id: ftp-08-upload-bounce
+name: "FTP 08 · Upload & Bounce Checks"
+version: 1.0.0
+
+category: network-security
+difficulty: intermediate
+estimated_minutes: 30
+
+description: >
+  Test FTP bounce protection and upload permissions on the lab target, then
+  submit the reply codes that prove the behavior you observed.
+
+environment:
+  provider: libvirt
+  target_image: redrabbit-metasploitable2
+
+learning_goals:
+  - Understand the FTP bounce technique and how PORT refusal prevents it.
+  - Test upload permissions with a disposable test file.
+  - Record FTP reply codes that prove each result.
+
+suggested_commands:
+  - label: Test FTP bounce refusal
+    command: "nc {host} {port_21}"
+    description: Send USER anonymous, PASS x, then PORT 127,0,0,1,0,21 and read the reply.
+  - label: Test upload permission as msfadmin
+    command: "ftp -p {host} {port_21}"
+    description: Log in as msfadmin, change to /var/www, and try to upload a disposable test file.
+
+objectives:
+  - id: identify-ftp-service
+    internal: true
+    title: Confirm the FTP service
+    description: Verify that the FTP control port is reachable on the target.
+    xp: 10
+    validation:
+      type: service_check
+      port: 21
+
+  - id: submit-bounce-code
+    title: Submit the FTP bounce refusal code
+    description: >
+      Try an FTP bounce PORT command and submit the three-digit reply code that
+      shows the server refused it.
+    xp: 35
+    validation:
+      type: flag_check
+      flag_sha256: 0604cd3138feed202ef293e062da2f4720f77a05d25ee036a7a01c9cfcdd1f0a
+
+  - id: submit-upload-code
+    title: Submit the webroot upload error code
+    description: >
+      Try uploading a disposable test file to /var/www as msfadmin and submit
+      the three-digit error code returned by the server.
+    xp: 35
+    validation:
+      type: flag_check
+      flag_sha256: d40fbd13d527595c47eacbf0d7c87d256139d9d45261c25c2840d30a4756495b
+
+hints:
+  - level: 1
+    objective_id: submit-bounce-code
+    text: Log in as anonymous on the control channel, then send the PORT command from the lesson.
+  - level: 2
+    objective_id: submit-bounce-code
+    text: The server replies with the word Illegal and a three-digit code.
+  - level: 3
+    objective_id: submit-bounce-code
+    text: Submit the code 500.
+  - level: 1
+    objective_id: submit-upload-code
+    text: Log in as msfadmin / msfadmin and change to /var/www.
+  - level: 2
+    objective_id: submit-upload-code
+    text: Create a small disposable file and try put; read the three-digit error code.
+  - level: 3
+    objective_id: submit-upload-code
+    text: Submit the code 553.
+
+lessons:
+  - id: bounce-check
+    title: "01 · FTP bounce refusal"
+    summary: Test whether the server accepts PORT commands that connect to another host.
+    blocks:
+      - type: text
+        content: |
+          FTP bounce abuses the `PORT` command to make the FTP server open a
+          connection to a third host. If the server refuses `PORT` commands, the
+          bounce technique does not work.
+
+          Log in as anonymous, then send a `PORT` command pointing at
+          127.0.0.1 port 21 and read the reply.
+      - type: command
+        label: Send a bounce PORT command
+        command: "nc {host} {port_21}"
+        description: "Send: USER anonymous, PASS x, then PORT 127,0,0,1,0,21"
+        expected_output: |
+          230 Login successful.
+          PORT 127,0,0,1,0,21
+          500 Illegal PORT command.
+        note: The 500 reply means FTP bounce is refused on this server configuration.
+      - type: callout
+        tone: info
+        title: Submit your answer
+        content: >
+          Submit the three-digit reply code that refused the PORT command.
+  - id: upload-check
+    title: "02 · Upload permissions"
+    summary: Test whether a default account can write into the webroot.
+    blocks:
+      - type: text
+        content: |
+          After confirming credentials, test where the account can write. On this
+          target `msfadmin` can enter `/var/www`, but uploads there fail. Test
+          with a disposable file and clean up afterwards.
+      - type: command
+        label: Try uploading to the webroot
+        command: "ftp -p {host} {port_21}"
+        description: "Log in as msfadmin / msfadmin, then run: cd /var/www; put /tmp/rr-ftp-upload.txt"
+        expected_output: |
+          Name: msfadmin
+          331 Please specify the password.
+          Password: msfadmin
+          230 Login successful.
+          ftp> cd /var/www
+          250 Directory successfully changed.
+          ftp> put /tmp/rr-ftp-upload.txt
+          553 Could not create file.
+        note: Create the local file first with echo test > /tmp/rr-ftp-upload.txt if needed.
+      - type: callout
+        tone: info
+        title: Submit your answer
+        content: >
+          Submit the three-digit error code from the failed upload and reset the
+          snapshot when you are finished.

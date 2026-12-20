@@ -1,0 +1,36 @@
+# Runtime data and secrets
+data/
+.env
+*.db
+*.db-shm
+*.db-wal
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/coverage/
+
+# Large target VM archives/images are never committed (download during install)
+/metasploitable-linux-2.0.0.zip
+/*.zip
+*.qcow2
+*.vmdk
+*.ova
+*.vdi
+
+# Generated CTF catalogs and write-up assets (run `make sync-assets` to create)
+/frontend/public/ctf/
+/frontend/public/writeups/
+
+# Local tooling/workflow artifacts
+.archify/
+.commandcode/
+/v

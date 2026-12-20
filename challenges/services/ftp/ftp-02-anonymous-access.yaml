@@ -1,0 +1,97 @@
+id: ftp-02-anonymous-access
+name: "FTP 02 · Anonymous Access"
+version: 1.0.0
+
+category: network-security
+difficulty: beginner
+estimated_minutes: 20
+
+description: >
+  Log in to the FTP service without personal credentials and submit the reply
+  code that confirms anonymous access.
+
+environment:
+  provider: libvirt
+  target_image: redrabbit-metasploitable2
+
+learning_goals:
+  - Explain what anonymous FTP is.
+  - Log in to FTP as anonymous from an external machine.
+  - Interpret FTP reply codes 220, 331 and 230.
+
+suggested_commands:
+  - label: Connect and try anonymous login
+    command: "ftp -p {host} {port_21}"
+    description: Run from your external machine and enter anonymous as the username.
+
+objectives:
+  - id: identify-ftp-service
+    internal: true
+    title: Confirm the FTP service
+    description: Verify that the FTP control port is reachable on the target.
+    xp: 10
+    validation:
+      type: service_check
+      port: 21
+
+  - id: submit-anonymous-code
+    title: Submit the anonymous login reply code
+    description: >
+      Log in as anonymous and submit the three-digit reply code that confirms
+      successful login.
+    xp: 40
+    validation:
+      type: flag_check
+      flag_sha256: a0eaec5a55dc2f5b2ba523018adc485ff620b9d83509b9f37186a7716e438d21
+
+hints:
+  - level: 1
+    objective_id: submit-anonymous-code
+    text: Run the FTP client command from the lesson against the forwarded port.
+  - level: 2
+    objective_id: submit-anonymous-code
+    text: Enter anonymous at the Name prompt and an email-style string at Password.
+  - level: 3
+    objective_id: submit-anonymous-code
+    text: The server replies 331 for the password and then a three-digit success code; submit 230.
+
+lessons:
+  - id: anonymous-login
+    title: "01 · Anonymous FTP login"
+    summary: Learn how anonymous FTP works and which reply codes confirm a successful login.
+    blocks:
+      - type: text
+        content: |
+          Anonymous FTP lets anyone log in with the username `anonymous` or `ftp`
+          and an email-style password. On this lab target anonymous access is
+          enabled, so no personal credentials are required.
+
+          Connect from your own external Kali machine to the forwarded FTP port,
+          then read the reply codes the server sends after each command.
+      - type: command
+        label: Log in anonymously from your external machine
+        command: "ftp -p {host} {port_21}"
+        description: At the Name prompt enter anonymous; at Password enter any email-style string.
+        expected_output: |
+          Connected to {host}.
+          220 (vsFTPd 2.3.4)
+          Name: anonymous
+          331 Please specify the password.
+          Password: anonymous@example.com
+          230 Login successful.
+          ftp>
+        note: The reply codes explain each stage of the login.
+      - type: table
+        title: Reply codes you will see
+        headers: [Code, Meaning]
+        rows:
+          - ["220", "Server ready (banner)"]
+          - ["331", "Username accepted; password required"]
+          - ["230", "Login successful"]
+          - ["530", "Login incorrect"]
+      - type: callout
+        tone: info
+        title: Submit your answer
+        content: >
+          After you send the password, find the three-digit reply code that means
+          login succeeded and enter it in this objective's answer box.

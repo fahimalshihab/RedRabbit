@@ -1,0 +1,79 @@
+id: x11-02-protocol-security
+name: X11 02 · Protocol & Security
+version: 1.0.0
+category: network-security
+difficulty: intermediate
+estimated_minutes: 15
+description: 'X11: X11 display server. X11 can expose a graphical display and input channel over TCP when remote listening
+  is enabled.'
+environment:
+  provider: libvirt
+  target_image: redrabbit-metasploitable2
+learning_goals:
+- Review the X11 protocol and exposure.
+- Understand the main risk of an exposed X11 service.
+- Apply the recommended hardening action.
+suggested_commands:
+- label: Fingerprint X11
+  command: nmap -sV -p {port_6000} {host}
+  description: Service-detect the forwarded X11 port.
+objectives:
+- id: identify-service
+  internal: true
+  title: Confirm the X11 service
+  description: Verify that target TCP port 6000 is reachable.
+  xp: 10
+  validation:
+    type: service_check
+    port: 6000
+- id: submit-answer
+  title: Submit the transport protocol
+  description: 'X11: X11 display server. X11 can expose a graphical display and input channel over TCP when remote listening
+    is enabled.'
+  xp: 35
+  validation:
+    type: flag_check
+    flag_sha256: 00645195b93272275b50a6c935a23fb62e3e793e8476e83414fed0fcdfee8b41
+hints:
+- level: 1
+  objective_id: null
+  text: Run the command from the lesson against the forwarded X11 port.
+- level: 2
+  objective_id: null
+  text: Look for /tcp in the nmap service line and submit the transport protocol token.
+- level: 3
+  objective_id: null
+  text: 'Submit exactly: tcp'
+lessons:
+- id: security-review
+  title: 01 · Exposure & hardening review
+  summary: 'X11: X11 display server. X11 can expose a graphical display and input channel over TCP when remote listening is
+    enabled.'
+  blocks:
+  - type: text
+    content: X11 runs on TCP port 6000. The nmap line marks the transport as tcp. Review the protocol and the main exposure,
+      then submit the transport token from the scan output.
+  - type: command
+    label: Fingerprint X11
+    command: nmap -sV -p {port_6000} {host}
+    description: Scan the forwarded port with service detection.
+    expected_output: 'PORT     STATE SERVICE VERSION
+
+      6000/tcp open  X11'
+    note: The forwarded host port may differ; the transport protocol remains TCP.
+  - type: table
+    title: Security review
+    headers:
+    - Aspect
+    - Detail
+    rows:
+    - - Transport
+      - TCP
+    - - Main risk
+      - Poor X11 access control can allow screen capture and input injection.
+    - - Hardening
+      - Disable TCP X11 listening and use SSH X11 forwarding with xauth.
+  - type: callout
+    tone: info
+    title: Submit your answer
+    content: Submit the transport protocol shown for this service in nmap output.

@@ -1,0 +1,62 @@
+id: dns-02-zone-transfer
+name: DNS 02 · Zone Transfer Check
+version: 1.0.0
+category: network-security
+difficulty: intermediate
+estimated_minutes: 25
+description: Attempt an AXFR zone transfer against BIND and submit the refusal status phrase.
+environment:
+  provider: libvirt
+  target_image: redrabbit-metasploitable2
+learning_goals:
+- Understand DNS zone transfers (AXFR).
+- Run dig AXFR over TCP against the forwarded port.
+- Read the transfer status result.
+suggested_commands:
+- label: Attempt AXFR zone transfer
+  command: dig +tcp @{host} -p {port_53} axfr metasploitable.localdomain
+  description: Ask BIND to transfer the lab zone over TCP.
+objectives:
+- id: identify-service
+  internal: true
+  title: Confirm the DNS service
+  description: Verify that target TCP port 53 is reachable on the target.
+  xp: 10
+  validation:
+    type: service_check
+    port: 53
+- id: submit-answer
+  title: Submit the AXFR refusal phrase
+  description: Run the dig AXFR command and submit the status phrase dig prints when the zone transfer is refused.
+  xp: 45
+  validation:
+    type: flag_check
+    flag_sha256: efa06c28c406307ec6376ce789b83bbfd7aa3814e367e2491ee48605d4359f2b
+hints:
+- level: 1
+  objective_id: null
+  text: Run the dig +tcp AXFR command from the lesson against the forwarded DNS port.
+- level: 2
+  objective_id: null
+  text: Look at the last status line; it says the transfer failed.
+- level: 3
+  objective_id: null
+  text: 'Submit exactly: Transfer failed'
+lessons:
+- id: zone-transfer
+  title: 01 · DNS zone transfer check
+  summary: Ask BIND for the full zone and see whether AXFR is allowed.
+  blocks:
+  - type: text
+    content: DNS zone transfer (AXFR) copies an entire zone when a server allows it. Misconfigured servers reveal all hostnames
+      and records. Here BIND refuses the transfer, which is the safer behavior; the exercise is to verify the refusal.
+  - type: command
+    label: Attempt AXFR over TCP
+    command: dig +tcp @{host} -p {port_53} axfr metasploitable.localdomain
+    description: Run an AXFR zone transfer request over the forwarded TCP DNS port.
+    expected_output: ;; Transfer failed.
+    note: Look for the status line at the end of the dig output.
+  - type: callout
+    tone: info
+    title: Submit your answer
+    content: Submit the status phrase exactly as Transfer failed (without the leading semicolon or trailing period).

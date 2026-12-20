@@ -1,0 +1,70 @@
+id: proftpd-03-directory-listing
+name: ProFTPD 03 · Home Directory Check
+version: 1.0.0
+category: network-security
+difficulty: beginner
+estimated_minutes: 20
+description: Authenticate to ProFTPD and read the current directory reported by the PWD command.
+environment:
+  provider: libvirt
+  target_image: redrabbit-metasploitable2
+learning_goals:
+- Authenticate over the FTP control channel.
+- Send the FTP PWD command.
+- Submit the absolute current directory path.
+suggested_commands:
+- label: Check the ProFTPD current directory
+  command: printf 'USER msfadmin\r\nPASS msfadmin\r\nPWD\r\nQUIT\r\n' | nc -w 3 {host} {port_2121}
+  description: Authenticate and send PWD over the forwarded ProFTPD control port.
+objectives:
+- id: identify-service
+  internal: true
+  title: Confirm the ProFTPD service
+  description: Verify that target TCP port 2121 is reachable on the target.
+  xp: 10
+  validation:
+    type: service_check
+    port: 2121
+- id: submit-answer
+  title: Submit the current directory path
+  description: Run PWD after authenticating to ProFTPD and submit the absolute path reported by the server.
+  xp: 45
+  validation:
+    type: flag_check
+    flag_sha256: f162d07931fbe8aa014850148b8bf1dc7d1d9850d7774a0402a65876c490516d
+hints:
+- level: 1
+  objective_id: null
+  text: Run the printf | nc command from the lesson against the forwarded ProFTPD port.
+- level: 2
+  objective_id: null
+  text: Read the 257 line returned by PWD and submit the quoted path without the quotes.
+- level: 3
+  objective_id: null
+  text: 'Submit exactly: /home/msfadmin'
+lessons:
+- id: directory-listing
+  title: 01 · Read the ProFTPD directory listing
+  summary: Authenticate and read the server current directory with PWD.
+  blocks:
+  - type: text
+    content: After authenticating to ProFTPD, the PWD command reports the session current directory. This is a control-channel
+      check, so it works through the single forwarded FTP port without needing a separate data connection.
+  - type: command
+    label: Read the current directory with PWD
+    command: printf 'USER msfadmin\r\nPASS msfadmin\r\nPWD\r\nQUIT\r\n' | nc -w 3 {host} {port_2121}
+    description: Authenticate and send PWD over the forwarded ProFTPD control port.
+    expected_output: '220 ProFTPD 1.3.1 Server (Debian) [::ffff:<target>]
+
+      331 Password required for msfadmin
+
+      230 User msfadmin logged in
+
+      257 "/home/msfadmin" is the current directory
+
+      221 Goodbye.'
+    note: Submit the path without the surrounding quotes.
+  - type: callout
+    tone: info
+    title: Submit your answer
+    content: Submit the absolute path exactly as /home/msfadmin.

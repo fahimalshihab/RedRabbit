@@ -1,0 +1,77 @@
+id: dns-04-hardening
+name: DNS 04 · Exposure & Hardening
+version: 1.0.0
+category: network-security
+difficulty: intermediate
+estimated_minutes: 15
+description: Review exposure and hardening for the DNS service.
+environment:
+  provider: libvirt
+  target_image: redrabbit-metasploitable2
+learning_goals:
+- Review the DNS protocol and exposure.
+- Understand the main risk of an exposed DNS service.
+- Apply the recommended hardening action.
+suggested_commands:
+- label: Check DNS exposure
+  command: nc -vz {host} {port_53}
+  description: Confirm the forwarded DNS port is reachable.
+objectives:
+- id: identify-service
+  internal: true
+  title: Confirm the DNS service
+  description: Verify that target TCP port 53 is reachable.
+  xp: 10
+  validation:
+    type: service_check
+    port: 53
+- id: submit-answer
+  title: Submit the first hardening action
+  description: Review exposure and hardening for the DNS service.
+  xp: 40
+  validation:
+    type: flag_check
+    flag_sha256: e9d8992f348162fd95acf6d07922aff61ebd06a143eaf134f29d72e76cb420ce
+hints:
+- level: 1
+  objective_id: null
+  text: Run the command from the lesson against the forwarded DNS port.
+- level: 2
+  objective_id: null
+  text: If the service is not required, the safest first step is to disable it; otherwise restrict it with a firewall and
+    strong authentication.
+- level: 3
+  objective_id: null
+  text: 'Submit exactly: disable'
+lessons:
+- id: security-review
+  title: 01 · Exposure & hardening review
+  summary: Review exposure and hardening for the DNS service.
+  blocks:
+  - type: text
+    content: 'DNS on TCP port 53 is part of the target attack surface. Version disclosure, recursion abuse, and zone-transfer
+      mistakes reveal infrastructure. The standard hardening sequence is: Restrict recursion to trusted clients, disable version
+      disclosure, and limit AXFR. If the service is not required, the first and strongest step is to disable it rather than
+      only filtering it.'
+  - type: command
+    label: Check DNS reachability
+    command: nc -vz {host} {port_53}
+    description: Confirm the forwarded DNS port is reachable.
+    expected_output: Connection to <host> <forwarded-port> succeeded!
+    note: The forwarded host port may differ from the target port.
+  - type: table
+    title: Hardening review
+    headers:
+    - Aspect
+    - Detail
+    rows:
+    - - Exposure
+      - 'DNS: DNS / BIND. DNS answers queries and BIND may expose version information or allow recursion.'
+    - - Main risk
+      - Version disclosure, recursion abuse, and zone-transfer mistakes reveal infrastructure.
+    - - Recommended control
+      - Restrict recursion to trusted clients, disable version disclosure, and limit AXFR.
+  - type: callout
+    tone: info
+    title: Submit your answer
+    content: For an unnecessary DNS service, submit the recommended first hardening action.

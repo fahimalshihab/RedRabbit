@@ -1,0 +1,78 @@
+id: samba-02-share-enumeration
+name: Samba 02 · Share Enumeration
+version: 1.0.0
+category: network-security
+difficulty: beginner
+estimated_minutes: 20
+description: Enumerate Samba shares anonymously and submit the share whose comment says oh noes!
+environment:
+  provider: libvirt
+  target_image: redrabbit-metasploitable2
+learning_goals:
+- List SMB shares anonymously with smbclient.
+- Read share names and comments.
+- Submit the share name for the suspicious comment.
+suggested_commands:
+- label: List Samba shares anonymously
+  command: smbclient -N -L //{host} -p {port_445}
+  description: List shares over the forwarded SMB port without credentials.
+objectives:
+- id: identify-service
+  internal: true
+  title: Confirm the Samba service
+  description: Verify that target TCP port 445 is reachable on the target.
+  xp: 10
+  validation:
+    type: service_check
+    port: 445
+- id: submit-answer
+  title: Submit the suspicious share name
+  description: Run smbclient anonymous share listing and submit the share whose comment is oh noes!
+  xp: 45
+  validation:
+    type: flag_check
+    flag_sha256: cf10d3eb4b80f1fdd74306ab6e6152f1822b19451b959eba448ba2d0b2beb22b
+hints:
+- level: 1
+  objective_id: null
+  text: Run the smbclient -N -L command from the lesson against the forwarded SMB port.
+- level: 2
+  objective_id: null
+  text: Find the share line with the comment "oh noes!" and submit only the share name.
+- level: 3
+  objective_id: null
+  text: 'Submit exactly: tmp'
+lessons:
+- id: share-enum
+  title: 01 · Enumerate Samba shares anonymously
+  summary: List shares without credentials and spot suspicious comments.
+  blocks:
+  - type: text
+    content: Samba can allow anonymous share listing when guest access is enabled. Exposed share names and comments often
+      reveal backup data, temporary directories, or administrative shares. Here anonymous login succeeds and the tmp share
+      has the comment "oh noes!".
+  - type: command
+    label: List shares anonymously
+    command: smbclient -N -L //{host} -p {port_445}
+    description: List SMB shares on the forwarded port without a username or password.
+    expected_output: "Anonymous login successful\n\n\tSharename       Type      Comment\n\t---------       ----      -------\n\
+      \tprint$          Disk      Printer Drivers\n\ttmp             Disk      oh noes!\n\topt             Disk\n\tIPC$  \
+      \          IPC       IPC Service (metasploitable server (Samba 3.0.20-Debian))\n\tADMIN$          IPC       IPC Service\
+      \ (metasploitable server (Samba 3.0.20-Debian))"
+    note: Ignore the final SMB1 workgroup warning; the share list above it is valid.
+  - type: table
+    title: Shares observed
+    headers:
+    - Share
+    - Comment
+    rows:
+    - - tmp
+      - oh noes!
+    - - opt
+      - (no comment)
+    - - print$
+      - Printer Drivers
+  - type: callout
+    tone: info
+    title: Submit your answer
+    content: Submit the share name exactly as tmp.

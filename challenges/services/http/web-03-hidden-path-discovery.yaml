@@ -1,0 +1,62 @@
+id: web-03-hidden-path-discovery
+name: HTTP 03 · Hidden Web Path Discovery
+version: 1.0.0
+category: network-security
+difficulty: intermediate
+estimated_minutes: 25
+description: Check a common application path on the web server and submit its HTTP status code.
+environment:
+  provider: libvirt
+  target_image: redrabbit-metasploitable2
+learning_goals:
+- Probe common web application paths through the forwarded port.
+- Interpret an HTTP 200 status code.
+- Submit the status code for /mutillidae/.
+suggested_commands:
+- label: Check the /mutillidae/ path
+  command: curl -s -o /dev/null -w '%{http_code}\n' http://{host}:{port_80}/mutillidae/
+  description: Request the common training application path and print only the HTTP status code.
+objectives:
+- id: identify-service
+  internal: true
+  title: Confirm the HTTP service
+  description: Verify that target TCP port 80 is reachable on the target.
+  xp: 10
+  validation:
+    type: service_check
+    port: 80
+- id: submit-answer
+  title: Submit the HTTP status code for /mutillidae/
+  description: Request /mutillidae/ on the forwarded HTTP port and submit the three-digit HTTP status code returned.
+  xp: 45
+  validation:
+    type: flag_check
+    flag_sha256: 27badc983df1780b60c2b3fa9d3a19a00e46aac798451f0febdca52920faaddf
+hints:
+- level: 1
+  objective_id: null
+  text: Run the curl command from the lesson against the forwarded HTTP port.
+- level: 2
+  objective_id: null
+  text: The server returns the status code printed on its own line.
+- level: 3
+  objective_id: null
+  text: 'Submit exactly: 200'
+lessons:
+- id: hidden-path
+  title: 01 · Discover a hidden web path
+  summary: Probe a common training application path and read its HTTP status.
+  blocks:
+  - type: text
+    content: Web servers often host applications beyond the index page. Looking for common paths such as /dvwa/ and /mutillidae/
+      is basic web enumeration. On this target /dvwa/ redirects (302) while /mutillidae/ is directly reachable with HTTP 200.
+  - type: command
+    label: Check /mutillidae/ status
+    command: curl -s -o /dev/null -w '%{http_code}\n' http://{host}:{port_80}/mutillidae/
+    description: Request the path and print only the HTTP status code.
+    expected_output: '200'
+    note: The -o /dev/null discards the body; -w prints only the status code.
+  - type: callout
+    tone: info
+    title: Submit your answer
+    content: Submit the HTTP status code exactly as 200.

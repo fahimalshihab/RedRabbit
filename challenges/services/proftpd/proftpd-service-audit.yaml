@@ -1,0 +1,136 @@
+id: proftpd-service-audit
+name: ProFTPD 01 · Discovery & Banner
+version: 1.0.0
+category: network-security
+difficulty: beginner
+estimated_minutes: 20
+description: 'Compare the secondary FTP server exposed on port 2121 with the main FTP service. Confirm reachability and explain
+  why multiple FTP daemons on one host multiply attack surface and administrative burden.
+
+
+  For this beginner lab, read the service response and submit the identifying answer.'
+environment:
+  provider: libvirt
+  target_image: redrabbit-metasploitable2
+learning_goals:
+- Identify non-standard FTP ports and secondary service instances.
+- Compare duplicate service deployments on a single host.
+- Explain the defensive value of minimizing and standardizing services.
+- Read the service response and submit the required answer.
+suggested_commands:
+- label: Discover ProFTPD
+  command: nmap -sV -p {port_2121} {host}
+  description: Service-detect the forwarded ProFTPD port(s).
+- label: Read the ProFTPD answer
+  command: nc {host} {port_2121}
+  description: Read the secondary FTP banner and submit the daemon name and version before the word Server.
+objectives:
+- id: identify-proftpd
+  title: Identify secondary FTP service
+  description: Determine that TCP port 2121 is reachable on the target.
+  xp: 25
+  validation:
+    type: service_check
+    port: 2121
+  internal: true
+- id: explain-duplicate-ftp-risk
+  title: Explain duplicate FTP exposure risk
+  description: 'Explain why running multiple outdated FTP daemons increases risk and how defenders should handle duplicate
+    services.
+
+    '
+  xp: 50
+  validation:
+    type: instructor_review
+    rubric: 'Learner explains increased attack surface and patch/configuration burden from multiple FTP daemons, and recommends
+      inventorying, removing unnecessary instances, consolidating on SFTP/FTPS, patching, network restriction and monitoring.
+
+      '
+  internal: true
+- id: submit-answer
+  title: Submit the ProFTPD answer
+  description: Read the secondary FTP banner and submit the daemon name and version before the word Server.
+  xp: 50
+  validation:
+    type: flag_check
+    flag_sha256: 9fc649572a2d8a92b3b144ab0bb0626f5ff0e42bc9e19ee24cccec4977e2995a
+hints:
+- level: 1
+  objective_id: null
+  text: Use the Lesson 04 command for ProFTPD from your external machine.
+- level: 2
+  objective_id: null
+  text: The banner starts with 220 and then the product and version.
+- level: 3
+  objective_id: null
+  text: 'Submit exactly: ProFTPD 1.3.1'
+reset:
+  strategy: snapshot_restore
+lessons:
+- id: overview
+  title: 01 · Introduction to ProFTPD
+  summary: What this service is, why it matters, and what you will do in this lab.
+  blocks:
+  - type: text
+    content: 'ProFTPD is a network service on TCP port(s) 2121. This beginner lab focuses on one practical task: discover
+      the service from your external machine, read its response, and submit the identifying answer.
+
+
+      Use the Lesson sections in order. Every command is safe to run against the isolated RedRabbit target only.'
+  - type: table
+    title: Lab facts
+    headers:
+    - Item
+    - Value
+    rows:
+    - - Service
+      - ProFTPD
+    - - Port(s)
+      - '2121'
+    - - Typical tools
+      - nc, nmap, ftp
+    - - Your task
+      - Read the secondary FTP banner and submit the daemon name and version before the word Server.
+- id: how-it-works
+  title: 02 · How ProFTPD works
+  summary: A short protocol overview before you scan or connect.
+  blocks:
+  - type: text
+    content: 'The target exposes a second FTP daemon on port 2121. Multiple FTP services increase attack surface, patch burden,
+      and configuration mistakes.
+
+
+      In this lab, the RedRabbit host forwards an allowlisted TCP port from the target. You connect to the host IP and forwarded
+      port from your own Kali/Linux machine.'
+- id: discovery
+  title: 03 · Service Discovery
+  summary: Confirm the service is reachable from your external machine.
+  blocks:
+  - type: text
+    content: Run service/version detection from your external machine. The example uses the forwarded host port shown in Lab
+      Workspace; if you still see a placeholder, start the lab first.
+  - type: command
+    label: Discover the service
+    command: nmap -sV -p {port_2121} {host}
+    description: Scan the allowlisted host-side forwarded port(s) with service detection.
+    expected_output: 'PORT     STATE SERVICE VERSION
+
+      2121/tcp open  ftp  ProFTPD 1.3.1'
+    note: The forwarded host port may differ from the target port shown in the service list.
+- id: read-answer
+  title: 04 · Read the answer
+  summary: Capture the identifying value and submit it in Your Task.
+  blocks:
+  - type: text
+    content: Read the secondary FTP banner and submit the daemon name and version before the word Server. Run the command
+      below from your external machine and use the response as your answer.
+  - type: command
+    label: Read the service response
+    command: nc {host} {port_2121}
+    description: Run this against the forwarded host port from your external machine.
+    expected_output: 220 ProFTPD 1.3.1 Server (Debian) [::ffff:192.168.170.20]
+    note: Submit the answer exactly as shown; do not include extra explanation.
+  - type: callout
+    tone: info
+    title: Submit your answer
+    content: After you see the value above, enter it in Your Task and click Submit answer. If you get stuck, use Hint.

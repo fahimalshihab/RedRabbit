@@ -1,0 +1,99 @@
+id: ftp-06-cleartext-capture
+name: "FTP 06 · Cleartext Capture"
+version: 1.0.0
+
+category: network-security
+difficulty: intermediate
+estimated_minutes: 25
+
+description: >
+  Capture your own lab FTP login and submit the cleartext password seen in the
+  PASS command.
+
+environment:
+  provider: libvirt
+  target_image: redrabbit-metasploitable2
+
+learning_goals:
+  - Show that FTP sends credentials in clear text.
+  - Capture the control-channel login with tcpdump.
+  - Explain why FTPS or SFTP is preferred over plain FTP.
+
+suggested_commands:
+  - label: Capture FTP control traffic on Kali
+    command: "sudo tcpdump -i any -A -s0 'tcp port {port_21}'"
+    description: Run this in one terminal, then perform an FTP login from another terminal.
+  - label: Generate a sample cleartext FTP login
+    command: "curl -u anonymous:anonymous@example.com ftp://{host}:{port_21}/"
+    description: This sends USER and PASS over the control channel.
+
+objectives:
+  - id: identify-ftp-service
+    internal: true
+    title: Confirm the FTP service
+    description: Verify that the FTP control port is reachable on the target.
+    xp: 10
+    validation:
+      type: service_check
+      port: 21
+
+  - id: submit-captured-password
+    title: Submit the captured cleartext password
+    description: >
+      Capture the FTP login traffic and submit the password shown in the PASS
+      command.
+    xp: 45
+    validation:
+      type: flag_check
+      flag_sha256: f807b5609eae64257bf4877652ea49fee40ac2451c152c12fa596ffeda647157
+
+hints:
+  - level: 1
+    objective_id: submit-captured-password
+    text: Start tcpdump on the forwarded FTP port in one terminal before logging in.
+  - level: 2
+    objective_id: submit-captured-password
+    text: In the second terminal run the curl FTP command from the lesson, then stop tcpdump.
+  - level: 3
+    objective_id: submit-captured-password
+    text: Find the PASS line in the capture and submit the email-style password after PASS.
+
+lessons:
+  - id: cleartext-login
+    title: "01 · Capturing FTP credentials in clear text"
+    summary: Observe a real FTP login and see why encryption matters.
+    blocks:
+      - type: text
+        content: |
+          FTP sends `USER`, `PASS`, and every command unencrypted. Capture your
+          own lab login with `tcpdump` to see exactly what an observer on the
+          network path can read.
+
+          Start the capture in one terminal, then perform an FTP login from a
+          second terminal. The data connection may fail in port-forward mode;
+          that is fine because the username and password travel on the control
+          connection.
+      - type: command
+        label: Start the capture (terminal 1)
+        command: "sudo tcpdump -i any -A -s0 'tcp port {port_21}'"
+        description: Leave this running, log in from terminal 2, then press Ctrl+C to stop.
+        expected_output: |
+          ... USER anonymous
+          ... PASS anonymous@example.com
+        note: Capture only your own isolated lab traffic.
+      - type: command
+        label: Generate an FTP login (terminal 2)
+        command: "curl -u anonymous:anonymous@example.com ftp://{host}:{port_21}/"
+        description: This sends the anonymous username and the example password over the control channel.
+        note: A data-channel timeout is expected in port-forward mode and does not hide the login.
+      - type: callout
+        tone: danger
+        title: Why this matters
+        content: >
+          Anyone who can observe the network path can read FTP credentials and
+          commands. Replace plain FTP with SFTP over SSH or FTPS with TLS.
+      - type: callout
+        tone: info
+        title: Submit your answer
+        content: >
+          Submit the password value shown after `PASS` in the captured output.

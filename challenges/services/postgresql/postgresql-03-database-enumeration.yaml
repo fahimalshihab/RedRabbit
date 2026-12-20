@@ -1,0 +1,68 @@
+id: postgresql-03-database-enumeration
+name: PostgreSQL 03 · Database Enumeration
+version: 1.0.0
+category: network-security
+difficulty: intermediate
+estimated_minutes: 25
+description: List PostgreSQL databases and submit the template database name ending in 1.
+environment:
+  provider: libvirt
+  target_image: redrabbit-metasploitable2
+learning_goals:
+- Enumerate PostgreSQL databases with SQL.
+- Read ordered database names.
+- Submit the template database name.
+suggested_commands:
+- label: List PostgreSQL databases
+  command: PGPASSWORD=postgres psql -h {host} -p {port_5432} -U postgres -d postgres -Atc 'select datname from pg_database
+    order by datname;'
+  description: Query database names and sort them.
+objectives:
+- id: identify-service
+  internal: true
+  title: Confirm the PostgreSQL service
+  description: Verify that target TCP port 5432 is reachable on the target.
+  xp: 10
+  validation:
+    type: service_check
+    port: 5432
+- id: submit-answer
+  title: Submit the template database ending in 1
+  description: Run the database enumeration query and submit the template database name that ends in 1.
+  xp: 45
+  validation:
+    type: flag_check
+    flag_sha256: 2285d22431ac65481c353b2f7ce026201c627c71942eb89fc0e8a817255a5fb9
+hints:
+- level: 1
+  objective_id: null
+  text: Run the psql query from the lesson against the forwarded PostgreSQL port.
+- level: 2
+  objective_id: null
+  text: Three names print one per line; submit the last one (template1).
+- level: 3
+  objective_id: null
+  text: 'Submit exactly: template1'
+lessons:
+- id: pg-db-enum
+  title: 01 · Enumerate PostgreSQL databases
+  summary: Query pg_database and read the available database names.
+  blocks:
+  - type: text
+    content: After authenticating to PostgreSQL, querying pg_database lists all databases. Template databases allow CREATE
+      DATABASE to copy a starting template; naming them in an audit shows the full instance inventory.
+  - type: command
+    label: List database names
+    command: PGPASSWORD=postgres psql -h {host} -p {port_5432} -U postgres -d postgres -Atc 'select datname from pg_database
+      order by datname;'
+    description: Query pg_database and return one sorted database name per line.
+    expected_output: 'postgres
+
+      template0
+
+      template1'
+    note: Submit only the template database ending in 1.
+  - type: callout
+    tone: info
+    title: Submit your answer
+    content: Submit the database name exactly as template1.

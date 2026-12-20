@@ -1,0 +1,213 @@
+id: ftp-anonymous-audit
+name: "FTP 01 · Discovery & Banner"
+version: 1.0.0
+
+category: network-security
+difficulty: beginner
+estimated_minutes: 20
+
+description: >
+  Discover the FTP service on the lab target, read its greeting banner, and
+  submit the exact server version shown by the daemon.
+
+environment:
+  provider: libvirt
+  target_image: redrabbit-metasploitable2
+
+learning_goals:
+  - Identify an FTP control service from an external attack machine.
+  - Read and interpret the FTP greeting banner.
+  - Submit the FTP server version as the challenge answer.
+
+suggested_commands:
+  - label: Discover FTP via the forwarded port
+    command: "nmap -sV -p {port_21} {host}"
+    description: Scan the allowlisted host-side forwarded FTP port with service detection.
+  - label: Read the FTP banner
+    command: "nc {host} {port_21}"
+    description: Read the FTP greeting banner without logging in.
+
+objectives:
+  - id: identify-ftp
+    internal: true
+    title: Identify the FTP service
+    description: Determine that TCP port 21 is reachable and serving FTP on the target.
+    xp: 25
+    validation:
+      type: service_check
+      port: 21
+
+  - id: submit-banner-version
+    title: Submit the FTP server version
+    description: >
+      Read the 220 greeting banner and submit the exact daemon name and version
+      shown inside the parentheses.
+    xp: 25
+    validation:
+      type: flag_check
+      flag_sha256: db1efffd4b35df707f08339b0db8cd5d46f7852a7019724c910ee98759dbc963
+
+hints:
+  - level: 1
+    text: Begin with service discovery from your own external attack machine.
+  - level: 2
+    text: Focus on TCP port 21 on the target or its forwarded host port.
+  - level: 3
+    text: The FTP server sends a greeting banner immediately when you connect.
+  - level: 4
+    text: >
+      Once you read the greeting banner, submit the daemon name and version exactly
+      as the challenge answer.
+
+  - level: 1
+    objective_id: submit-banner-version
+    text: Use nc or nmap -sV from your external machine against the forwarded FTP port shown in Lab Workspace.
+  - level: 2
+    objective_id: submit-banner-version
+    text: Read the first 220 banner line and copy the daemon name and version inside the parentheses.
+  - level: 3
+    objective_id: submit-banner-version
+    text: Submit the exact text vsFTPd 2.3.4
+
+lessons:
+  - id: ftp-basics
+    title: "01 · Introduction to FTP"
+    summary: Start here with the core idea of FTP, its vocabulary, and how to read this lesson.
+    blocks:
+      - type: text
+        content: |
+          FTP (File Transfer Protocol) is an application-layer protocol for moving files between a client and a server over a TCP network. It was standardized in the 1970s and remains common on older Linux servers, network devices, backup systems, and practice labs.
+
+          At its simplest: you run an FTP client, connect to an FTP server, log in with a username and password (or anonymously), and then list, download, upload, rename, or delete files on the server. FTP was designed for convenience, not modern security, so understanding its basics first makes the later attack steps much easier.
+
+          Key vocabulary used throughout this lesson:
+          - Client: the FTP program you run, such as `ftp`, `lftp`, `curl`, or a GUI client.
+          - Server: the FTP daemon (for example `vsftpd` or `ProFTPD`) listening for connections.
+          - Control channel: the TCP 21 connection that carries commands and numeric replies.
+          - Data channel: a separate connection used for directory listings and file contents.
+          - Reply code: a three-digit server response such as `220`, `331`, `230`, `227`, or `530`.
+          - Anonymous FTP: a server configuration that allows the username `anonymous` (or `ftp`) with an email-style password.
+
+          New to Linux or security? You can follow this lesson in order. Every command is explained before you run it, and all testing happens from your own external machine against the isolated RedRabbit lab target.
+      - type: table
+        title: Beginner glossary
+        headers: [Term, What it means]
+        rows:
+          - ["FTP", "File Transfer Protocol; moves files between a client and a server over TCP."]
+          - ["FTP client", "The program that sends FTP commands from your machine."]
+          - ["FTP server", "The service listening on the server, usually TCP port 21."]
+          - ["Control channel", "TCP 21 connection for commands and reply codes."]
+          - ["Data channel", "Separate TCP connection for listings and file bytes."]
+          - ["Reply code", "Three-digit answer; 220 ready, 331 needs password, 230 logged in, 530 denied."]
+
+  - id: how-ftp-works
+    title: "02 · FTP Protocol Operation"
+    summary: Follow one FTP session from connecting and logging in to opening a data connection and moving a file.
+    blocks:
+      - type: text
+        content: |
+          A normal FTP session has two jobs: a control conversation and data transfers. Here is the whole sequence in plain language:
+          1. Connect: the client opens a TCP connection to the server's port 21. This is the control connection.
+          2. Greeting: the server sends a 220 banner announcing that it is ready and often revealing its software and version.
+          3. Login: the client sends `USER <username>`; the server replies 331 asking for a password; the client sends `PASS <password>`; the server replies 230 Login successful (or 530 if rejected).
+          4. Negotiate the data connection: before listing or transferring files, the client sends `PASV` or `PORT`. In passive mode (`PASV`) the server replies with a port it opened for data; in active mode (`PORT`) the client tells the server where to connect back.
+          5. Transfer: the client sends commands such as `LIST` on the control connection. Directory entries and file bytes travel on the separate data connection while the server reads or writes its filesystem. `RETR` downloads a file and `STOR` uploads one.
+          6. Finish: the client sends `QUIT` and the session closes.
+
+          Commands and reply codes always flow over the control channel. The data connection exists only because the listing or transfer needs to move a larger stream of bytes.
+      - type: diagram
+        title: FTP Protocol Overview
+        src: /diagrams/how-ftp-works.html
+        aspect: "334 / 676"
+        max_width: 420
+        caption: >-
+          FTP protocol overview: connect, log in, open a data connection, and
+          transfer files. Select a step for details; open the full diagram for
+          reference cards.
+      - type: table
+        title: One FTP session at a glance
+        headers: [Stage, What happens, Typical reply or command]
+        rows:
+          - ["Connect", "Client opens TCP 21 control connection", "Server: 220 ready"]
+          - ["Login", "Client sends username and password", "USER -> 331, PASS -> 230"]
+          - ["Negotiate", "Client selects passive or active data mode", "PASV / PORT; 227 port reply"]
+          - ["Transfer", "Listing or file bytes move on data connection", "LIST / RETR / STOR"]
+          - ["Close", "Client ends the session", "QUIT"]
+      - type: callout
+        tone: info
+        title: Two channels, one session
+        content: >
+          The control channel (TCP 21) stays open for the whole session and carries
+          commands plus reply codes. The data channel is a second TCP connection
+          opened for a listing or transfer. Mixing these up is the most common
+          beginner confusion; the diagram above shows the difference. In RedRabbit
+          port-forward mode, the external host port shown in Lab Workspace is
+          forwarded to the target's TCP 21, so the target still sees a normal FTP
+          control connection.
+
+  - id: recon
+    title: "03 · Service Discovery"
+    summary: Find the FTP port from your own external machine and identify the service version.
+    blocks:
+      - type: text
+        content: |
+          In RedRabbit port-forward mode, you never connect to the target's private
+          IP directly. Open the Lab Workspace after starting the target and copy the
+          forwarded host port for target TCP 21. The exact host port is assigned
+          dynamically and shown in the instructions.
+
+          Use service/version detection against the forwarded port. The example below
+          uses {port_21}, which is filled from your running lab session. If you still
+          see the placeholder, start the lab first.
+      - type: command
+        label: Service and version discovery
+        command: "nmap -sV -p {port_21} {host}"
+        description: Detect the FTP service and version through the forwarded host port.
+        expected_output: |
+          PORT      STATE SERVICE VERSION
+          {port_21}/tcp open  ftp     vsftpd 2.3.4
+        note: The port number in your output will be the forwarded port RedRabbit assigned for this session.
+      - type: checklist
+        title: Discovery checklist
+        items:
+          - Confirm the target VM is running and the forwarded port is shown in Lab Workspace.
+          - Confirm the forwarded TCP port is open.
+          - Capture the service name and version from nmap output.
+          - Use the version from the banner as your answer for FTP 01.
+
+  - id: banner
+    title: "04 · Banner Grabbing and Fingerprinting"
+    summary: Read the FTP greeting directly and understand what it discloses.
+    blocks:
+      - type: text
+        content: |
+          FTP servers send a greeting banner immediately after the TCP connection is
+          established, before any credentials are exchanged. Connecting with `nc`
+          (or `telnet`) lets you observe the raw protocol.
+      - type: command
+        label: Read the FTP greeting banner
+        command: "nc {host} {port_21}"
+        description: Connect to the forwarded FTP control port and read the 220 greeting.
+        expected_output: |
+          220 (vsFTPd 2.3.4)
+        note: Press Ctrl+C to close the connection; the banner is the first line returned. Submit the daemon/version from this banner in the FTP 01 answer box.
+      - type: table
+        title: Interpreting the banner
+        headers: [Part, Meaning]
+        rows:
+          - ["220", "FTP service ready for new user"]
+          - ["vsFTPd", "Very Secure FTP Daemon software"]
+          - ["2.3.4", "Old upstream version; exact patch/backport history must be verified"]
+      - type: callout
+        tone: warning
+        title: Version disclosure and old daemons
+        content: >
+          Exposing exact software versions helps attackers select relevant weakness
+          research. vsFTPd 2.3.4 is historically associated with the CVE-2011-2523
+          "smiley" backdoor incident. Never assume a banner proves exploitability;
+          verify behaviour only inside this isolated lab and recommend upgrading or
+          removing the service in production.
+
+
+reset:
+  strategy: snapshot_restore

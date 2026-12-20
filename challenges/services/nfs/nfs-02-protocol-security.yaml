@@ -1,0 +1,76 @@
+id: nfs-02-protocol-security
+name: NFS 02 · Protocol & Security
+version: 1.0.0
+category: network-security
+difficulty: intermediate
+estimated_minutes: 15
+description: 'NFS: NFS file sharing. NFS exports filesystems and trusts client addresses according to export rules.'
+environment:
+  provider: libvirt
+  target_image: redrabbit-metasploitable2
+learning_goals:
+- Review the NFS protocol and exposure.
+- Understand the main risk of an exposed NFS service.
+- Apply the recommended hardening action.
+suggested_commands:
+- label: Fingerprint NFS
+  command: nmap -sV -p {port_2049} {host}
+  description: Service-detect the forwarded NFS port.
+objectives:
+- id: identify-service
+  internal: true
+  title: Confirm the NFS service
+  description: Verify that target TCP port 2049 is reachable.
+  xp: 10
+  validation:
+    type: service_check
+    port: 2049
+- id: submit-answer
+  title: Submit the transport protocol
+  description: 'NFS: NFS file sharing. NFS exports filesystems and trusts client addresses according to export rules.'
+  xp: 35
+  validation:
+    type: flag_check
+    flag_sha256: 00645195b93272275b50a6c935a23fb62e3e793e8476e83414fed0fcdfee8b41
+hints:
+- level: 1
+  objective_id: null
+  text: Run the command from the lesson against the forwarded NFS port.
+- level: 2
+  objective_id: null
+  text: Look for /tcp in the nmap service line and submit the transport protocol token.
+- level: 3
+  objective_id: null
+  text: 'Submit exactly: tcp'
+lessons:
+- id: security-review
+  title: 01 · Exposure & hardening review
+  summary: 'NFS: NFS file sharing. NFS exports filesystems and trusts client addresses according to export rules.'
+  blocks:
+  - type: text
+    content: NFS runs on TCP port 2049. The nmap line marks the transport as tcp. Review the protocol and the main exposure,
+      then submit the transport token from the scan output.
+  - type: command
+    label: Fingerprint NFS
+    command: nmap -sV -p {port_2049} {host}
+    description: Scan the forwarded port with service detection.
+    expected_output: 'PORT     STATE SERVICE VERSION
+
+      2049/tcp open  NFS'
+    note: The forwarded host port may differ; the transport protocol remains TCP.
+  - type: table
+    title: Security review
+    headers:
+    - Aspect
+    - Detail
+    rows:
+    - - Transport
+      - TCP
+    - - Main risk
+      - Weak export rules can expose or modify shared files.
+    - - Hardening
+      - Restrict exports to specific hosts, use read-only/root_squash, and firewall NFS plus rpcbind.
+  - type: callout
+    tone: info
+    title: Submit your answer
+    content: Submit the transport protocol shown for this service in nmap output.

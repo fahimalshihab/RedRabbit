@@ -1,0 +1,82 @@
+id: ssh-06-authenticated-enumeration
+name: SSH 06 · Authenticated Enumeration
+version: 1.0.0
+category: network-security
+difficulty: intermediate
+estimated_minutes: 25
+description: Use the valid SSH account to enumerate the target hostname and submit it.
+environment:
+  provider: libvirt
+  target_image: redrabbit-metasploitable2
+learning_goals:
+- Log in with valid SSH credentials.
+- Run post-authentication enumeration commands.
+- Collect basic host identity information over SSH.
+suggested_commands:
+- label: Enumerate the host over SSH
+  command: sshpass -p msfadmin ssh -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa -o StrictHostKeyChecking=no
+    -o UserKnownHostsFile=/dev/null -p {port_22} msfadmin@{host} 'hostname'
+  description: Log in with the verified account and print the remote hostname.
+objectives:
+- id: identify-ssh
+  internal: true
+  title: Confirm the SSH service
+  description: Verify that the SSH port is reachable on the target.
+  xp: 10
+  validation:
+    type: service_check
+    port: 22
+- id: submit-enumeration
+  title: Submit the target hostname
+  description: Log in over SSH with the msfadmin account and submit the hostname printed by the remote host.
+  xp: 45
+  validation:
+    type: flag_check
+    flag_sha256: 22bef5c708ce8e1ae01ecca265e0fb03cad34552685141e6cce1de22e57b2dec
+hints:
+- level: 1
+  objective_id: null
+  text: Run the sshpass command from the lesson against the forwarded SSH port.
+- level: 2
+  objective_id: null
+  text: The command executes hostname on the target and prints a single lowercase word.
+- level: 3
+  objective_id: null
+  text: 'Submit exactly: metasploitable'
+lessons:
+- id: authenticated-enum
+  title: 01 · Enumerate the host over SSH
+  summary: Use a valid login to inspect basic target identity.
+  blocks:
+  - type: text
+    content: 'Once valid credentials work, SSH becomes a command-execution channel. Start with basic host identity checks
+      such as hostname, id, and uname -a. These facts help you understand the target and plan later steps.
+
+
+      The login command includes legacy host-key compatibility options so a modern OpenSSH client can connect to this old
+      server.'
+  - type: command
+    label: Print the remote hostname
+    command: sshpass -p msfadmin ssh -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa -o StrictHostKeyChecking=no
+      -o UserKnownHostsFile=/dev/null -p {port_22} msfadmin@{host} 'hostname'
+    description: Log in with msfadmin and execute hostname on the target.
+    expected_output: metasploitable
+    note: You can also run id and uname -a to inspect the account and kernel.
+  - type: table
+    title: Verified target details
+    headers:
+    - Item
+    - Value
+    rows:
+    - - Hostname
+      - metasploitable
+    - - Kernel
+      - Linux 2.6.24-16-server i686
+    - - Account
+      - uid=1000(msfadmin)
+    - - Sudo rights
+      - (ALL) ALL
+  - type: callout
+    tone: info
+    title: Submit your answer
+    content: Submit the remote hostname exactly as metasploitable.

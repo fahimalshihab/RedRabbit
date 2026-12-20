@@ -1,0 +1,79 @@
+id: ssh-03-auth-methods
+name: SSH 03 · Authentication Methods
+version: 1.0.0
+category: network-security
+difficulty: beginner
+estimated_minutes: 20
+description: Probe the SSH server with no credentials and submit the authentication methods it advertises.
+environment:
+  provider: libvirt
+  target_image: redrabbit-metasploitable2
+learning_goals:
+- Understand how SSH servers advertise accepted authentication methods.
+- Use PreferredAuthentications=none to trigger a method list.
+- Interpret the Permission denied line.
+suggested_commands:
+- label: Ask SSH which methods it accepts
+  command: ssh -o PreferredAuthentications=none -o HostKeyAlgorithms=+ssh-rsa -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null
+    -p {port_22} msfadmin@{host}
+  description: Trigger the server authentication-method list without providing credentials.
+objectives:
+- id: identify-ssh
+  internal: true
+  title: Confirm the SSH service
+  description: Verify that the SSH port is reachable on the target.
+  xp: 10
+  validation:
+    type: service_check
+    port: 22
+- id: submit-methods
+  title: Submit the accepted authentication methods
+  description: Run the no-credentials SSH probe and submit the comma-separated methods shown inside the Permission denied
+    parentheses.
+  xp: 40
+  validation:
+    type: flag_check
+    flag_sha256: c0b7bdf96621a19993d91d78b061b2ca4b5e4d2b63afc001c505a7209cf7b6a3
+hints:
+- level: 1
+  objective_id: null
+  text: Run the ssh command from the lesson with PreferredAuthentications=none.
+- level: 2
+  objective_id: null
+  text: The server replies with Permission denied and lists the accepted methods in parentheses.
+- level: 3
+  objective_id: null
+  text: 'Submit exactly: publickey,password'
+lessons:
+- id: auth-method-probe
+  title: 01 · Discover accepted authentication methods
+  summary: Ask the server what authentication it supports before attempting any credentials.
+  blocks:
+  - type: text
+    content: 'SSH servers decide which authentication methods they accept. Setting PreferredAuthentications=none tells the
+      client not to offer any method, so the server returns a Permission denied line listing the methods it accepts.
+
+
+      Because this target only offers legacy ssh-rsa host keys, the command includes HostKeyAlgorithms=+ssh-rsa so a modern
+      client can complete the handshake.'
+  - type: command
+    label: Probe accepted SSH authentication methods
+    command: ssh -o PreferredAuthentications=none -o HostKeyAlgorithms=+ssh-rsa -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null
+      -p {port_22} msfadmin@{host}
+    description: Ask the forwarded SSH service which methods it accepts.
+    expected_output: 'msfadmin@<host>: Permission denied (publickey,password).'
+    note: Ignore the client warning banners; read the final Permission denied line.
+  - type: table
+    title: Methods you can see
+    headers:
+    - Method
+    - Meaning
+    rows:
+    - - publickey
+      - Key-based authentication is offered.
+    - - password
+      - Password authentication is accepted.
+  - type: callout
+    tone: info
+    title: Submit your answer
+    content: Submit the comma-separated method list inside the parentheses exactly as publickey,password.

@@ -1,0 +1,74 @@
+id: vnc-02-security-type
+name: VNC 02 · Security Type Negotiation
+version: 1.0.0
+category: network-security
+difficulty: intermediate
+estimated_minutes: 20
+description: Send the RFB version line and read the security type returned by the VNC server.
+environment:
+  provider: libvirt
+  target_image: redrabbit-metasploitable2
+learning_goals:
+- Understand RFB version negotiation.
+- Send RFB 003.003 and parse the security type bytes.
+- Submit the numeric VNC authentication security type.
+suggested_commands:
+- label: Read the VNC security type
+  command: printf 'RFB 003.003\n' | nc -w 2 {host} {port_5900} | xxd -p
+  description: Send the RFB version and view the returned security-type bytes in hex.
+objectives:
+- id: identify-service
+  internal: true
+  title: Confirm the VNC service
+  description: Verify that target TCP port 5900 is reachable on the target.
+  xp: 10
+  validation:
+    type: service_check
+    port: 5900
+- id: submit-answer
+  title: Submit the VNC security type number
+  description: Run the command and look at the 4 bytes after the banner hex; submit the security type number (the last byte
+    value).
+  xp: 45
+  validation:
+    type: flag_check
+    flag_sha256: d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35
+hints:
+- level: 1
+  objective_id: null
+  text: Run the printf | nc | xxd command from the lesson against the forwarded VNC port.
+- level: 2
+  objective_id: null
+  text: The response starts with the banner hex then 00000002; submit the security type value 2.
+- level: 3
+  objective_id: null
+  text: 'Submit exactly: 2'
+lessons:
+- id: security-type
+  title: 01 · Negotiate the VNC security type
+  summary: Send RFB 003.003 and read the authentication type offered by the server.
+  blocks:
+  - type: text
+    content: VNC (RFB) starts with a version banner, then the client sends its chosen version and the server replies with
+      security types. Security type 2 means VNC password authentication. Reading these bytes shows whether the server requires
+      authentication or allows none.
+  - type: command
+    label: Read the VNC security type
+    command: printf 'RFB 003.003\n' | nc -w 2 {host} {port_5900} | xxd -p
+    description: Send RFB 003.003 and print the response bytes as hex.
+    expected_output: 524642203030332e3030330a00000002...
+    note: The fixed banner hex is 524642203030332e3030330a; the next 4 bytes are the security type 00000002.
+  - type: table
+    title: RFB response fields
+    headers:
+    - Hex
+    - Meaning
+    rows:
+    - - 524642203030332e3030330a
+      - RFB 003.003 banner
+    - - '00000002'
+      - 'Security type 2: VNC authentication'
+  - type: callout
+    tone: info
+    title: Submit your answer
+    content: Submit the security type number exactly as 2.

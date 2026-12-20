@@ -1,0 +1,98 @@
+id: ftp-04-enumeration
+name: "FTP 04 · Enumeration"
+version: 1.0.0
+
+category: network-security
+difficulty: intermediate
+estimated_minutes: 30
+
+description: >
+  Use FTP control-channel commands to enumerate server features and submit the
+  feature that supports resuming a transfer.
+
+environment:
+  provider: libvirt
+  target_image: redrabbit-metasploitable2
+
+learning_goals:
+  - Use FEAT, SYST and HELP to enumerate an FTP server.
+  - Interpret the capabilities advertised in the FEAT response.
+  - Identify the FTP feature used for restarting a transfer.
+
+suggested_commands:
+  - label: Enumerate FTP server features
+    command: "ftp -p {host} {port_21}"
+    description: Log in as anonymous, then run quote FEAT.
+
+objectives:
+  - id: identify-ftp-service
+    internal: true
+    title: Confirm the FTP service
+    description: Verify that the FTP control port is reachable on the target.
+    xp: 10
+    validation:
+      type: service_check
+      port: 21
+
+  - id: submit-feat-capability
+    title: Submit the transfer-resume capability
+    description: >
+      Query the server's FEAT list and submit the feature that lets a client
+      restart a file transfer.
+    xp: 45
+    validation:
+      type: flag_check
+      flag_sha256: 358843fa4653cfeb04482db2e1109056cdd03c1d9bf7c3c01f85eb0413b25848
+
+hints:
+  - level: 1
+    objective_id: submit-feat-capability
+    text: Connect with the FTP client and log in as anonymous, then run quote FEAT.
+  - level: 2
+    objective_id: submit-feat-capability
+    text: Look for the two-word feature that mentions resuming or restarting a transfer.
+  - level: 3
+    objective_id: submit-feat-capability
+    text: Submit the exact uppercase value REST STREAM
+
+lessons:
+  - id: feat-enumeration
+    title: "01 · Enumerating FTP capabilities"
+    summary: Use the FEAT command to list what the server supports.
+    blocks:
+      - type: text
+        content: |
+          After login, the FTP control channel accepts commands such as `FEAT`,
+          `SYST`, and `HELP`. `FEAT` returns the server's advertised capabilities,
+          which tells a tester which extensions and data-channel options exist.
+
+          Log in as anonymous, then run `quote FEAT` inside the FTP client.
+      - type: command
+        label: List server features with FEAT
+        command: "ftp -p {host} {port_21}"
+        description: "Log in as anonymous, then run: quote FEAT"
+        expected_output: |
+          211-Features:
+           EPRT
+           EPSV
+           MDTM
+           PASV
+           REST STREAM
+           SIZE
+           TVFS
+           UTF8
+          211 End
+        note: No AUTH TLS feature is advertised, confirming the session stays cleartext.
+      - type: table
+        title: Selected capabilities
+        headers: [Feature, Purpose]
+        rows:
+          - ["PASV / EPSV / EPRT", "Data-channel connection modes"]
+          - ["SIZE / MDTM", "File size and modification time"]
+          - ["REST STREAM", "Restart or resume a transfer from a position"]
+          - ["UTF8", "UTF-8 filename handling"]
+      - type: callout
+        tone: info
+        title: Submit your answer
+        content: >
+          Submit the exact two-word FEAT capability shown for resuming a transfer.

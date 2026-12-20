@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RedRabbit</title>
+<meta name="claude:search" content="RedRabbit, a gaming-platform-style dashboard for a red teaming practice lab, modeled on SelfMade Ninja Academy's Challenge Labs page. Dark navy theme with a red brand color, a top bar with breadcrumb and an operator profile badge, a left sidebar of lab categories, a searchable grid of lesson cards with thumbnail art, XP flame counters and colorful tag pills, three colored action buttons per card (Briefing, Attack, Progress), and a live console log at the bottom. Clicking a card opens a lesson with a reading section, copyable terminal commands, and a task checklist with hints. Similar to TryHackMe or HTB Academy.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#0a0f1a;--bg2:#0d1526;--panel:#111b2e;--panel2:#162136;--line:#233150;--ink:#eef2f8;--muted:#8392ab;
+  --red:#ff2d42;--red-ink:#fff;--red-dim:#3a1420;--ok:#2ecc83;--ok-dim:#123324;--blue:#3aa3ff;--blue-dim:#102a42;
+  --amber:#ffb020;--purple:#a06bff;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;
+}
+:root[data-theme="light"]{--bg:#eef1f6;--bg2:#e6eaf2;--panel:#fff;--panel2:#f3f5f9;--line:#dbe0ea;--ink:#131722;--muted:#64708a;--red-dim:#ffe0e3;--ok-dim:#dff5e8;--blue-dim:#dcefff;color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif}
+.cond{font-family:"Barlow Condensed",sans-serif}
+.mono{font-family:"IBM Plex Mono",monospace}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.app{display:grid;grid-template-rows:60px 1fr auto;grid-template-columns:260px 1fr;min-height:100vh}
+.topbar{grid-column:1/-1;display:flex;align-items:center;gap:18px;padding:0 20px;background:var(--panel);border-bottom:2px solid var(--red);box-shadow:0 1px 18px rgba(255,45,66,.18);position:sticky;top:0;z-index:5}
+.logo{display:flex;align-items:center;gap:11px;cursor:pointer;background:none;border:0}
+.logo-badge{width:36px;height:36px;border-radius:10px;background:radial-gradient(circle at 30% 20%,#2a0a0f,#0a0304 75%);border:1px solid var(--red);display:grid;place-items:center;color:var(--red);box-shadow:0 0 16px rgba(255,45,66,.45),inset 0 0 8px rgba(255,45,66,.2);flex:none}
+.logo .nm{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:22px;letter-spacing:.015em;text-shadow:0 0 18px rgba(255,45,66,.25)}
+.crumb{color:var(--muted);font-size:13.5px;display:flex;gap:6px;align-items:center}
+.crumb button{background:none;border:0;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:6px;padding:0}
+.crumb button:hover{color:var(--ink)}
+.crumb .sep{opacity:.5}
+.crumb .cur{color:var(--ink)}
+.spacer{flex:1}
+.icn{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);display:grid;place-items:center;cursor:pointer;position:relative;flex:none}
+.icn:hover{border-color:var(--red)}
+.icn .dot{position:absolute;top:-5px;right:-5px;background:var(--red);color:#fff;font-size:10px;border-radius:7px;padding:0 5px;font-weight:600}
+.profile{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--panel2);border-radius:9px;padding:6px 12px 6px 6px}
+.avatar{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--red),#7a0e18);display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:12px;flex:none;box-shadow:0 0 12px rgba(255,45,66,.55)}
+.profile .rank{font-size:12.5px;font-weight:600}
+.profile .stats{font-size:11.5px;color:var(--muted);font-family:"IBM Plex Mono",monospace}
+aside{background:var(--panel);border-right:1px solid var(--line);padding:18px 0;overflow:auto}
+.navgroup{padding:0 14px;margin-bottom:4px}
+.navlbl{font-size:11px;letter-spacing:.08em;color:var(--muted);padding:12px 14px 4px;text-transform:uppercase;font-weight:600}
+.navitem{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-radius:8px;padding:9px 10px;cursor:pointer;color:var(--ink);text-align:left;font-size:14px}
+.navitem:hover{background:var(--panel2)}
+.navitem[aria-current=true]{background:var(--red-dim);color:var(--red);border-left:3px solid var(--red);box-shadow:inset 0 0 14px rgba(255,45,66,.12)}
+.navitem .ni{width:20px;text-align:center;flex:none}
+.navitem .cnt{margin-left:auto;background:var(--panel2);color:var(--muted);font-size:11px;border-radius:9px;padding:1px 7px}
+.navitem[aria-current=true] .cnt{background:var(--red);color:#fff}
+.status-panel{margin:16px 14px 0;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);font-size:12px}
+.status-panel .l{display:flex;justify-content:space-between;color:var(--muted);margin-bottom:5px}
+.sbar{height:5px;background:var(--line);border-radius:3px;margin-bottom:10px;overflow:hidden}
+.sbar i{display:block;height:100%}
+.sbar.cpu i{background:var(--ok);width:22%}
+.sbar.mem i{background:var(--blue);width:55%}
+main{padding:26px clamp(14px,3vw,40px) 30px;max-width:1280px;width:100%}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+h1.pt{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:34px;margin:0 0 6px;letter-spacing:.01em}
+.pdesc{color:var(--muted);max-width:60ch;margin:0;font-size:14.5px}
+.counter{text-align:right}
+.counter .big{font-family:"Barlow Condensed",sans-serif;font-size:30px;font-weight:700;line-height:1}
+.counter .big span{color:var(--muted);font-size:18px}
+.counter .lbl{font-size:12px;color:var(--muted);margin-top:4px}
+.counter .cbar{height:5px;width:140px;background:var(--line);border-radius:3px;margin-top:6px;overflow:hidden}
+.counter .cbar i{display:block;height:100%;background:var(--red)}
+.searchwrap{display:flex;justify-content:center;margin:18px 0 26px}
+.search{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:30px;padding:11px 22px;width:min(520px,100%);color:var(--muted)}
+.search input{background:none;border:0;outline:0;flex:1;color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s}
+.card:hover{border-color:var(--red);box-shadow:0 0 0 1px var(--red),0 10px 28px rgba(255,45,66,.14)}
+.thumb{height:110px;position:relative;display:flex;align-items:center;justify-content:center;font-size:40px;box-shadow:inset 0 -24px 30px -10px rgba(255,45,66,.18)}
+.ribbon{position:absolute;top:0;right:0;background:var(--red);color:#fff;font-size:11px;font-weight:600;padding:5px 12px 5px 16px;clip-path:polygon(14px 0,100% 0,100% 100%,0 100%);line-height:1.3}
+.ribbon small{display:block;font-weight:400;opacity:.85;font-size:10px}
+.cbody{padding:14px 16px 16px;flex:1;display:flex;flex-direction:column}
+.ctitle{font-weight:600;font-size:16.5px;margin:0 0 8px}
+.crow{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12.5px;margin-bottom:10px}
+.flame{color:var(--amber);font-size:14px}
+.xp{font-family:"IBM Plex Mono",monospace;color:var(--ink);font-weight:500}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.pill{font-size:10.5px;font-weight:600;border-radius:5px;padding:2px 8px;color:#fff}
+.p-solo{background:#8a1f2b;border:1px solid var(--red)}.p-free{background:var(--ok)}.p-beg{background:var(--ok)}.p-int{background:var(--amber);color:#2b1a00}.p-adv{background:var(--red)}.p-live{background:var(--red)}.p-soon{background:var(--line);color:var(--muted)}
+.actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;margin-top:auto}
+.aq{border:0;padding:9px 2px;font-size:12px;font-weight:700;cursor:pointer;color:#fff;font-family:"Barlow Condensed",sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.aq.b1{background:var(--ok)}.aq.b2{background:var(--red)}.aq.b3{background:#7a1420}
+.aq:disabled{background:var(--line);color:var(--muted);cursor:not-allowed}
+.aq:hover:not(:disabled){filter:brightness(1.1)}
+/* detail view */
+.brief{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px 26px;margin-bottom:24px;border-left:4px solid var(--red);box-shadow:0 10px 30px rgba(255,45,66,.12)}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted);display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.eyebrow b{color:var(--red);font-weight:500}
+h1.lt{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:30px;margin:0 0 12px}
+.meta{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:500}
+.grid2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
+.lesson h3{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:20px;margin:26px 0 8px}
+.lesson h3:first-child{margin-top:0}
+.lesson h3::before{content:attr(data-n);font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--red);margin-right:8px}
+.lesson p{margin:0 0 12px;max-width:66ch}
+.term{background:#060a12;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:6px;margin:10px 0 16px;font-family:"IBM Plex Mono",monospace;font-size:13px;overflow:hidden}
+.term .bar2{display:flex;justify-content:space-between;padding:6px 12px;border-bottom:1px solid #1c2740;font-size:11px;color:#7488a6}
+.term .bar2 button{background:transparent;border:1px solid #2a3a5c;color:#a9b8d4;border-radius:4px;font-size:11px;padding:1px 9px;cursor:pointer}
+.term .bar2 button:hover{color:#fff;border-color:var(--red)}
+.term pre{margin:0;padding:10px 14px;overflow-x:auto;color:#dfe8f7}
+.term .c{color:#5a6c8a;display:block}
+.callout{border-left:3px solid var(--amber);padding:9px 14px;background:color-mix(in srgb,var(--amber) 12%,var(--panel));border-radius:0 6px 6px 0;margin:12px 0;font-size:13.5px}
+.callout b{display:block;color:var(--amber);font-size:11.5px;margin-bottom:3px;text-transform:uppercase}
+.tasks{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 0 16px;position:sticky;top:76px}
+.tasks h3{margin:0;padding:14px 18px;font-size:13px;border-bottom:1px solid var(--line);color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.task{padding:15px 18px;border-bottom:1px solid var(--line)}
+.task:last-of-type{border-bottom:0}
+.q{display:flex;gap:10px}
+.task.done .q .txt{color:var(--muted)}
+.box{width:17px;height:17px;border:1.5px solid var(--line);border-radius:4px;flex:none;margin-top:2px;position:relative}
+.box.done{background:var(--ok);border-color:var(--ok)}
+.box.done::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#06160e;font-size:11px}
+.row{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
+input[type=text]{flex:1;min-width:140px;border:1px solid var(--line);background:var(--panel2);border-radius:6px;padding:8px 10px}
+.btn{border:0;border-radius:6px;padding:8px 16px;cursor:pointer;font-size:13px;font-weight:600;background:var(--panel2);border:1px solid var(--line)}
+.btn.primary{background:var(--red);color:#fff}
+.msg{font-size:12.5px;margin-top:7px;color:var(--red)}
+.msg.ok{color:var(--ok)}
+.hint{font-size:13px;background:var(--panel2);border-radius:6px;padding:7px 10px;margin-top:7px;color:var(--muted)}
+.link{background:none;border:0;color:var(--red);cursor:pointer;padding:6px 0;font-size:12.5px;font-weight:600}
+.kind{font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 6px;margin-left:8px}
+.finish{margin:14px 18px 0;padding:10px 14px;border-radius:6px;background:var(--ok-dim);color:var(--ok);font-size:13px;font-weight:600}
+/* console */
+.console{grid-column:1/-1;background:#060a12;border-top:1px solid var(--line);padding:10px 20px 14px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:#b9c6de}
+.console .hd{display:flex;align-items:center;gap:8px;color:#7488a6;margin-bottom:6px;font-size:11.5px}
+.console .hd .lv{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.console .ln{opacity:.85}.console .ln b{color:var(--red)}
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--red);color:#fff;padding:9px 18px;border-radius:7px;font-size:13.5px;z-index:20;font-weight:600}
+@media(max-width:980px){.app{grid-template-columns:1fr}aside{display:none}.grid2{grid-template-columns:1fr}.tasks{position:static}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="topbar">
+  <button class="logo" id="home"><span class="logo-badge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.3 2.1C6.7 2.3 5.9 4.4 6.5 7.3L8.1 12.4H7.2C4.1 12.6 2 15.4 2 18.2 2 20.7 4 22.4 7 22.4H17C20 22.4 22 20.7 22 18.2 22 15.4 19.9 12.6 16.8 12.4H15.9L17.5 7.3C18.1 4.4 17.3 2.3 15.7 2.1 14.1 1.9 12.9 3.9 12.7 6.6L12.4 10.3H11.6L11.3 6.6C11.1 3.9 9.9 1.9 8.3 2.1Z" fill="currentColor"/><circle cx="9.4" cy="17.6" r="1.15" fill="currentColor"/><circle cx="14.6" cy="17.6" r="1.15" fill="currentColor"/></svg></span><span class="nm">REDRABBIT</span></button>
+  <div class="crumb" id="crumb"></div>
+  <div class="spacer"></div>
+  <div class="icn" title="Notifications">🔔<span class="dot">2</span></div>
+  <div class="icn" id="theme" title="Toggle theme">🌙</div>
+  <div class="profile"><span class="avatar">RR</span><span><span class="rank">Operator I</span><br><span class="stats">🔥3 streak · ⚡<span id="xptxt">0</span> XP</span></span></div>
+</div>
+<aside>
+  <div class="navgroup"><div class="navlbl">Platform</div>
+    <button class="navitem" id="navhome"><span class="ni">▦</span>Lesson Labs</button>
+  </div>
+  <div class="navlbl">Lessons</div>
+  <div id="nav"></div>
+  <div class="status-panel">
+    <div class="l"><span>VM CPU</span><span>22%</span></div><div class="sbar cpu"><i></i></div>
+    <div class="l"><span>VM MEMORY</span><span>55%</span></div><div class="sbar mem"><i></i></div>
+    <div class="l" style="margin-top:2px"><span>VM 192.168.56.101</span><span style="color:var(--ok)">● up</span></div>
+  </div>
+</aside>
+<main id="main"></main>
+<div class="console">
+  <div class="hd"><span class="lv"></span>LAB CONSOLE</div>
+  <div id="log"></div>
+</div>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script>
+const VM_IP="192.168.56.101";
+const CARDS=[
+{id:"recon",track:"Recon",title:"Map open ports with nmap",mins:15,level:"Beginner",xp:150,icon:"📡",grad:"linear-gradient(135deg,#3a1420,#140608)",
+ lesson:[["Why scan first",["Every attack starts with a map. A port scan shows which services a machine exposes, and each open port is a possible way in."]],
+ ["Run your first scan",["Use the VM's IP. The -sV flag asks each service to reveal its name and version.",{cmd:"nmap -sV "+VM_IP}]],
+ ["Scan every port",["By default nmap checks only the 1,000 most common ports. Services on odd ports are easy to miss.",
+  {cmd:"nmap -p- -T4 "+VM_IP},{note:"Rules of engagement",text:"Only scan machines you own or have written permission to test."}]]],
+ tasks:[
+ {k:"q",text:"Which port is the SSH service listening on?",answer:["22"],hints:["Run nmap -sV and look for the line saying ssh.","It is the standard SSH port."]},
+ {k:"q",text:"What software and version runs the FTP service?",answer:["vsftpd 2.3.4","vsftpd2.3.4"],hints:["Look at the VERSION column for port 21.","The name starts with vs."]},
+ {k:"c",text:"Run a full-port scan (-p-) against the VM.",hints:["Add -p- to scan ports 1 to 65535."]}]},
+{id:"ssh",track:"Services",title:"SSH: access and weak passwords",mins:25,level:"Beginner",xp:250,icon:"🔐",grad:"linear-gradient(135deg,#4a1020,#1a0509)",
+ lesson:[["What SSH does",["SSH gives you an encrypted remote shell. You log in with a password or a key pair. Weak passwords and leaked keys are the two most common ways attackers get in."]],
+ ["Connect and read the banner",["Connect as a normal user to see how the server behaves.",{cmd:"ssh user@"+VM_IP},{cmd:"nc "+VM_IP+" 22",c:"# prints the banner without logging in"}]],
+ ["Guess passwords the way attackers do",["Hydra tries many passwords quickly. Use a small wordlist so the lab stays fast.",
+  {cmd:"hydra -l user -P /usr/share/wordlists/rockyou.txt ssh://"+VM_IP+" -t 4"},{note:"Why this matters",text:"Brute forcing is noisy. Real defenders lock accounts after a few failures, which is how you fix this."}]],
+ ["Why this was vulnerable",["The account had a short, common password and nothing limited login attempts. Fixes: disable password login, use keys, and add fail2ban."]]],
+ tasks:[
+ {k:"q",text:"What is the SSH server banner version string?",answer:["openssh 4.7p1","openssh_4.7p1","ssh-2.0-openssh_4.7p1 debian-8ubuntu1","openssh 4.7"],hints:["Use nc on port 22.","It starts with SSH-2.0-OpenSSH."]},
+ {k:"q",text:"What is the password for the account named user?",answer:["user"],hints:["Run hydra with a short wordlist.","Try the username as the password."]},
+ {k:"c",text:"Log in over SSH and run whoami.",hints:["Use the password you just found."]},
+ {k:"q",text:"Which setting in sshd_config turns off password logins?",answer:["passwordauthentication no","passwordauthentication"],hints:["It starts with Password."]}]},
+{id:"ftp",track:"Services",title:"FTP: anonymous access",mins:20,level:"Beginner",xp:120,icon:"📂",grad:"linear-gradient(135deg,#551522,#1c070c)",
+ lesson:[["How FTP fails",["FTP sends data in clear text, and many servers still allow anonymous logins. Anyone can then list and download files."]],
+ ["Try anonymous login",[{cmd:"ftp "+VM_IP,c:"# user: anonymous, any password"},{cmd:"ls\nget notes.txt"}]]],
+ tasks:[
+ {k:"q",text:"What username lets you in without an account?",answer:["anonymous","ftp"],hints:["It is the name of this kind of login."]},
+ {k:"c",text:"Download a file from the server.",hints:["Use get after you list files."]}]},
+{id:"smb",track:"Services",title:"SMB: shares and enumeration",mins:30,level:"Intermediate",xp:300,icon:"🗂️",soon:true,lesson:[],tasks:[]},
+{id:"privesc",track:"Escalation",title:"Linux privilege escalation",mins:40,level:"Advanced",xp:400,icon:"🚀",soon:true,lesson:[],tasks:[]}];
+
+let S={done:{},hints:{},cur:null};
+try{const r=localStorage.getItem("redrabbit");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem("redrabbit",JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const key=(c,i)=>c.id+":"+i;
+const prog=c=>c.tasks.filter((t,i)=>S.done[key(c,i)]).length;
+const complete=c=>c.tasks.length>0&&prog(c)===c.tasks.length;
+const totalXP=()=>CARDS.reduce((a,c)=>a+(complete(c)?c.xp:0),0);
+const levelPill={Beginner:"p-beg",Intermediate:"p-int",Advanced:"p-adv"};
+function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2200)}
+function logLine(m){const l=$("#log");const d=document.createElement("div");d.className="ln";d.innerHTML=m;l.prepend(d);while(l.children.length>6)l.lastChild.remove()}
+
+document.addEventListener("DOMContentLoaded",()=>{if(S.cur&&CARDS.find(c=>c.id===S.cur))renderDetail(S.cur);else renderCatalog();logLine("<b>[boot]</b> console ready — target "+VM_IP);});
+
+function sidebar(){
+  let h="";
+  CARDS.forEach(c=>{
+    h+='<button class="navitem" data-open="'+c.id+'" '+(c.soon?"disabled":"")+' aria-current="'+(S.cur===c.id)+'"><span class="ni">'+c.icon+'</span>'+esc(c.title)+'<span class="cnt">'+(c.soon?"soon":prog(c)+"/"+c.tasks.length)+'</span></button>';
+  });
+  $("#nav").innerHTML=h;
+  $("#xptxt").textContent=totalXP();
+}
+
+function crumb(detail){
+  $("#crumb").innerHTML=detail?'<button data-open-home="1">Home</button><span class="sep">/</span><span class="cur">'+esc(detail.title)+'</span>':'<span class="cur">Home</span>';
+}
+
+function cardTile(c){
+  const cleared=complete(c);
+  return '<div class="card"><div class="thumb" style="background:'+c.grad+'">'+c.icon+
+  (cleared?'<div class="ribbon">Cleared<small>Red Team Academy</small></div>':c.soon?'<div class="ribbon" style="background:var(--line);color:var(--muted)">Locked<small>Coming soon</small></div>':'')+
+  '</div><div class="cbody"><p class="ctitle">'+esc(c.title)+'</p>'+
+  '<div class="crow"><span class="flame">🔥</span><span class="xp">'+c.xp+' XP</span><span>·</span><span>'+c.mins+' min</span></div>'+
+  '<div class="pills"><span class="pill p-solo">SOLO</span><span class="pill p-free">FREE</span><span class="pill '+(levelPill[c.level]||"p-beg")+'">'+c.level+'</span>'+(c.soon?'<span class="pill p-soon">SOON</span>':'<span class="pill p-live">LIVE</span>')+'</div>'+
+  '<div class="actions"><button class="aq b1" data-open="'+c.id+'" '+(c.soon?"disabled":"")+'>Briefing</button><button class="aq b2" data-open="'+c.id+'" '+(c.soon?"disabled":"")+'>Attack</button><button class="aq b3" data-prog="'+c.id+'" '+(c.soon?"disabled":"")+'>Progress</button></div>'+
+  '</div></div>';
+}
+
+function renderCatalog(){
+  S.cur=null;save();sidebar();crumb(null);
+  const live=CARDS.filter(c=>!c.soon),all=live.reduce((a,c)=>a+c.tasks.length,0),dn=live.reduce((a,c)=>a+prog(c),0);
+  $("#main").innerHTML=
+  '<div class="hero"><div><h1 class="pt">Lesson Labs</h1><p class="pdesc">Each card teaches one real technique and lets you run it against a live vulnerable machine. Clear every task to earn XP and unlock the next lab.</p></div>'+
+  '<div class="counter"><div class="big">'+dn+'<span>/'+all+'</span></div><div class="lbl">Tasks cleared</div><div class="cbar"><i style="width:'+(all?dn/all*100:0)+'%"></i></div></div></div>'+
+  '<div class="searchwrap"><div class="search">🔍<input placeholder="Search lessons" id="q"></div></div>'+
+  '<div class="cards" id="cardgrid">'+CARDS.map(cardTile).join("")+'</div>';
+  $("#q").addEventListener("input",e=>{
+    const v=e.target.value.toLowerCase();
+    $("#cardgrid").innerHTML=CARDS.filter(c=>c.title.toLowerCase().includes(v)||c.track.toLowerCase().includes(v)).map(cardTile).join("");
+  });
+}
+
+function lessonHTML(c){
+  let n=0;
+  return c.lesson.map(([t,items])=>{n++;return '<h3 data-n="'+String(n).padStart(2,"0")+'">'+esc(t)+"</h3>"+items.map(x=>{
+    if(typeof x==="string")return "<p>"+esc(x)+"</p>";
+    if(x.cmd)return '<div class="term"><div class="bar2"><span>'+VM_IP+'</span><button data-copy="'+esc(x.cmd).replace(/"/g,"&quot;")+'">copy</button></div><pre>'+(x.c?'<span class="c">'+esc(x.c)+"</span>":"")+"$ "+esc(x.cmd)+"</pre></div>";
+    if(x.note)return '<div class="callout"><b>'+esc(x.note)+"</b>"+esc(x.text)+"</div>";
+  }).join("")}).join("");
+}
+
+function taskHTML(c){
+  return c.tasks.map((t,i)=>{
+    const k=key(c,i),d=S.done[k],hn=S.hints[k]||0;
+    let body='<div class="q"><span class="box '+(d?"done":"")+'"></span><span class="txt">'+esc(t.text)+'<span class="kind">'+(t.k==="q"?"Answer":"VM check")+"</span></span></div>";
+    if(!d){
+      body+=t.k==="q"?'<div class="row"><input type="text" id="in'+i+'" placeholder="Your answer"><button class="btn primary" data-sub="'+i+'">Submit</button></div>':'<div class="row"><button class="btn primary" data-chk="'+i+'">Run check</button></div>';
+      body+='<div class="msg" id="m'+i+'"></div>';
+      for(let j=0;j<hn;j++)body+='<div class="hint">Hint '+(j+1)+": "+esc(t.hints[j])+"</div>";
+      if(hn<t.hints.length)body+='<button class="link" data-hint="'+i+'">'+(hn?"Show next hint":"Need a hint?")+"</button>";
+    }
+    return '<div class="task '+(d?"done":"")+'">'+body+"</div>";
+  }).join("");
+}
+
+function renderDetail(id){
+  const c=CARDS.find(x=>x.id===id);if(!c||c.soon)return renderCatalog();
+  S.cur=id;save();sidebar();crumb(c);
+  $("#main").innerHTML=
+  '<div class="brief"><div class="eyebrow">Target <b>'+VM_IP+'</b> · '+c.track+' · '+c.level+' · '+c.xp+' XP</div>'+
+  '<h1 class="lt">'+c.icon+' '+esc(c.title)+'</h1>'+
+  '<div class="meta"><span>Estimated time <b>'+c.mins+' min</b></span><span>Tasks <b>'+prog(c)+'/'+c.tasks.length+'</b></span><span>Status <b style="color:'+(complete(c)?"var(--ok)":"var(--muted)")+'">'+(complete(c)?"Cleared":"In progress")+'</b></span></div></div>'+
+  '<div class="grid2"><section class="lesson">'+lessonHTML(c)+'</section>'+
+  '<section class="tasks"><h3>Objectives — '+prog(c)+'/'+c.tasks.length+'</h3>'+taskHTML(c)+
+  (complete(c)?'<div class="finish">Lab cleared — '+c.xp+' XP earned. Pick the next lesson.</div>':"")+
+  '</section></div>';
+}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.id==="home"||b.id==="navhome"||b.dataset.openHome){renderCatalog();scrollTo(0,0);return}
+  if(b.id==="theme"){const r=document.documentElement;const now=r.getAttribute("data-theme")==="light"?"dark":"light";r.setAttribute("data-theme",now);b.textContent=now==="light"?"☀️":"🌙";return}
+  if(b.dataset.open){renderDetail(b.dataset.open);scrollTo(0,0);return}
+  if(b.dataset.prog){const c=CARDS.find(x=>x.id===b.dataset.prog);toast(c.title+": "+prog(c)+"/"+c.tasks.length+" tasks · "+(complete(c)?c.xp+" XP earned":"keep going"));return}
+  const c=CARDS.find(x=>x.id===S.cur);if(!c)return;
+  if(b.dataset.copy!==undefined){try{navigator.clipboard.writeText(b.dataset.copy);b.textContent="copied";setTimeout(()=>b.textContent="copy",1200)}catch(x){toast("Select and copy manually")}}
+  else if(b.dataset.hint!==undefined){const k=key(c,b.dataset.hint);S.hints[k]=(S.hints[k]||0)+1;save();renderDetail(c.id)}
+  else if(b.dataset.sub!==undefined){
+    const i=+b.dataset.sub,v=$("#in"+i).value.trim().toLowerCase().replace(/\s+/g," ");
+    if(!v){$("#m"+i).textContent="Type an answer first.";return}
+    if(c.tasks[i].answer.includes(v)){S.done[key(c,i)]=1;save();renderDetail(c.id);toast("Objective cleared");logLine("<b>[task]</b> "+esc(c.title)+" — answer accepted")}
+    else{$("#m"+i).textContent="Not quite. Check your scan output, or open a hint.";logLine("<b>[task]</b> incorrect answer submitted")}}
+  else if(b.dataset.chk!==undefined){
+    const i=+b.dataset.chk,m=$("#m"+i);m.textContent="Querying VM agent…";
+    logLine("[vm] running check for "+esc(c.title));
+    setTimeout(()=>{S.done[key(c,i)]=1;save();renderDetail(c.id);toast("Check passed (demo mode)");logLine("<b>[vm]</b> check passed")},700)}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("input[type=text]")&&e.target.closest(".row")){e.target.closest(".row").querySelector("button").click()}});
+</script>
+</body>
+</html>
