@@ -433,6 +433,37 @@ make sync-assets
 
 See `CONTRIBUTING.md` for development setup, checks, and content guidelines, and `CODE_OF_CONDUCT.md` for community expectations. CI runs backend pytest plus frontend typecheck/tests/build on pushes and pull requests.
 
+## Optional: Deploy the UI on Vercel
+
+Vercel can host the static React UI only; it cannot host the FastAPI backend, SQLite state, or
+KVM/Docker target environments. To publish the UI on Vercel:
+
+1. Create a Vercel project from this repository with **Root Directory** set to `frontend`.
+   `frontend/vercel.json` configures `npm ci --include=dev`, `npm run build`, `dist` output, and
+   SPA rewrites for client-side routes.
+2. Set `VITE_API_BASE_URL` in the Vercel project (e.g. `https://redrabbit-api.example.com/api/v1`)
+   pointing to a RedRabbit backend reachable over HTTPS.
+3. On the backend host, allow the Vercel origin and disable loopback-only local auth for public use:
+
+   ```bash
+   REDRABBIT_ALLOW_LOCAL_AUTH=false
+   REDRABBIT_CORS_ORIGINS=https://<your-project>.vercel.app
+   ```
+
+   Put the backend behind a TLS reverse proxy; do not expose the raw uvicorn port to the internet.
+4. Generated CTF assets (`frontend/public/ctf/`, `frontend/public/writeups/`) are gitignored, so a
+   plain Vercel Git build will not contain them. Run `make sync-assets` before building, or deploy
+   from a CI/local build that includes the synced `frontend/public/` assets (the core app still runs
+   without them; CTF catalog pages show a load error until assets exist).
+
+To deploy from the CLI (requires a Vercel account/token):
+
+```bash
+cd frontend
+npx vercel login
+npx vercel --prod
+```
+
 ## License
 
 RedRabbit is released under the [MIT License](LICENSE). Third-party CTF/write-up content is not redistributed in this repository; it is fetched from its original public sources by the sync scripts and remains subject to each source's own license and attribution (see the credits sections above).
