@@ -21,11 +21,12 @@ Isolated Metasploitable2 target VM
 
 ## Demo
 
-[![RedRabbit demo walkthrough](docs/demo-poster.png)](docs/demo.mp4)
+[![RedRabbit demo walkthrough](docs/demo.gif)](docs/demo.mp4)
 
-[A short walkthrough of the local UI (MP4, ~35 s)](docs/demo.mp4): Dashboard, CTF hub, Cryptography
-tools, Reverse Engineering, Forensics, and Modules. No target VM is started in this recording; the
-demo runs against an isolated local backend with the shipped manifests and sync-generated assets.
+The demo above plays inline (~35 s). [Watch the full MP4 video](docs/demo.mp4) — Dashboard, CTF hub,
+Cryptography tools, Reverse Engineering, Forensics, and Modules. No target VM is started in this
+recording; the demo runs against an isolated local backend with the shipped manifests and
+sync-generated assets.
 
 ---
 
