@@ -34,3 +34,6 @@ frontend/coverage/
 .archify/
 .commandcode/
 /v
+
+# TypeScript build info
+*.tsbuildinfo
