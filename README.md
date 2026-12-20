@@ -40,6 +40,11 @@ recording.
 - [Target image (Metasploitable2)](#target-image-metasploitable2)
 - [Using RedRabbit](#using-redrabbit)
 - [Included content](#included-content)
+  - [Service challenges](#service-challenges-services-module)
+  - [Web Security Academy catalog](#web-security-academy-catalog-modules--web)
+  - [CTF Hub](#ctf-hub)
+  - [Red-team curriculum tracks](#red-team-curriculum-tracks-modules)
+  - [Workspace pages and tools](#workspace-pages-and-tools)
 - [Project structure](#project-structure)
 - [Network isolation and security](#network-isolation-and-security)
 - [API and documentation](#api-and-documentation)
@@ -250,6 +255,38 @@ Ports covered: `21, 22, 23, 25, 53, 80, 111, 139, 445, 512, 513, 514, 1099, 1524
   methods, default credentials, credential attacks, authenticated enumeration, `sshd_config` audit,
   local port forwarding, sudo privilege escalation.
 
+<details>
+<summary>Service challenge matrix (26 ports, 104 challenges)</summary>
+
+| Port(s) | Service | Challenges / validation focus |
+|---|---|---|
+| 21 | vsFTPd | FTP 01–09: discovery & banner, anonymous access, default credentials, enumeration, credential attacks, cleartext capture, data-channel modes, upload/bounce checks, vsftpd 2.3.4 backdoor — service checks + banner/answer validations |
+| 22 | OpenSSH | SSH 01–09: discovery & banner, host keys, auth methods, default credentials, credential attacks, authenticated enumeration, `sshd_config` audit, local port forwarding, sudo privilege escalation |
+| 23 | Telnet | Service check, risk review |
+| 25 | Postfix SMTP | Service check, Postfix banner fingerprint, risk review |
+| 53 | BIND DNS | Service check, risk review |
+| 80 | Apache HTTP | Service check, HTTP HEAD probe + Apache 2.2.8 fingerprint, risk review |
+| 111 | rpcbind | Service check, risk review |
+| 139, 445 | Samba/SMB | Service checks on both ports, risk review |
+| 512 | rexec | Service check, rexec prompt fingerprint, risk review |
+| 513 | rlogin | Service check, risk review |
+| 514 | rsh | Service check, risk review |
+| 1099 | Java RMI | Service check, risk review |
+| 1524 | bindshell | Service check, root-shell prompt fingerprint, risk review |
+| 2049 | NFS | Service check, risk review |
+| 2121 | ProFTPD | Service check, risk review |
+| 3306 | MySQL | Service check, `5.0.51a` fingerprint, risk review |
+| 3632 | distccd | Service check, risk review |
+| 5432 | PostgreSQL | Service check, risk review |
+| 5900 | VNC | Service check, `RFB 003.003` fingerprint, risk review |
+| 6000 | X11 | Service check, risk review |
+| 6667, 6697 | UnrealIRCd | Service checks on both ports, IRC banner fingerprint, risk review |
+| 8009 | AJP13 | Service check, risk review |
+| 8180 | Apache Tomcat | Service check, HTTP HEAD probe + `Apache-Coyote/1.1`, risk review |
+| 8787 | Ruby DRb | Service check, risk review |
+
+</details>
+
 ### Web Security Academy catalog (Modules → Web)
 
 An independent, ordered study organizer for PortSwigger Web Security Academy content: **32 core
@@ -279,6 +316,48 @@ make sync-assets
 
 `make install` runs this automatically. Set `GITHUB_TOKEN` for higher GitHub API limits. To refresh
 the Web catalog only: `./scripts/sync_web_catalog.py` (or `--skip-core`).
+
+### Red-team curriculum tracks (Modules)
+
+The Modules section also includes red-team curriculum tracks. Each track page lists its planned
+topics and a study outline; **dedicated lessons and lab environments for these tracks are not
+configured yet** (the Web and Services tracks above are the fully implemented learning content):
+
+| Track | Topics outlined |
+|---|---|
+| **Reconnaissance** | Passive and active reconnaissance, DNS/subdomain enumeration, domain and infrastructure mapping |
+| **Linux Penetration Testing** | Linux enumeration, SSH security, file permissions and SUID/SGID, cron/service exploitation, Linux privilege escalation |
+| **Windows Penetration Testing** | Windows enumeration, PowerShell security, Windows services and permissions, credential discovery, Windows privilege escalation |
+| **Active Directory Pentesting** | AD enumeration, LDAP and Kerberos, BloodHound, Kerberoasting, delegation attacks, domain privilege escalation |
+| **API Security Testing** | REST and GraphQL, BOLA/IDOR, JWT attacks, authentication/authorization testing, API fuzzing |
+| **Exploitation & Initial Access** | Vulnerability validation, exploit fundamentals, Metasploit Framework, payload concepts, reverse and bind shells, session management |
+| **Post-Exploitation** | Shell stabilization, system enumeration, credential discovery, privilege escalation, persistence concepts, evidence collection |
+| **Pivoting & Lateral Movement** | SSH tunneling, port forwarding, Proxychains, SOCKS proxies, internal network movement |
+| **Wireless Security** | Wi-Fi fundamentals, WPA/WPA2/WPA3 security, wireless reconnaissance, traffic analysis, wireless security auditing |
+| **Password & Authentication Attacks** | Password attacks, hash identification, hash cracking, password spraying, authentication weaknesses |
+| **Binary Exploitation & Reverse Engineering** | Assembly fundamentals, ELF analysis, GDB debugging, buffer overflows, static and dynamic analysis |
+| **Cloud & Container Security** | AWS/Azure fundamentals, IAM misconfigurations, Docker security, container enumeration, Kubernetes security |
+| **Mobile Application Pentesting** | Android fundamentals, APK analysis, static and dynamic testing, mobile API security, insecure storage |
+| **Source Code Security Review** | Code auditing, authentication flaws, injection vulnerabilities, secrets discovery, dependency vulnerabilities |
+| **Professional Red Team Operations** | Engagement planning, rules of engagement, attack simulation, detection validation, evidence and reporting |
+
+### Workspace pages and tools
+
+| Page / route | Purpose |
+|---|---|
+| **Overview** (`/`) | Dashboard with real backend stats: available modules, completed challenges, lab time, XP, continue-learning, active lab controls, recent activity, recommended challenges |
+| **Learning Paths** (`/learning-paths`) | Guided red-team roadmap across the existing learning domains |
+| **Core Concepts** (`/visual-learning`) | Interactive visual lessons for networking/security fundamentals, starting with the OSI model |
+| **Labs** (`/labs`) | Isolated target lab sessions; attack from your own external machine |
+| **Modules** (`/challenges`) | Service challenges, Web Academy catalog, and red-team curriculum tracks |
+| **CTF Hub** (`/ctf`) | Standalone CTF categories (Cryptography, Reverse Engineering, Forensics implemented; others planned) |
+| **Command Playground** (`/command-playground`) | Searchable command templates from real challenge manifests and lessons (copy only — never executed) |
+| **Tool Academy** (`/tool-academy`) | Operator reference for tools used across the learning domains, linked to command templates |
+| **Attack Paths** (`/attack-paths`) | BSCP exam study route |
+| **Reports** (`/reports`) | Progress summary built from backend progress, lab sessions, and activity; JSON export |
+| **AI Mentor** (`/ai-mentor`) | Local learning assistant for active lab objectives; structured hints work without an external AI endpoint |
+| **Documentation** (`/documentation`) | Operational guide for workspace, labs, external attack workflow, progress, and API surfaces |
+| **VM Manager** (`/vms`), **Image Library** (`/images`), **System Architecture** (`/architecture`), **Learning Progress** (`/progress`), **Settings** (`/settings`) | System/provider inventory, target image management, host/network architecture, progress history, and tutor/profile settings |
 
 ---
 
