@@ -1,6 +1,7 @@
 import categoryWebLogo from "../assets/logos/categories/web.svg";
 import categoryServicesLogo from "../assets/logos/categories/services.svg";
 import categoryActiveDirectoryLogo from "../assets/logos/categories/active-directory.svg";
+import categoryLabsLogo from "../assets/logos/categories/labs.svg";
 import categoryReconnaissanceLogo from "../assets/logos/categories/reconnaissance.svg";
 import categoryLinuxLogo from "../assets/logos/categories/linux-pentesting.svg";
 import categoryWindowsLogo from "../assets/logos/categories/windows-pentesting.svg";
@@ -72,6 +73,7 @@ const CATEGORY_THEMES: Record<string, LogoTheme> = {
   "linux-pentesting": theme(categoryLinuxLogo, "#facc15", true),
   "windows-pentesting": theme(categoryWindowsLogo, "#00a4ef"),
   "active-directory": theme(categoryActiveDirectoryLogo, "#8b5cf6"),
+  labs: theme(categoryLabsLogo, "#ffb020"),
   "api-security": theme(categoryApiSecurityLogo, "#2ecc83"),
   "exploitation-initial-access": theme(categoryExploitationLogo, "#ffb020"),
   "post-exploitation": theme(categoryPostExploitationLogo, "#a06bff"),

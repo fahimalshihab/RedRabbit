@@ -159,6 +159,8 @@ function breadcrumbFor(pathname: string): { section: string; label: string } {
   if (pathname.startsWith("/ctf/categories/"))
     return { section: "Workspace", label: "CTF Category" };
   if (pathname.startsWith("/lab/")) return { section: "Workspace", label: "Lab Workspace" };
+  if (pathname.startsWith("/challenges/categories/active-directory/labs/"))
+    return { section: "Workspace", label: "Active Directory Lab" };
   if (pathname.startsWith("/challenges/categories/web/bscp"))
     return { section: "Operations", label: "Attack Paths" };
   if (pathname.startsWith("/challenges/categories/web/topics/") && pathname.includes("/labs/"))

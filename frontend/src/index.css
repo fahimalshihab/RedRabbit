@@ -225,6 +225,89 @@ html {
   word-break: break-word;
 }
 
+.term .lab-out {
+  border-top: 1px solid #1c2740;
+  background: #040810;
+}
+
+.lab-out-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 12px 2px;
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #7488a6;
+}
+
+.term .lab-out pre {
+  padding: 5px 14px 13px;
+  color: #dfe8f7;
+  animation: lab-out-in 0.28s cubic-bezier(0.22, 0.9, 0.28, 1) both;
+}
+
+@keyframes lab-out-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.lab-hl-key {
+  color: #fff;
+  background: rgba(255, 45, 66, 0.24);
+  border-radius: 3px;
+  padding: 1px 4px;
+  font-weight: 600;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.lab-hl-ok {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.lab-hl-v {
+  color: var(--amber);
+  font-weight: 600;
+}
+
+.lab-term-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: 1px solid #2a3a5c;
+  color: #a9b8d4;
+  border-radius: 4px;
+  padding: 1px 9px;
+  font-size: 11px;
+  line-height: 1.4;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.lab-term-btn:hover:not(:disabled) {
+  color: #fff;
+  border-color: var(--red);
+  background: #15223a;
+}
+
+.lab-term-btn:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.lab-run-btn {
+  color: #dfe8f7;
+  border-color: #3d4b6a;
+}
+
 .callout {
   border: 1px solid color-mix(in srgb, var(--amber) 32%, var(--line));
   padding: 10px 14px;

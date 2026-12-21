@@ -3,8 +3,10 @@ import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import {
   ArrowLeft,
+  ArrowRight,
   BookOpen,
   ChartColumn,
+  Clock,
   Flame,
   Search,
 } from "lucide-react";
@@ -18,6 +20,7 @@ import {
   categoryTheme,
 } from "../components/CatalogLogo";
 import { loadWebCatalog } from "../data/webCatalog";
+import { LABS_CATALOG } from "../data/labsCatalog";
 import { groupChallengesByService } from "../lib/services";
 import { findCategory, groupServicesByCategory } from "../lib/categories";
 
@@ -115,13 +118,75 @@ export default function Challenges() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
+            {category.id === "active-directory" ? (
+              <Pill tone="ok">
+                {LABS_CATALOG.length} lab{LABS_CATALOG.length === 1 ? "" : "s"}
+              </Pill>
+            ) : null}
             <Pill tone="red">{category.topics.length} topics</Pill>
             <Pill tone="neutral">Curriculum track</Pill>
           </div>
 
+          {category.id === "active-directory" ? (
+            <section className="space-y-3">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <CategoryLogoBadge categoryId="labs" size={36} />
+                <div>
+                  <h2 className="section-title">Labs</h2>
+                  <p className="mt-0.5 text-xs text-muted">
+                    Guided, self-contained labs for this domain. Open a lab to read the full
+                    writeup.
+                  </p>
+                </div>
+                <Pill tone="red" className="ml-auto">
+                  {LABS_CATALOG.length} lab{LABS_CATALOG.length === 1 ? "" : "s"}
+                </Pill>
+              </div>
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+                {LABS_CATALOG.map((lab, index) => (
+                  <Link
+                    key={lab.id}
+                    to={`/challenges/categories/active-directory/labs/${lab.id}`}
+                    className="panel card-hover flex flex-col p-4 text-ink no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
+                  >
+                    <div className="mb-2 flex items-center justify-between gap-2">
+                      <span className="cond rounded-md border border-red/40 bg-reddim px-2 py-0.5 text-[10.5px] font-bold uppercase tracking-wide text-red">
+                        Lab {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <Pill tone={difficultyTone(lab.difficulty)}>{lab.difficulty}</Pill>
+                    </div>
+                    <h3 className="mb-2 text-[17px] font-semibold leading-snug">{lab.title}</h3>
+                    <p className="mb-3 text-xs leading-relaxed text-muted">{lab.description}</p>
+                    <div className="mb-3 flex flex-wrap gap-1.5">
+                      {lab.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded border border-line px-1.5 py-0.5 text-[10.5px] text-muted"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="mt-auto flex items-center justify-between gap-2 border-t border-line/70 pt-3 text-xs">
+                      <span className="inline-flex items-center gap-1.5 text-muted">
+                        <Clock size={12} />
+                        {lab.estimatedMinutes} min
+                      </span>
+                      <span className="cond inline-flex items-center gap-1 text-[11.5px] font-bold uppercase tracking-wide text-red">
+                        Open Lab
+                        <ArrowRight size={12} />
+                      </span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          ) : null}
+
           <div className="rounded-lg border border-line bg-panel2 px-4 py-3 text-xs text-muted">
-            Study track overview. Lessons and lab environments for these topics are not configured
-            yet.
+            {category.id === "active-directory"
+              ? "Topic lessons and lab environments for these curriculum topics are not configured yet. Use the Labs section above for hands-on practice."
+              : "Study track overview. Lessons and lab environments for these topics are not configured yet."}
           </div>
 
           <div className="flex justify-center">

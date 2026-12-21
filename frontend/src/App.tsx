@@ -11,6 +11,7 @@ const LearningPaths = lazy(() => import("./pages/LearningPaths"));
 const VisualLearning = lazy(() => import("./pages/VisualLearning"));
 const OsiModelLesson = lazy(() => import("./pages/OsiModelLesson"));
 const Labs = lazy(() => import("./pages/Labs"));
+const LabWriteupPage = lazy(() => import("./pages/LabWriteupPage"));
 const CTF = lazy(() => import("./pages/CTF"));
 const CTFCategoryPage = lazy(() => import("./pages/CTFCategoryPage"));
 const CTFCryptographyModule = lazy(() => import("./pages/CTFCryptographyModule"));
@@ -286,6 +287,7 @@ export default function App() {
               <Route path="/challenges/categories/web/learn/:topicId" element={webCatalog("learn")} />
               <Route path="/challenges/categories/web/topics/:topicId" element={webCatalog("topic")} />
               <Route path="/challenges/categories/web/topics/:topicId/labs/:labId" element={webCatalog("lab")} />
+              <Route path="/challenges/categories/active-directory/labs/:labId" element={lazyPage(<LabWriteupPage />)} />
               <Route path="/challenges/categories/:categoryId" element={<Challenges />} />
               <Route path="/services" element={<Navigate to="/challenges" replace />} />
               <Route path="/services/:serviceId" element={<ServiceDetailPage />} />
