@@ -17,4 +17,13 @@ export const LABS_CATALOG: LabCatalogEntry[] = [
     estimatedMinutes: 45,
     tags: ["Active Directory", "Anonymous SMB", "Kerberoasting", "BloodHound", "DCSync"],
   },
+  {
+    id: "arasaka",
+    title: "Arasaka · Kerberoast to ESC1",
+    description:
+      "Low-privileged AD credential to Domain Admin: Kerberoasting, ACL abuse in BloodHound, targeted Kerberoasting, Shadow Credentials, and an ESC1 certificate-template misconfiguration on AD CS.",
+    difficulty: "advanced",
+    estimatedMinutes: 60,
+    tags: ["Active Directory", "Kerberoasting", "BloodHound", "ACL Abuse", "AD CS", "ESC1"],
+  },
 ];

@@ -3,12 +3,19 @@ import { ArrowLeft } from "lucide-react";
 import { LABS_CATALOG } from "../data/labsCatalog";
 import { ErrorBox } from "../components/ui";
 import MartiniADLab from "./MartiniADLab";
+import ArasakaLab from "./ArasakaLab";
+
+const LAB_VIEWS = {
+  martiniad: MartiniADLab,
+  arasaka: ArasakaLab,
+} as const;
 
 export default function LabWriteupPage() {
   const { labId } = useParams<{ labId: string }>();
   const lab = LABS_CATALOG.find((item) => item.id === labId);
+  const LabView = lab ? LAB_VIEWS[lab.id as keyof typeof LAB_VIEWS] : undefined;
 
-  if (!lab || lab.id !== "martiniad") {
+  if (!lab || !LabView) {
     return (
       <div className="space-y-4">
         <ErrorBox message="Lab not found" />
@@ -36,7 +43,7 @@ export default function LabWriteupPage() {
         <span>/</span>
         <span className="text-ink">{lab.title}</span>
       </div>
-      <MartiniADLab />
+      <LabView />
     </div>
   );
 }
